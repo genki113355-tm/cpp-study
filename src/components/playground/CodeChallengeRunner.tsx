@@ -277,7 +277,7 @@ export const CodeChallengeRunner: React.FC<CodeChallengeRunnerProps> = ({ challe
                   setResult(null);
                   setIsPassed(false);
                 }}
-                className="text-[11px] font-mono text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:text-slate-200 flex items-center gap-1 cursor-pointer transition"
+                className="text-xs font-mono text-slate-600 dark:text-slate-400 hover:text-slate-800 dark:text-slate-200 flex items-center gap-1 cursor-pointer transition"
                 title="ステップを最初からやり直す"
               >
                 <RotateCcw size={11} />
@@ -302,7 +302,7 @@ export const CodeChallengeRunner: React.FC<CodeChallengeRunnerProps> = ({ challe
                 {currentStep.instruction}
               </p>
               {currentStep.explanation && (
-                <p className="text-[11px] text-indigo-900 dark:text-indigo-300/90 mt-1 font-sans">
+                <p className="text-xs text-indigo-900 dark:text-indigo-300/90 mt-1 font-sans">
                   💡 なぜ？: {currentStep.explanation}
                 </p>
               )}
@@ -311,7 +311,7 @@ export const CodeChallengeRunner: React.FC<CodeChallengeRunnerProps> = ({ challe
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pt-1">
               <div className="text-xs font-mono text-slate-600 dark:text-slate-400 flex items-center gap-1.5 flex-wrap">
                 <span className="text-slate-700 dark:text-slate-400 font-bold">挿入コード:</span>
-                <code className="text-emerald-900 dark:text-emerald-300 bg-emerald-50 dark:bg-slate-950 px-2 py-0.5 rounded border border-emerald-200 dark:border-slate-800 text-[11px] font-mono font-bold">
+                <code className="text-emerald-900 dark:text-emerald-300 bg-emerald-50 dark:bg-slate-950 px-2 py-0.5 rounded border border-emerald-200 dark:border-slate-800 text-xs font-mono font-bold">
                   {currentStep.codeToInsert.trim().split('\n')[0]}...
                 </code>
               </div>
@@ -334,7 +334,7 @@ export const CodeChallengeRunner: React.FC<CodeChallengeRunnerProps> = ({ challe
                 <span className="text-xs sm:text-sm font-bold text-emerald-950 dark:text-emerald-200 block font-sans">
                   🎉 全てのステップコードの補完が完了しました！
                 </span>
-                <span className="text-[11px] text-slate-700 dark:text-slate-300">
+                <span className="text-xs text-slate-700 dark:text-slate-300">
                   下の青い「▶ コードをテスト実行する」ボタンを押して、本物のGCCコンパイラで判定してみましょう！
                 </span>
               </div>
@@ -502,7 +502,7 @@ export const CodeChallengeRunner: React.FC<CodeChallengeRunnerProps> = ({ challe
             {/* 実行時エラー */}
             {result.program_error && (
               <div className="text-rose-700 dark:text-rose-400 whitespace-pre-wrap leading-relaxed pt-2 border-t border-slate-200 dark:border-slate-800">
-                <span className="px-2 py-0.5 rounded bg-rose-100 border border-rose-300 text-[10px] font-bold text-rose-900 dark:bg-rose-950/80 dark:border-rose-500/40 dark:text-rose-300 mr-2">
+                <span className="px-2 py-0.5 rounded bg-rose-100 border border-rose-300 text-xs font-bold text-rose-900 dark:bg-rose-950/80 dark:border-rose-500/40 dark:text-rose-300 mr-2">
                   RUNTIME ERROR
                 </span>
                 {result.program_error}

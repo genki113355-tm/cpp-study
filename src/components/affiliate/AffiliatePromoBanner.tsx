@@ -24,7 +24,7 @@ export const AffiliatePromoBanner: React.FC<AffiliatePromoBannerProps> = ({
   className = '',
   limit = 3,
   showTabs = true,
-  defaultExpanded = true,
+  defaultExpanded = false,
 }) => {
   // 後方互換マッピング
   const resolveInitialCategory = (): AffiliateCategory => {
@@ -229,7 +229,7 @@ export const AffiliatePromoBanner: React.FC<AffiliatePromoBannerProps> = ({
                   {banner.name}
                 </span>
                 {banner.badge && (
-                  <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0">
+                  <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 shrink-0">
                     {banner.badge}
                   </span>
                 )}
@@ -240,7 +240,7 @@ export const AffiliatePromoBanner: React.FC<AffiliatePromoBannerProps> = ({
                 <a
                   href={banner.linkUrl}
                   target="_blank"
-                  rel="nofollow noopener noreferrer"
+                  rel="nofollow sponsored noopener noreferrer"
                   className="block w-[300px] max-w-full h-[250px] flex items-center justify-center"
                 >
                   <img
@@ -272,7 +272,7 @@ export const AffiliatePromoBanner: React.FC<AffiliatePromoBannerProps> = ({
                   <a
                     href={banner.linkUrl}
                     target="_blank"
-                    rel="nofollow noopener noreferrer"
+                    rel="nofollow sponsored noopener noreferrer"
                     className="text-cyan-700 dark:text-cyan-400 hover:underline flex items-center gap-1 font-bold"
                   >
                     <span>公式サイトを見る</span>

@@ -11,6 +11,11 @@ export const SourceModal: React.FC<SourceModalProps> = ({ isOpen, onClose }) => 
 
   if (!isOpen) return null;
 
+  const downloadHref =
+    typeof window !== 'undefined' && window.location.pathname.startsWith('/cpp')
+      ? '/cpp/downloads/cpp-projects.zip'
+      : '/downloads/cpp-projects.zip';
+
   const buildCmd = `cd cpp-projects/chapter5
 g++ -std=c++17 main.cpp Game.cpp Player.cpp Item.cpp BitDrone.cpp Bullet.cpp Particle.cpp -o invader_ch5.exe
 ./invader_ch5.exe`;
@@ -46,16 +51,16 @@ g++ -std=c++17 main.cpp Game.cpp Player.cpp Item.cpp BitDrone.cpp Bullet.cpp Par
             <div className="text-sm font-bold text-slate-900 dark:text-white flex items-center justify-center sm:justify-start gap-2 flex-wrap">
               <span className="text-base">📦</span>
               <span>全7章のC++実機ソースコード一式</span>
-              <span className="text-[11px] font-mono px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-900 border border-cyan-300 dark:bg-cyan-950 dark:text-cyan-300 dark:border-cyan-500/30">
+              <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-900 border border-cyan-300 dark:bg-cyan-950 dark:text-cyan-300 dark:border-cyan-500/30">
                 ZIP形式 (約55KB)
               </span>
             </div>
             <p className="text-xs text-slate-700 dark:text-slate-300">
-              各章のCMakeLists.txt、ヘッダー、実装、Windows用起動バッチ（run.bat）を完全収録。
+              chapter1〜chapter7 の CMakeLists.txt・ヘッダー・実装・Windows コンソール用起動バッチ（&lt;windows.h&gt; / run.bat）を収録。C++11〜20 単体サンプルは各章テキスト内に掲載しています。
             </p>
           </div>
           <a
-            href="/downloads/cpp-projects.zip"
+            href={downloadHref}
             download="cpp-projects.zip"
             className="w-full sm:w-auto px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-500 hover:from-cyan-400 hover:to-blue-400 text-slate-950 font-bold font-mono text-sm transition shadow-lg shadow-cyan-500/30 active:scale-95 flex items-center justify-center gap-2 flex-shrink-0"
           >
@@ -66,36 +71,36 @@ g++ -std=c++17 main.cpp Game.cpp Player.cpp Item.cpp BitDrone.cpp Bullet.cpp Par
 
         {/* ファイルツリー */}
         <div className="p-4 rounded-xl bg-slate-50 dark:bg-slate-950 border border-slate-200 dark:border-slate-800 font-mono text-sm text-slate-800 dark:text-slate-200 space-y-2 mb-5">
-          <div className="flex items-center gap-2 text-cyan-300 font-bold">
-            <Folder className="w-4 h-4 text-cyan-400" />
+          <div className="flex items-center gap-2 text-cyan-700 dark:text-cyan-300 font-bold">
+            <Folder className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
             <span>cpp-projects/</span>
           </div>
           <div className="pl-5 space-y-1.5">
-            <div className="text-amber-300 font-semibold flex items-center gap-2">
+            <div className="text-amber-700 dark:text-amber-300 font-semibold flex items-center gap-2">
               <Folder className="w-4 h-4" />
               <span>chapter1/ (スパゲティ版: main.cpp, CMakeLists.txt, run.bat)</span>
             </div>
-            <div className="text-blue-300 font-semibold flex items-center gap-2">
+            <div className="text-blue-700 dark:text-blue-300 font-semibold flex items-center gap-2">
               <Folder className="w-4 h-4" />
               <span>chapter2/ (クラス分割版: Player, Invader, Bullet, main, run.bat)</span>
             </div>
-            <div className="text-emerald-300 font-semibold flex items-center gap-2">
+            <div className="text-emerald-700 dark:text-emerald-300 font-semibold flex items-center gap-2">
               <Folder className="w-4 h-4" />
               <span>chapter3/ (動的生成 &amp; パーティクル版: Particle, Game, etc.)</span>
             </div>
-            <div className="text-purple-300 font-semibold flex items-center gap-2">
+            <div className="text-purple-700 dark:text-purple-300 font-semibold flex items-center gap-2">
               <Folder className="w-4 h-4" />
               <span>chapter4/ (継承 &amp; ポリモーフィズム版: Enemy, Normal, Shield, Ufo, etc.)</span>
             </div>
-            <div className="text-cyan-300 font-semibold flex items-center gap-2">
+            <div className="text-cyan-700 dark:text-cyan-300 font-semibold flex items-center gap-2">
               <Folder className="w-4 h-4" />
               <span>chapter5/ (スマートポインタ &amp; RAII版: Item, BitDrone, Player, Game, etc.)</span>
             </div>
-            <div className="text-amber-400 font-semibold flex items-center gap-2">
+            <div className="text-amber-700 dark:text-amber-400 font-semibold flex items-center gap-2">
               <Folder className="w-4 h-4" />
               <span>chapter6/ (デザインパターン版: State, Observer, Achievement, Game, etc.)</span>
             </div>
-            <div className="text-emerald-400 font-semibold flex items-center gap-2">
+            <div className="text-emerald-700 dark:text-emerald-400 font-semibold flex items-center gap-2">
               <Folder className="w-4 h-4" />
               <span>chapter7/ (モダンECS完結版: Entity, Components, Systems, Game, etc.)</span>
             </div>
@@ -108,7 +113,7 @@ g++ -std=c++17 main.cpp Game.cpp Player.cpp Item.cpp BitDrone.cpp Bullet.cpp Par
             <span>第5章（スマートポインタ＆RAII版）のワンライナーコンパイルコマンド:</span>
             <button
               onClick={handleCopyCmd}
-              className="flex items-center gap-1.5 text-cyan-400 hover:text-cyan-300 font-sans font-medium"
+              className="flex items-center gap-1.5 text-cyan-700 dark:text-cyan-400 hover:text-cyan-600 dark:hover:text-cyan-300 font-sans font-medium"
             >
               {copiedCmd ? <Check className="w-4 h-4 text-emerald-400" /> : <Copy className="w-4 h-4 text-slate-600 dark:text-slate-400" />}
               <span>{copiedCmd ? 'コピー完了' : 'コピー'}</span>
@@ -121,7 +126,7 @@ g++ -std=c++17 main.cpp Game.cpp Player.cpp Item.cpp BitDrone.cpp Bullet.cpp Par
 
         <div className="mt-6 flex flex-wrap items-center justify-between gap-3 pt-4 border-t border-slate-200 dark:border-slate-800">
           <a
-            href="/downloads/cpp-projects.zip"
+            href={downloadHref}
             download="cpp-projects.zip"
             className="inline-flex items-center gap-2 text-cyan-700 hover:text-cyan-800 dark:text-cyan-400 dark:hover:text-cyan-300 text-xs sm:text-sm font-mono font-bold transition"
           >

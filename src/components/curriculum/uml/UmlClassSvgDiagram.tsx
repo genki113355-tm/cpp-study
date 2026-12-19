@@ -540,7 +540,7 @@ export const UmlClassSvgDiagram: React.FC<UmlClassSvgDiagramProps> = ({
 
               {/* 2段目：属性 (Attributes) */}
               <div className="p-2.5 border-b border-slate-200 dark:border-slate-800/80 bg-white/80 dark:bg-slate-950/60 space-y-1 shrink-0">
-                <span className="text-[9px] font-mono text-slate-500 uppercase tracking-wider block font-bold">
+                <span className="text-xs font-mono text-slate-500 uppercase tracking-wider block font-bold">
                   Attributes
                 </span>
                 {cls.attributes.length > 0 ? (
@@ -553,7 +553,7 @@ export const UmlClassSvgDiagram: React.FC<UmlClassSvgDiagramProps> = ({
                       <div
                         key={aIdx}
                         onClick={() => onSelectMember?.(attr, cls)}
-                        className={`text-[11px] font-mono flex items-center justify-between gap-1.5 px-1.5 py-1 rounded-lg cursor-pointer transition-all group ${
+                        className={`text-xs font-mono flex items-center justify-between gap-1.5 px-1.5 py-1 rounded-lg cursor-pointer transition-all group ${
                           isSelected
                             ? "bg-cyan-100 border border-cyan-400 text-cyan-950 dark:bg-cyan-950/90 dark:text-white shadow-md dark:shadow-cyan-950/50 ring-1 ring-cyan-400"
                             : "hover:bg-cyan-50 hover:border-cyan-300 dark:hover:bg-cyan-950/80 dark:hover:border-cyan-500/40 border border-transparent"
@@ -566,7 +566,7 @@ export const UmlClassSvgDiagram: React.FC<UmlClassSvgDiagramProps> = ({
                       >
                         <div className="flex items-center gap-1.5 min-w-0 flex-1">
                           <span
-                            className={`w-3.5 h-3.5 rounded flex items-center justify-center text-[9px] font-bold shrink-0 ${
+                            className={`w-3.5 h-3.5 rounded flex items-center justify-center text-xs font-bold shrink-0 ${
                               attr.visibility === "-"
                                 ? "text-rose-700 bg-rose-100 border border-rose-300 dark:text-red-400 dark:bg-red-950/90 dark:border-red-800/50"
                                 : attr.visibility === "+"
@@ -592,7 +592,7 @@ export const UmlClassSvgDiagram: React.FC<UmlClassSvgDiagramProps> = ({
                         </div>
                         {attr.codeLineRef && (
                           <span
-                            className={`text-[9px] font-mono shrink-0 px-1.5 py-0.5 rounded border transition-all flex items-center gap-1 ${
+                            className={`text-xs font-mono shrink-0 px-1.5 py-0.5 rounded border transition-all flex items-center gap-1 ${
                               isSelected
                                 ? "bg-cyan-500 text-slate-950 font-bold border-cyan-400"
                                 : "bg-cyan-100 text-cyan-800 border-cyan-300 dark:bg-cyan-950/60 dark:text-cyan-400 dark:border-cyan-800/40 group-hover:bg-cyan-200 dark:group-hover:bg-cyan-900 dark:group-hover:border-cyan-400"
@@ -609,13 +609,13 @@ export const UmlClassSvgDiagram: React.FC<UmlClassSvgDiagramProps> = ({
                     );
                   })
                 ) : (
-                  <span className="text-[10px] text-slate-600 italic block py-0.5">（なし）</span>
+                  <span className="text-xs text-slate-600 italic block py-0.5">（なし）</span>
                 )}
               </div>
 
               {/* 3段目：操作 (Operations) */}
               <div className="p-2.5 bg-slate-50/50 dark:bg-slate-950/30 space-y-1 flex-1">
-                <span className="text-[9px] font-mono text-slate-500 uppercase tracking-wider block font-bold">
+                <span className="text-xs font-mono text-slate-500 uppercase tracking-wider block font-bold">
                   Operations
                 </span>
                 {cls.operations.length > 0 ? (
@@ -628,7 +628,7 @@ export const UmlClassSvgDiagram: React.FC<UmlClassSvgDiagramProps> = ({
                       <div
                         key={oIdx}
                         onClick={() => onSelectMember?.(op, cls)}
-                        className={`text-[11px] font-mono flex items-center justify-between gap-1.5 px-1.5 py-1 rounded-lg cursor-pointer transition-all group ${
+                        className={`text-xs font-mono flex items-center justify-between gap-1.5 px-1.5 py-1 rounded-lg cursor-pointer transition-all group ${
                           isSelected
                             ? "bg-cyan-100 border border-cyan-400 text-cyan-950 dark:bg-cyan-950/90 dark:text-white shadow-md dark:shadow-cyan-950/50 ring-1 ring-cyan-400"
                             : "hover:bg-cyan-50 hover:border-cyan-300 dark:hover:bg-cyan-950/80 dark:hover:border-cyan-500/40 border border-transparent"
@@ -641,7 +641,7 @@ export const UmlClassSvgDiagram: React.FC<UmlClassSvgDiagramProps> = ({
                       >
                         <div className="flex items-center gap-1.5 min-w-0 flex-1">
                           <span
-                            className={`w-3.5 h-3.5 rounded flex items-center justify-center text-[9px] font-bold shrink-0 ${
+                            className={`w-3.5 h-3.5 rounded flex items-center justify-center text-xs font-bold shrink-0 ${
                               op.visibility === "+"
                                 ? "text-emerald-700 bg-emerald-100 border border-emerald-300 dark:text-emerald-400 dark:bg-emerald-950/90 dark:border-emerald-800/50"
                                 : op.visibility === "-"
@@ -667,7 +667,7 @@ export const UmlClassSvgDiagram: React.FC<UmlClassSvgDiagramProps> = ({
                         </div>
                         {op.codeLineRef && (
                           <span
-                            className={`text-[9px] font-mono shrink-0 px-1.5 py-0.5 rounded border transition-all flex items-center gap-1 ${
+                            className={`text-xs font-mono shrink-0 px-1.5 py-0.5 rounded border transition-all flex items-center gap-1 ${
                               isSelected
                                 ? "bg-cyan-500 text-slate-950 font-bold border-cyan-400"
                                 : "bg-cyan-100 text-cyan-800 border-cyan-300 dark:bg-cyan-950/60 dark:text-cyan-400 dark:border-cyan-800/40 group-hover:bg-cyan-200 dark:group-hover:bg-cyan-900 dark:group-hover:border-cyan-400"
@@ -684,7 +684,7 @@ export const UmlClassSvgDiagram: React.FC<UmlClassSvgDiagramProps> = ({
                     );
                   })
                 ) : (
-                  <span className="text-[10px] text-slate-600 italic block py-0.5">（なし）</span>
+                  <span className="text-xs text-slate-600 italic block py-0.5">（なし）</span>
                 )}
               </div>
             </div>

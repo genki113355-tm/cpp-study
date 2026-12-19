@@ -69,24 +69,24 @@ export const CPP_RECOMMENDED_PRODUCTS: BookItem[] = [
     tag: '🎮 ゲームループからECSまで動く設計論',
     icon: '📕',
     isbnOrKeyword: 'Game Programming Patterns ソフトウェア開発の問題解決メニュー',
-    priceHint: '定価 ¥4,400 前後',
+    priceHint: '定番設計書籍（Amazon・楽天）',
     description:
       'インベーダーやアクションゲームのアーキテクチャ設計に直結するデザインパターン（Command, Flyweight, State, Component）を平易なC++で図解。',
     recommendPoint: 'ペンギン生徒も愛読！当サイトのインベーダー設計の背景思想がスッキリ理解できる名著っす！'
   },
   {
     id: 'book-cpp20-pocket',
-    title: 'C++20 基本＆実践プログラミングガイド',
-    author: '技術書典・専門著者群',
-    publisher: '技術評論社',
+    title: 'Effective Modern C++（日本語版）',
+    author: 'Scott Meyers（高木信尚 訳）',
+    publisher: 'オライリー・ジャパン',
     category: 'モダンC++入門',
-    tag: '⚡️ Concepts・Ranges・コルーチンの即効活用',
+    tag: '⚡️ スマートポインタ・ムーブ・型推論の実践42項目',
     icon: '📙',
-    isbnOrKeyword: 'C++20 プログラミング',
-    priceHint: '定価 ¥3,500 前後',
+    isbnOrKeyword: 'Effective Modern C++ Scott Meyers',
+    priceHint: '定番リファレンス（Amazon・楽天）',
     description:
-      'テンプレートの制約（Concepts）、美しいパイプライン処理（Ranges）、モジュール化など、C++20の劇的な進化をコード例中心にマスター。',
-    recommendPoint: '古いC++しか知らないプログラマーが読むと、設計の簡潔さと型安全性に度肝を抜かれるぞ。'
+      'unique_ptr / shared_ptr / make_shared・std::move と右辺値参照・auto 型推論・ラムダ式の正しい使い分けを42項目で徹底解説するバイブル。',
+    recommendPoint: '古いC++98からモダンC++へ脱皮するなら必携！RAIIと所有権設計の根拠がスッキリ理解できるぞ。'
   }
 ];
 
@@ -110,7 +110,7 @@ export const NEWSLETTER_SAMPLES = [
     sender: 'シロクマ先生（シロクマTech C++設計室）<newsletter@shirokuma-tech.jp>',
     paragraphs: [
       'おはようございます！今朝のテーマは共有所有ポインタ「std::shared_ptr」の最適化です。',
-      'new std::shared_ptr<T>(new T()) と書くと制御ブロックとオブジェクト本体で2回のヒープ割当てが発生します。',
+      'std::shared_ptr<T>(new T()) と書くと制御ブロックとオブジェクト本体で2回のヒープ割当てが発生します。',
       '一方【std::make_shared<T>()】を使うと、単一の連続メモリブロックに両方を割り当てるためキャッシュ効率とパフォーマンスが大幅に向上します。'
     ],
     quizQuestion: 'Q: shared_ptrでヒープアロケーション回数を1回に抑える生成関数は？',

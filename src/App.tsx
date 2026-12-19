@@ -1,4 +1,4 @@
-import React, { useState, useEffect } from 'react';
+import React, { useState, useEffect, useRef } from 'react';
 import { ALL_CHAPTERS, getChapterBySlug, SLUG_REDIRECT_MAP } from './data/chapters';
 import { Navbar } from './components/layout/Navbar';
 import { Sidebar } from './components/layout/Sidebar';
@@ -160,18 +160,34 @@ const AppContent: React.FC = () => {
   // SEOメタ情報（title, description, OGP, canonical, JSON-LD）の動的同期
   useSEO({ currentSlug, chapter: currentChapter });
 
-  // Google アナリティクス (GA4) ページビュー送信
+  const initialGaPath =
+    typeof window !== 'undefined'
+      ? window.location.pathname.replace(/\/+$/, '') || '/'
+      : '/';
+  const lastTrackedPathRef = useRef<string>(initialGaPath);
+
+  // Google アナリティクス (GA4) ページビュー送信（初回ロードは index.html の gtag('config') と重複させない）
   useEffect(() => {
     const siteBaseTitle = 'シロクマC++ラボ 〜ゲーム開発で学ぶオブジェクト指向開発 レガシー設計からモダン設計まで〜';
     const pageTitle = currentSlug === 'top' || !currentChapter
       ? siteBaseTitle
       : `${currentChapter.title} | シロクマC++ラボ`;
 
+    const isSub = typeof window !== 'undefined' && window.location.pathname.startsWith('/cpp');
+    const prefix = isSub ? '/cpp' : '';
+    const rawPagePath = currentSlug === 'top' ? (prefix ? `${prefix}/` : '/') : `${prefix}/${currentSlug}`;
+    const normalizedPath = rawPagePath.replace(/\/+$/, '') || '/';
+
+    if (lastTrackedPathRef.current === normalizedPath) {
+      return;
+    }
+    lastTrackedPathRef.current = normalizedPath;
+
     if (typeof window !== 'undefined' && typeof (window as any).gtag === 'function') {
       (window as any).gtag('event', 'page_view', {
         page_title: pageTitle,
         page_location: window.location.href,
-        page_path: currentSlug === 'top' ? '/' : `/${currentSlug}`,
+        page_path: rawPagePath,
       });
     }
   }, [currentSlug, currentChapter]);

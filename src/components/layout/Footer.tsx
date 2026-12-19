@@ -1,5 +1,4 @@
-import React, { useState } from 'react';
-import { PrivacyPolicyModal } from './PrivacyPolicyModal';
+import React from 'react';
 import { Shield, Sparkles, Mail, Network } from 'lucide-react';
 import { getAssetUrl } from '../../utils/assetPath';
 
@@ -8,10 +7,7 @@ interface FooterProps {
 }
 
 export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
-  const [isPrivacyModalOpen, setIsPrivacyModalOpen] = useState<boolean>(false);
-
   return (
-    <>
       <footer className="border-t border-slate-200 dark:border-slate-800 bg-slate-100 dark:bg-[#070b14] py-10 text-center text-sm text-slate-600 dark:text-slate-400 font-mono transition-colors">
         <div className="max-w-4xl mx-auto px-4 space-y-4">
           <div className="flex items-center justify-center gap-2 text-slate-800 dark:text-slate-300 font-semibold flex-wrap">
@@ -60,7 +56,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                     シロクマ技術総合ポータル（全ラボの学習記録を集約）
                   </span>
                   <p className="text-xs text-slate-600 dark:text-slate-400 font-sans mt-0.5">
-                    C++設計・開発自動化・Qt GUI・ソナー音響・ネスペ対策・AIパスポートの総合学習プラットフォーム
+                    C++設計・開発自動化・Qt GUI・ソナー音響・ネットワーク技術・AIパスポートの総合学習プラットフォーム
                   </p>
                 </div>
               </div>
@@ -152,7 +148,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 </div>
               </a>
 
-              {/* 4. ネスペ直前対策ナビ */}
+              {/* 4. ネットワーク技術＆新試験ラボ */}
               <a
                 href="https://shirokuma-tech.jp/nw/"
                 target="_blank"
@@ -170,7 +166,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                       </span>
                     </div>
                     <span className="font-bold text-slate-800 dark:text-slate-200 group-hover:text-sky-600 dark:group-hover:text-sky-300 transition text-xs font-sans block">
-                      ネスペ直前対策ナビ
+                      NW・新試験ラボ
                     </span>
                     <p className="text-xs text-slate-600 dark:text-slate-400 font-sans mt-0.5 truncate">
                       午後記述 / DNS / 要点まとめ
@@ -240,7 +236,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <ul className="flex items-center justify-center gap-x-6 gap-y-2 text-xs font-sans flex-wrap list-none p-0 m-0">
               <li>
                 <a
-                  href="/about"
+                  href="/cpp/about"
                   onClick={(e) => {
                     if (onNavigate) {
                       e.preventDefault();
@@ -255,7 +251,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <a
-                  href="/privacy"
+                  href="/cpp/privacy"
                   onClick={(e) => {
                     if (onNavigate) {
                       e.preventDefault();
@@ -270,7 +266,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <a
-                  href="/contact"
+                  href="/cpp/contact"
                   onClick={(e) => {
                     if (onNavigate) {
                       e.preventDefault();
@@ -285,7 +281,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <a
-                  href="/sitemap"
+                  href="/cpp/sitemap"
                   onClick={(e) => {
                     if (onNavigate) {
                       e.preventDefault();
@@ -297,6 +293,24 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   <Network className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
                   <span>サイトマップ</span>
                 </a>
+              </li>
+              <li>
+                <a href="/es/" className="text-slate-600 dark:text-slate-400 hover:text-teal-700 underline underline-offset-4">💾 ES対策</a>
+              </li>
+              <li>
+                <a href="/linux/" className="text-slate-600 dark:text-slate-400 hover:text-orange-700 underline underline-offset-4">🐧 Linux/Git</a>
+              </li>
+              <li>
+                <a href="/sonarsim/" className="text-slate-600 dark:text-slate-400 hover:text-cyan-700 underline underline-offset-4">🎛️ SonarSim</a>
+              </li>
+              <li>
+                <a href="https://www.youtube.com/@sonarsim-lab" target="_blank" rel="noopener noreferrer" className="text-slate-600 dark:text-slate-400 hover:text-rose-600 underline underline-offset-4">▶ YouTube｜シロクマTech</a>
+              </li>
+              <li>
+                <a href="https://x.com/shirokuma_tech" target="_blank" rel="noopener noreferrer" className="text-slate-600 dark:text-slate-400 hover:text-sky-600 underline underline-offset-4">𝕏 @shirokuma_tech</a>
+              </li>
+              <li>
+                <a href="https://shirokuma-tech.jp/privacy/" className="text-slate-600 dark:text-slate-400 hover:text-cyan-700 underline underline-offset-4">全体ポリシー(/privacy/)</a>
               </li>
             </ul>
           </nav>
@@ -319,13 +333,6 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           </p>
         </div>
       </footer>
-
-      {/* プライバシーポリシーモーダル */}
-      <PrivacyPolicyModal
-        isOpen={isPrivacyModalOpen}
-        onClose={() => setIsPrivacyModalOpen(false)}
-      />
-    </>
   );
 };
 

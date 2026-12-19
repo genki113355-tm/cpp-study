@@ -686,6 +686,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
             </a>
 
             <a
+              href="https://shirokuma-tech.jp/sonarsim/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="group flex items-center justify-between px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900/80 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition shadow-sm"
+            >
+              <span className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-emerald-700 dark:group-hover:text-emerald-300 font-sans truncate">
+                🎬 SonarSim 動画講座
+              </span>
+              <span className="text-xs text-slate-500 dark:text-slate-400 font-mono shrink-0">↗</span>
+            </a>
+
+            <a
               href="https://shirokuma-tech.jp/sonar/"
               target="_blank"
               rel="noopener noreferrer"

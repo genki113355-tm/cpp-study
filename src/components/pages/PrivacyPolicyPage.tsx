@@ -35,11 +35,11 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate
         <div className="flex items-center gap-4 text-xs font-mono text-slate-500 dark:text-slate-400 pt-1 flex-wrap">
           <span className="flex items-center gap-1.5">
             <Calendar className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
-            <span>最終改定日: 2026年9月30日（制定日: 2026年9月19日）</span>
+            <span>最終改定日: 2026年12月18日（制定日: 2026年9月19日）</span>
           </span>
           <span className="flex items-center gap-1.5">
             <Building className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
-            <span>運営者: シロクマC++ラボ 技術編集部</span>
+            <span>運営者: シロクマ技術開発室（シロクマC++ラボ 技術編集部）</span>
           </span>
         </div>
       </header>
@@ -58,7 +58,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate
           </div>
           <div className="space-y-3 text-slate-700 dark:text-slate-300">
             <p>
-              当サイト（<span className="text-cyan-700 dark:text-cyan-300 font-mono font-semibold">https://shirokuma-tech.jp/cpp</span>）では、第三者配信の広告サービス「Google AdSense（グーグルアドセンス）」を利用しています。
+              当サイト（<span className="text-cyan-700 dark:text-cyan-300 font-mono font-semibold">https://shirokuma-tech.jp/cpp</span>）では、第三者配信の広告サービス「Google AdSense（グーグルアドセンス）」や、A8.net、楽天アフィリエイト、Amazonアソシエイト・プログラム等のアフィリエイトプログラムを利用しています。Amazonのアソシエイトとして、シロクマ技術開発室は適格販売により収入を得ています。
             </p>
             <p>
               Google などの第三者広告配信事業者は、ユーザーの興味に応じた商品やサービスの広告を表示するため、当サイトや他のウェブサイトへのアクセス情報に基づき「Cookie（クッキー）」を使用することがあります。このCookieには、氏名、住所、メールアドレス、電話番号などの個人を特定できる情報は含まれません。

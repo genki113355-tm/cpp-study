@@ -289,7 +289,7 @@ export const StepByStepLab: React.FC<StepByStepLabProps> = ({ chapterSlug }) => 
                 {currentStep.codeFilename}
               </span>
             </div>
-            <span className="text-[11px] font-mono text-slate-500">C++20</span>
+            <span className="text-xs font-mono text-slate-500">C++20</span>
           </div>
 
           {/* コード本文 */}

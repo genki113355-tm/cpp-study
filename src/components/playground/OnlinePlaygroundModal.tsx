@@ -112,11 +112,11 @@ export const OnlinePlaygroundModal: React.FC<OnlinePlaygroundModalProps> = ({
             <div>
               <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2 font-sans leading-tight">
                 <span>C++オンライン実行ラボ</span>
-                <span className="text-[10px] font-mono px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-900 border border-cyan-300 dark:bg-cyan-950 dark:text-cyan-400 dark:border-cyan-500/30">
+                <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-900 border border-cyan-300 dark:bg-cyan-950 dark:text-cyan-400 dark:border-cyan-500/30">
                   GCC C++23
                 </span>
               </h2>
-              <p className="text-[11px] text-slate-600 dark:text-slate-400 font-mono hidden sm:block">
+              <p className="text-xs text-slate-600 dark:text-slate-400 font-mono hidden sm:block">
                 ブラウザ上で即座にコンパイル・実行できる自由サンドボックス
               </p>
             </div>
@@ -225,7 +225,7 @@ export const OnlinePlaygroundModal: React.FC<OnlinePlaygroundModalProps> = ({
               <div className="bg-sky-50/70 dark:bg-[#080e1d] border-b border-sky-100 dark:border-slate-800 p-3.5 sm:p-4 text-xs space-y-3 overflow-y-auto max-h-[36vh] select-text animate-fadeIn">
                 <div className="flex items-center justify-between gap-2 flex-wrap">
                   <div className="flex items-center gap-2">
-                    <span className="px-2 py-0.5 rounded-md bg-cyan-100 text-cyan-900 border border-cyan-300 dark:bg-cyan-950 dark:text-cyan-300 dark:border-cyan-500/40 font-mono font-bold text-[11px]">
+                    <span className="px-2 py-0.5 rounded-md bg-cyan-100 text-cyan-900 border border-cyan-300 dark:bg-cyan-950 dark:text-cyan-300 dark:border-cyan-500/40 font-mono font-bold text-xs">
                       [{currentTemplate.badge}] {currentTemplate.category}
                     </span>
                     <h3 className="font-bold text-slate-900 dark:text-white text-xs sm:text-sm font-sans">
@@ -235,7 +235,7 @@ export const OnlinePlaygroundModal: React.FC<OnlinePlaygroundModalProps> = ({
 
                   <button
                     onClick={() => setShowExplanation(false)}
-                    className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:text-slate-200 text-[11px] font-mono flex items-center gap-1 cursor-pointer"
+                    className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:text-slate-200 text-xs font-mono flex items-center gap-1 cursor-pointer"
                   >
                     <span>閉じる</span>
                     <ChevronUp className="w-3.5 h-3.5" />
@@ -251,11 +251,11 @@ export const OnlinePlaygroundModal: React.FC<OnlinePlaygroundModalProps> = ({
                 {/* 着眼点 & 実験ヒント */}
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-2.5">
                   <div className="p-2.5 rounded-xl bg-white/90 dark:bg-slate-950/60 border border-sky-100 dark:border-slate-800/80 space-y-1.5 shadow-sm">
-                    <div className="text-[11px] font-mono font-bold text-cyan-800 dark:text-cyan-300 flex items-center gap-1.5">
+                    <div className="text-xs font-mono font-bold text-cyan-800 dark:text-cyan-300 flex items-center gap-1.5">
                       <Sparkles className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
                       <span>C++学習の注目ポイント:</span>
                     </div>
-                    <ul className="space-y-1 text-[11px] text-slate-700 dark:text-slate-300 font-sans">
+                    <ul className="space-y-1 text-xs text-slate-700 dark:text-slate-300 font-sans">
                       {currentTemplate.points.map((point, idx) => (
                         <li key={idx} className="flex items-start gap-1.5">
                           <span className="text-cyan-600 dark:text-cyan-400 font-mono mt-0.5">•</span>
@@ -266,11 +266,11 @@ export const OnlinePlaygroundModal: React.FC<OnlinePlaygroundModalProps> = ({
                   </div>
 
                   <div className="p-2.5 rounded-xl bg-amber-50/90 dark:bg-amber-950/20 border border-amber-200 dark:border-amber-500/30 space-y-1.5 shadow-sm">
-                    <div className="text-[11px] font-mono font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
+                    <div className="text-xs font-mono font-bold text-amber-800 dark:text-amber-300 flex items-center gap-1.5">
                       <Code2 className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
                       <span>やってみよう！実験ヒント:</span>
                     </div>
-                    <ul className="space-y-1 text-[11px] text-amber-900 dark:text-amber-200/90 font-sans">
+                    <ul className="space-y-1 text-xs text-amber-900 dark:text-amber-200/90 font-sans">
                       {currentTemplate.experimentTips.map((tip, idx) => (
                         <li key={idx} className="flex items-start gap-1.5">
                           <span className="text-amber-600 dark:text-amber-400 font-mono mt-0.5">▶</span>
@@ -333,7 +333,7 @@ export const OnlinePlaygroundModal: React.FC<OnlinePlaygroundModalProps> = ({
             {/* 標準入力ボックス（展開時） */}
             {showStdin && (
               <div className="p-3 bg-white dark:bg-slate-950 border-b border-sky-100 dark:border-slate-800">
-                <label className="block text-[11px] font-mono text-slate-700 dark:text-slate-400 mb-1">
+                <label className="block text-xs font-mono text-slate-700 dark:text-slate-400 mb-1">
                   標準入力（cin に渡す値）:
                 </label>
                 <textarea
@@ -354,7 +354,7 @@ export const OnlinePlaygroundModal: React.FC<OnlinePlaygroundModalProps> = ({
                   <span>コンソール出力</span>
                 </span>
                 {result && (
-                  <span className="text-[11px]">
+                  <span className="text-xs">
                     Status: <span className={result.status === 0 ? 'text-emerald-600 dark:text-emerald-400 font-bold' : 'text-rose-600 dark:text-rose-400 font-bold'}>{result.status}</span>
                     {result.executionTimeMs !== undefined && ` (${result.executionTimeMs}ms)`}
                   </span>
@@ -374,7 +374,7 @@ export const OnlinePlaygroundModal: React.FC<OnlinePlaygroundModalProps> = ({
                     {/* コンパイルエラー */}
                     {result.compiler_error && (
                       <div className="text-rose-700 dark:text-rose-400 whitespace-pre-wrap pb-2">
-                        <span className="px-1.5 py-0.5 rounded bg-rose-100 border border-rose-300 text-rose-900 dark:bg-rose-950/80 dark:border-rose-500/40 dark:text-rose-300 text-[10px] font-bold mr-1.5">
+                        <span className="px-1.5 py-0.5 rounded bg-rose-100 border border-rose-300 text-rose-900 dark:bg-rose-950/80 dark:border-rose-500/40 dark:text-rose-300 text-xs font-bold mr-1.5">
                           COMPILE ERROR
                         </span>
                         {result.compiler_error}
@@ -383,7 +383,7 @@ export const OnlinePlaygroundModal: React.FC<OnlinePlaygroundModalProps> = ({
 
                     {/* 警告 */}
                     {result.compiler_output && !result.compiler_error && (
-                      <div className="text-amber-800 dark:text-amber-400 whitespace-pre-wrap opacity-80 text-[11px] pb-1">
+                      <div className="text-amber-800 dark:text-amber-400 whitespace-pre-wrap opacity-80 text-xs pb-1">
                         {result.compiler_output}
                       </div>
                     )}
@@ -404,7 +404,7 @@ export const OnlinePlaygroundModal: React.FC<OnlinePlaygroundModalProps> = ({
                     {/* 実行時エラー */}
                     {result.program_error && (
                       <div className="text-rose-700 dark:text-rose-400 whitespace-pre-wrap pt-2 border-t border-slate-200 dark:border-slate-800">
-                        <span className="px-1.5 py-0.5 rounded bg-rose-100 border border-rose-300 text-rose-900 dark:bg-rose-950/80 dark:border-rose-500/40 dark:text-rose-300 text-[10px] font-bold mr-1.5">
+                        <span className="px-1.5 py-0.5 rounded bg-rose-100 border border-rose-300 text-rose-900 dark:bg-rose-950/80 dark:border-rose-500/40 dark:text-rose-300 text-xs font-bold mr-1.5">
                           RUNTIME ERROR
                         </span>
                         {result.program_error}

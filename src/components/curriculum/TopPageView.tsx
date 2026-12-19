@@ -352,6 +352,76 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
         </div>
       </section>
 
+      {/* 🎬 YouTube ずんだもん解説動画セクション（モダン C++ 全 8 話・9:46） */}
+      <section aria-label="YouTube 解説動画" className="rounded-3xl bg-gradient-to-br from-slate-900 via-[#1f1028] to-slate-900 border border-rose-500/40 p-6 sm:p-8 shadow-xl text-white">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
+          <a
+            href="https://youtu.be/wCk7bgxBAis"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="lg:col-span-5 group relative rounded-2xl overflow-hidden border border-rose-400/50 bg-slate-950 shadow-lg block aspect-video"
+          >
+            <img
+              src="https://i.ytimg.com/vi/wCk7bgxBAis/maxresdefault.jpg"
+              onError={(e) => {
+                e.currentTarget.src = 'https://i.ytimg.com/vi/wCk7bgxBAis/hqdefault.jpg';
+              }}
+              alt="生ポインタ・スパゲティ卒業！モダン C++（C++11〜20）設計ビフォー／アフター全 8 話"
+              loading="lazy"
+              className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-300"
+            />
+            <span className="absolute bottom-2.5 right-2.5 px-2.5 py-0.5 rounded-md bg-black/85 text-white font-mono text-xs font-bold">
+              9:46 • 全8話
+            </span>
+          </a>
+
+          <div className="lg:col-span-7 space-y-3.5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-400/40 text-rose-200 font-mono text-xs font-bold">
+              <span>🎬</span>
+              <span>YOUTUBE ずんだもん解説動画連動 • チャプター付き</span>
+            </div>
+            <h2 className="text-xl sm:text-2xl font-black text-white leading-snug">
+              生ポインタ・スパゲティ卒業！モダン C++（C++11〜20）設計ビフォー／アフター全 8 話
+            </h2>
+            <p className="text-xs sm:text-sm text-slate-300 leading-relaxed">
+              本サイトのモダン C++ 編＆配布サンプル（<code className="text-rose-200">cpp-projects.zip</code>）の核心を 9 分 46 秒で一気に俯瞰できる解説動画です。テキストを読む前の予習・復習に最適！
+            </p>
+            <div className="flex flex-wrap gap-1.5 text-[11px] font-mono">
+              {['unique_ptr', 'std::move', 'ラムダ式', 'optional / string_view', 'scoped_lock / jthread', 'ECS', 'C++20 Ranges'].map((tag) => (
+                <span key={tag} className="px-2.5 py-0.5 rounded-lg bg-slate-800/90 border border-slate-700 text-slate-200 font-semibold">
+                  {tag}
+                </span>
+              ))}
+            </div>
+            <div className="pt-1 flex flex-wrap items-center gap-2.5">
+              <a
+                href="https://youtu.be/wCk7bgxBAis"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-400 hover:to-pink-400 text-white font-black text-sm shadow-lg transition-all"
+              >
+                <span>▶ YouTube で視聴する</span>
+                <span>↗</span>
+              </a>
+              <a
+                href="https://youtu.be/LvvktGpUJok"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-emerald-500/40 font-bold text-xs sm:text-sm transition-colors"
+              >
+                <span>関連：Qt 6 実践動画（全2本）↗</span>
+              </a>
+              <a
+                href="https://shirokuma-tech.jp/sonarsim/"
+                className="inline-flex items-center gap-1.5 px-3.5 py-2.5 rounded-xl bg-slate-800 hover:bg-slate-700 text-cyan-300 border border-cyan-500/40 font-bold text-xs sm:text-sm transition-colors"
+              >
+                <span>SonarSim 動画講座へ →</span>
+              </a>
+            </div>
+          </div>
+        </div>
+      </section>
+
       {/* 2. 4大カリキュラムトラック（ゆとりのある2×2カード） */}
       <section className="space-y-6">
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4">

@@ -39,11 +39,11 @@ export const useSEO = ({ currentSlug, chapter }: UseSEOProps) => {
     if (STATIC_PAGE_META[currentSlug]) {
       pageTitle = STATIC_PAGE_META[currentSlug].title;
       pageDesc = STATIC_PAGE_META[currentSlug].desc;
-      pageUrl = `${baseUrl}/${currentSlug}`;
+      pageUrl = `${baseUrl}/${currentSlug}/`;
     } else if (currentSlug !== 'top' && chapter) {
       pageTitle = `${chapter.title} | シロクマC++ラボ`;
       pageDesc = `${chapter.subtitle}。${chapter.description.slice(0, 120)}...`;
-      pageUrl = `${baseUrl}/${chapter.slug}`;
+      pageUrl = `${baseUrl}/${chapter.slug}/`;
     }
 
     document.title = pageTitle;
@@ -139,7 +139,7 @@ export const useSEO = ({ currentSlug, chapter }: UseSEOProps) => {
           'author': {
             '@type': 'Organization',
             'name': 'シロクマC++ラボ',
-            'url': baseUrl,
+            'url': `${baseUrl}/`,
           },
           'publisher': {
             '@type': 'Organization',

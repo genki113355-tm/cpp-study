@@ -1444,11 +1444,11 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
           <Terminal className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-400" />
           <h3 className="font-mono text-sm sm:text-base font-bold text-slate-900 dark:text-slate-100 flex items-center gap-2 flex-wrap">
             <span>Webコンソール実行エミュレータ</span>
-            <span className={`text-[11px] sm:text-xs px-2.5 py-0.5 rounded-full border font-sans font-semibold ${vInfo.color}`}>
+            <span className={`text-xs px-2.5 py-0.5 rounded-full border font-sans font-semibold ${vInfo.color}`}>
               {vInfo.name}
             </span>
             {chapterCode && (
-              <span className="text-[10px] sm:text-xs px-2 py-0.5 rounded-full border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 font-mono">
+              <span className="text-xs px-2 py-0.5 rounded-full border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 font-mono">
                 {chapterCode} 収録
               </span>
             )}
@@ -1596,11 +1596,11 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
                 </div>
                 <div className="space-y-1.5 flex-1">
                   <div className="text-xs text-rose-300/90 bg-rose-950/40 p-2 rounded-lg border border-rose-900/40">
-                    <span className="font-bold text-rose-400 block text-[10px] mb-0.5">【前章での状態】</span>
+                    <span className="font-bold text-rose-400 block text-xs mb-0.5">【前章での状態】</span>
                     <span className="leading-snug">{item.before}</span>
                   </div>
                   <div className="text-xs text-emerald-300 bg-emerald-950/40 p-2 rounded-lg border border-emerald-900/40">
-                    <span className="font-bold text-emerald-400 block text-[10px] mb-0.5">【本章での進化！】</span>
+                    <span className="font-bold text-emerald-400 block text-xs mb-0.5">【本章での進化！】</span>
                     <span className="leading-snug font-semibold">{item.after}</span>
                   </div>
                 </div>
@@ -1655,7 +1655,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
                 onChange={(e) => setPlayerSpeed(Number(e.target.value))}
                 className="w-full accent-cyan-400 cursor-pointer"
               />
-              <span className="text-[10px] text-slate-600 dark:text-slate-400 font-mono block">`constexpr int kPlayerSpeed`</span>
+              <span className="text-xs text-slate-600 dark:text-slate-400 font-mono block">`constexpr int kPlayerSpeed`</span>
             </div>
 
             {/* 最大連射数 */}
@@ -1673,7 +1673,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
                 onChange={(e) => setMaxBullets(Number(e.target.value))}
                 className="w-full accent-amber-400 cursor-pointer"
               />
-              <span className="text-[10px] text-slate-600 dark:text-slate-400 font-mono block">`constexpr size_t kMaxBullets`</span>
+              <span className="text-xs text-slate-600 dark:text-slate-400 font-mono block">`constexpr size_t kMaxBullets`</span>
             </div>
 
             {/* 敵行軍スピード倍率 */}
@@ -1691,7 +1691,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
                 onChange={(e) => setEnemySpeedMul(Number(e.target.value))}
                 className="w-full accent-rose-400 cursor-pointer"
               />
-              <span className="text-[10px] text-slate-600 dark:text-slate-400 font-mono block">`constexpr float kEnemySpeedMul`</span>
+              <span className="text-xs text-slate-600 dark:text-slate-400 font-mono block">`constexpr float kEnemySpeedMul`</span>
             </div>
 
             {/* 3WAYショットトグル */}
@@ -1709,7 +1709,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
               >
                 {sandboxTripleShot || hasTripleShot ? '✨ 3WAY 有効化中' : '通常弾 (単発)'}
               </button>
-              <span className="text-[10px] text-slate-600 dark:text-slate-400 font-mono block">`constexpr bool kEnableTripleShot`</span>
+              <span className="text-xs text-slate-600 dark:text-slate-400 font-mono block">`constexpr bool kEnableTripleShot`</span>
             </div>
           </div>
 
@@ -1727,7 +1727,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
       {!isFirstChapter && (
         <div className="mb-2 px-3 py-1.5 rounded-lg bg-sky-50/90 dark:bg-slate-900/80 border border-sky-200 dark:border-slate-800 text-xs text-slate-800 dark:text-slate-300 flex items-center justify-between gap-2 font-mono flex-wrap">
           <div className="flex items-center gap-2 flex-1 min-w-0">
-            <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-950/80 dark:border-amber-500/40 dark:text-amber-300 font-bold text-[10px] sm:text-[11px] flex-shrink-0 flex items-center gap-1">
+            <span className="px-1.5 py-0.5 rounded bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-950/80 dark:border-amber-500/40 dark:text-amber-300 font-bold text-xs flex-shrink-0 flex items-center gap-1">
               <Sparkles className="w-3 h-3 text-amber-400" />
               <span>前章（{evolution.previousChapter}）からの変化</span>
             </span>
@@ -1735,7 +1735,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
           </div>
           <button
             onClick={() => setShowEvolutionDiff((prev) => !prev)}
-            className="text-[11px] text-cyan-700 dark:text-cyan-400 hover:text-cyan-900 dark:hover:text-cyan-300 underline flex-shrink-0 font-bold ml-auto"
+            className="text-xs text-cyan-700 dark:text-cyan-400 hover:text-cyan-900 dark:hover:text-cyan-300 underline flex-shrink-0 font-bold ml-auto"
           >
             {showEvolutionDiff ? '差分を閉じる ▲' : '前章との違いを見る ▼'}
           </button>
@@ -1767,7 +1767,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
           </div>
         ) : (
           <div className="w-full max-w-full overflow-x-auto flex justify-center py-1 flex-1">
-            <div className={`${isModal ? 'text-xs sm:text-sm md:text-base lg:text-lg leading-[1.2]' : 'text-[10px] min-[360px]:text-[11px] min-[400px]:text-xs sm:text-sm md:text-[15px] lg:text-[16px] leading-[1.15]'} font-bold tracking-wider sm:tracking-widest text-center whitespace-pre font-mono`}>
+            <div className={`${isModal ? 'text-xs sm:text-sm md:text-base lg:text-lg leading-[1.2]' : 'text-xs min-[360px]:text-xs min-[400px]:text-xs sm:text-sm md:text-[15px] lg:text-[16px] leading-[1.15]'} font-bold tracking-wider sm:tracking-widest text-center whitespace-pre font-mono`}>
               {grid.map((row, y) => (
                 <div key={y} className="flex justify-center">
                   {row.map((ch, x) => {
@@ -1799,7 +1799,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
         )}
 
         {/* HUDステータスライン */}
-        <div className="w-full max-w-2xl mt-2 sm:mt-2.5 pt-1.5 sm:pt-2 border-t border-slate-800/80 flex items-center justify-between text-[11px] sm:text-xs font-mono text-slate-600 dark:text-slate-400 px-1 sm:px-2 flex-wrap gap-2">
+        <div className="w-full max-w-2xl mt-2 sm:mt-2.5 pt-1.5 sm:pt-2 border-t border-slate-800/80 flex items-center justify-between text-xs font-mono text-slate-600 dark:text-slate-400 px-1 sm:px-2 flex-wrap gap-2">
           <div>
             <span className="text-slate-500 font-bold">SCORE:</span>{' '}
             <span className="text-amber-400 font-bold text-xs sm:text-sm">{score}</span>
@@ -1884,11 +1884,11 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
             <div className="text-center max-w-lg w-full my-auto space-y-3 py-2">
               {/* ステージバッジ */}
               <div className="flex items-center justify-center gap-2 flex-wrap">
-                <span className={`text-[10px] sm:text-xs px-2.5 py-0.5 rounded-full border font-mono font-bold ${titleInfo.stageColor}`}>
+                <span className={`text-xs px-2.5 py-0.5 rounded-full border font-mono font-bold ${titleInfo.stageColor}`}>
                   {titleInfo.stage}
                 </span>
                 {chapterCode && (
-                  <span className="text-[10px] sm:text-xs px-2 py-0.5 rounded-full border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 font-mono">
+                  <span className="text-xs px-2 py-0.5 rounded-full border border-slate-300 dark:border-slate-700 bg-slate-100 dark:bg-slate-900 text-slate-700 dark:text-slate-300 font-mono">
                     {chapterCode} 収録
                   </span>
                 )}
@@ -1903,7 +1903,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
               </div>
 
               {chapterTitle && (
-                <div className="text-[11px] sm:text-xs text-slate-300 font-mono truncate max-w-sm mx-auto">
+                <div className="text-xs text-slate-300 font-mono truncate max-w-sm mx-auto">
                   <span>章：{chapterTitle}</span>
                 </div>
               )}
@@ -1920,7 +1920,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
                   <Play className="w-5 h-5 fill-slate-950 text-slate-950" />
                   <span>ゲーム開始 ▶ [SPACE または 画面クリック]</span>
                 </button>
-                <div className="text-[11px] text-cyan-300 font-mono text-center mt-1.5 font-bold">
+                <div className="text-xs text-cyan-300 font-mono text-center mt-1.5 font-bold">
                   👆 画面のどこをクリックしても、SPACE / 矢印キーでも即スタート！
                 </div>
               </div>
@@ -1928,13 +1928,13 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
               {/* 🔄 前章からのゲーム進化差分（L2以降） または 初章ミッション案内（L1） */}
               {!isFirstChapter ? (
                 <>
-                  <div className="bg-slate-900/90 rounded-xl border-2 border-amber-500/40 p-2.5 sm:p-3 text-left space-y-2 font-mono text-[11px] sm:text-xs shadow-lg">
+                  <div className="bg-slate-900/90 rounded-xl border-2 border-amber-500/40 p-2.5 sm:p-3 text-left space-y-2 font-mono text-xs shadow-lg">
                     <div className="flex items-center justify-between gap-1 flex-wrap border-b border-slate-800 pb-1.5">
                       <div className="text-amber-300 font-bold flex items-center gap-1.5 text-xs">
                         <Sparkles className="w-3.5 h-3.5 text-amber-400 flex-shrink-0" />
                         <span>前章（{evolution.previousChapter}）からの進化点:</span>
                       </div>
-                      <span className="text-[10px] text-slate-300">
+                      <span className="text-xs text-slate-300">
                         C++設計 ＆ ゲーム挙動差分
                       </span>
                     </div>
@@ -1945,7 +1945,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
 
                     <div className="space-y-1.5 pt-0.5">
                       {evolution.diffItems.map((item, idx) => (
-                        <div key={idx} className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-[10px] sm:text-[11px] bg-slate-950/70 p-1.5 rounded-lg border border-slate-800/80">
+                        <div key={idx} className="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-xs bg-slate-950/70 p-1.5 rounded-lg border border-slate-800/80">
                           <div className="text-rose-300/90 flex items-start gap-1">
                             <span className="text-rose-400 font-bold flex-shrink-0">【前章】</span>
                             <span className="leading-tight">{item.before}</span>
@@ -1959,7 +1959,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
                     </div>
                   </div>
 
-                  <p className="text-[10px] sm:text-xs text-slate-300 font-mono italic leading-relaxed text-left px-1">
+                  <p className="text-xs text-slate-300 font-mono italic leading-relaxed text-left px-1">
                     💡 <span className="text-cyan-300 font-bold">C++設計の狙い: </span>{evolution.cppArchitecturePoint}
                   </p>
                 </>
@@ -1969,10 +1969,10 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
                     <Target className="w-3.5 h-3.5 text-cyan-400 flex-shrink-0" />
                     <span>ミッション目標 ＆ 操作方法:</span>
                   </div>
-                  <p className="text-slate-200 text-[11px] sm:text-xs leading-relaxed">
+                  <p className="text-slate-200 text-xs leading-relaxed">
                     迫りくるインベーダー編隊（10機）を迎撃し、地球防衛ラインを死守せよ！
                   </p>
-                  <div className="grid grid-cols-2 gap-2 text-[10px] sm:text-[11px] pt-0.5">
+                  <div className="grid grid-cols-2 gap-2 text-xs pt-0.5">
                     <div className="bg-slate-950/80 p-1.5 rounded-lg border border-slate-800 text-slate-200 flex items-center gap-1.5">
                       <span className="text-cyan-400 font-bold px-1 py-0.5 rounded bg-cyan-950/80 border border-cyan-500/30">[←] [→]</span>
                       <span>左右移動</span>
@@ -1982,7 +1982,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
                       <span>単発射撃</span>
                     </div>
                   </div>
-                  <p className="text-[10px] sm:text-[11px] text-slate-300 pt-0.5">
+                  <p className="text-xs text-slate-300 pt-0.5">
                     💡 <span className="text-cyan-300 font-semibold">C++設計の狙い: </span>1ファイル・グローバル変数・単発弾による手続き型コードの限界を体感します。
                   </p>
                 </div>
@@ -2092,26 +2092,26 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
       {/* 操作ガイド ＆ モバイル対応バーチャルゲームパッド */}
       <div className="mt-2.5 pt-2 border-t border-slate-200 dark:border-slate-800/80 space-y-2">
         {/* キーボード案内 */}
-        <div className="flex flex-col sm:flex-row items-center justify-between gap-1.5 text-[11px] sm:text-xs text-slate-700 dark:text-slate-300 font-mono">
+        <div className="flex flex-col sm:flex-row items-center justify-between gap-1.5 text-xs text-slate-700 dark:text-slate-300 font-mono">
           <div className="flex items-center gap-1.5 flex-wrap">
             <Gamepad2 className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
             <span className="font-bold text-slate-800 dark:text-slate-200">操作方法:</span>
-            <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 font-bold text-[10px] sm:text-xs">A / ←</kbd>
-            <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 font-bold text-[10px] sm:text-xs">D / →</kbd>
+            <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 font-bold text-xs">A / ←</kbd>
+            <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 font-bold text-xs">D / →</kbd>
             <span className="text-slate-600 dark:text-slate-400">移動</span>
-            <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 font-bold text-[10px] sm:text-xs">Space</kbd>
+            <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-100 font-bold text-xs">Space</kbd>
             <span className="text-slate-600 dark:text-slate-400">発射</span>
-            <kbd className="px-1.5 py-0.5 rounded bg-amber-50 dark:bg-slate-800 border border-amber-300 dark:border-slate-700 text-amber-900 dark:text-amber-300 font-bold text-[10px] sm:text-xs">P</kbd>
+            <kbd className="px-1.5 py-0.5 rounded bg-amber-50 dark:bg-slate-800 border border-amber-300 dark:border-slate-700 text-amber-900 dark:text-amber-300 font-bold text-xs">P</kbd>
             <span className="text-slate-600 dark:text-slate-400">ポーズ</span>
-            <kbd className="px-1.5 py-0.5 rounded bg-rose-50 dark:bg-slate-800 border border-rose-300 dark:border-slate-700 text-rose-900 dark:text-rose-300 font-bold text-[10px] sm:text-xs">R</kbd>
+            <kbd className="px-1.5 py-0.5 rounded bg-rose-50 dark:bg-slate-800 border border-rose-300 dark:border-slate-700 text-rose-900 dark:text-rose-300 font-bold text-xs">R</kbd>
             <span className="text-slate-600 dark:text-slate-400">リトライ</span>
-            <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-300 font-bold text-[10px] sm:text-xs">Q / Esc</kbd>
+            <kbd className="px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700 text-slate-800 dark:text-slate-300 font-bold text-xs">Q / Esc</kbd>
             <span className="text-slate-600 dark:text-slate-400">終了</span>
           </div>
 
           <button
             onClick={() => setShowVirtualPad((prev) => !prev)}
-            className="text-[11px] sm:text-xs text-cyan-700 dark:text-cyan-400 hover:text-cyan-900 dark:hover:text-cyan-300 flex items-center gap-1 transition font-bold cursor-pointer"
+            className="text-xs text-cyan-700 dark:text-cyan-400 hover:text-cyan-900 dark:hover:text-cyan-300 flex items-center gap-1 transition font-bold cursor-pointer"
           >
             <Smartphone className="w-3 h-3" />
             <span>{showVirtualPad ? 'パッド非表示' : 'パッド表示'}</span>
@@ -2141,7 +2141,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
                   aria-label="左移動（長押し対応）"
                 >
                   <span>◀</span>
-                  <span className="text-[8px] text-slate-600 dark:text-slate-400 font-sans tracking-tight leading-none">LEFT</span>
+                  <span className="text-xs text-slate-600 dark:text-slate-400 font-sans tracking-tight leading-none">LEFT</span>
                 </button>
 
                 <button
@@ -2161,7 +2161,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
                   aria-label="右移動（長押し対応）"
                 >
                   <span>▶</span>
-                  <span className="text-[8px] text-slate-600 dark:text-slate-400 font-sans tracking-tight leading-none">RIGHT</span>
+                  <span className="text-xs text-slate-600 dark:text-slate-400 font-sans tracking-tight leading-none">RIGHT</span>
                 </button>
               </div>
 
@@ -2169,7 +2169,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
               <div className="flex flex-col items-center gap-1">
                 <button
                   onClick={togglePause}
-                  className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg bg-white hover:bg-slate-50 active:bg-slate-100 border border-slate-300 text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:active:bg-slate-600 dark:border-slate-700 dark:text-slate-200 text-[11px] sm:text-xs font-mono font-bold flex items-center gap-1 transition active:scale-95 shadow"
+                  className="px-2.5 py-1 sm:px-3 sm:py-1.5 rounded-lg bg-white hover:bg-slate-50 active:bg-slate-100 border border-slate-300 text-slate-800 dark:bg-slate-800 dark:hover:bg-slate-700 dark:active:bg-slate-600 dark:border-slate-700 dark:text-slate-200 text-xs font-mono font-bold flex items-center gap-1 transition active:scale-95 shadow"
                 >
                   {scene === 'paused' ? (
                     <>
@@ -2194,7 +2194,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
                   )}
                 </button>
 
-                <div className="text-[9px] text-slate-600 dark:text-slate-400 font-mono flex items-center gap-1">
+                <div className="text-xs text-slate-600 dark:text-slate-400 font-mono flex items-center gap-1">
                   <span>長押しで連続移動</span>
                 </div>
               </div>
@@ -2210,7 +2210,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
                     e.preventDefault();
                     shoot();
                   }}
-                  className="w-11 h-11 min-[380px]:w-12 min-[380px]:h-12 sm:w-13 sm:h-13 rounded-xl bg-gradient-to-b from-cyan-500 to-cyan-600 hover:from-cyan-400 hover:to-cyan-500 active:from-cyan-300 active:to-cyan-400 text-slate-950 font-black font-mono text-[11px] sm:text-xs flex flex-col items-center justify-center transition shadow-lg shadow-cyan-500/40 border-2 border-cyan-300 active:scale-90 cursor-pointer touch-none"
+                  className="w-11 h-11 min-[380px]:w-12 min-[380px]:h-12 sm:w-13 sm:h-13 rounded-xl bg-gradient-to-b from-cyan-500 to-cyan-600 hover:from-cyan-400 hover:to-cyan-500 active:from-cyan-300 active:to-cyan-400 text-slate-950 font-black font-mono text-xs flex flex-col items-center justify-center transition shadow-lg shadow-cyan-500/40 border-2 border-cyan-300 active:scale-90 cursor-pointer touch-none"
                   aria-label="発射ボタン"
                 >
                   <span className="text-base sm:text-lg leading-none">🚀</span>
@@ -2222,7 +2222,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
         )}
 
         {/* 商標・教育目的の注記 */}
-        <div className="w-full text-center pt-2 text-[10px] text-slate-500 font-mono">
+        <div className="w-full text-center pt-2 text-xs text-slate-500 font-mono">
           ※「スペースインベーダー」は株式会社タイトーの登録商標です。本エミュレータは古典固定画面シューティングを題材とした教育用自作プログラム（RETRO SPACE SHOOTER）です。
         </div>
       </div>

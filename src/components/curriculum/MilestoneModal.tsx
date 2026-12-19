@@ -424,12 +424,12 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
                       <div className="flex items-center justify-between">
                         <span className="text-2xl">{m.icon}</span>
                         {m.isUnlocked ? (
-                          <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500/40 flex items-center gap-1">
+                          <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500/40 flex items-center gap-1">
                             <CheckCircle2 className="w-3 h-3" />
                             <span>修了証 獲得済</span>
                           </span>
                         ) : (
-                          <span className="text-[11px] font-mono px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-900 dark:text-slate-400 border border-slate-200 dark:border-slate-800 flex items-center gap-1">
+                          <span className="text-xs font-mono px-2.5 py-0.5 rounded-full bg-slate-100 text-slate-700 dark:bg-slate-900 dark:text-slate-400 border border-slate-200 dark:border-slate-800 flex items-center gap-1">
                             <Lock className="w-3 h-3" />
                             <span>{m.completedCount} / {m.total} 章</span>
                           </span>
@@ -447,7 +447,7 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
 
                       {/* 進捗バー */}
                       <div className="space-y-1">
-                        <div className="flex justify-between text-[11px] font-mono text-slate-600 dark:text-slate-400">
+                        <div className="flex justify-between text-xs font-mono text-slate-600 dark:text-slate-400">
                           <span>進捗状況</span>
                           <span className={m.isUnlocked ? 'text-cyan-400 font-bold' : 'text-slate-600 dark:text-slate-400'}>
                             {percent}% ({m.completedCount}/{m.total})
@@ -503,7 +503,7 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
                     {!showResetConfirm ? (
                       <button
                         onClick={() => setShowResetConfirm(true)}
-                        className="text-[11px] font-mono text-slate-600 dark:text-slate-400 hover:text-rose-400 transition cursor-pointer flex items-center gap-1"
+                        className="text-xs font-mono text-slate-600 dark:text-slate-400 hover:text-rose-400 transition cursor-pointer flex items-center gap-1"
                         title="進捗をリセット"
                       >
                         <RotateCcw className="w-3 h-3" />
@@ -514,13 +514,13 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
                         <span className="text-rose-400">全リセットしますか？</span>
                         <button
                           onClick={handleConfirmReset}
-                          className="px-2 py-1 rounded bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 text-[11px] font-bold cursor-pointer"
+                          className="px-2 py-1 rounded bg-rose-500/20 hover:bg-rose-500/30 text-rose-300 border border-rose-500/40 text-xs font-bold cursor-pointer"
                         >
                           はい
                         </button>
                         <button
                           onClick={() => setShowResetConfirm(false)}
-                          className="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 dark:border-slate-700 text-[11px] cursor-pointer"
+                          className="px-2.5 py-1 rounded bg-slate-100 hover:bg-slate-200 text-slate-700 border border-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-300 dark:border-slate-700 text-xs cursor-pointer"
                         >
                           キャンセル
                         </button>
@@ -534,10 +534,10 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
               <div className="p-3 sm:p-3.5 rounded-2xl bg-amber-50 border border-amber-200 text-xs text-amber-950 dark:bg-amber-950/30 dark:border-amber-500/30 dark:text-amber-200/90 flex items-start gap-2.5">
                 <AlertCircle className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
                 <div className="space-y-0.5 font-sans">
-                  <p className="font-bold text-amber-900 dark:text-amber-300 font-mono text-[11px]">
+                  <p className="font-bold text-amber-900 dark:text-amber-300 font-mono text-xs">
                     ⚠️ ブラウザのキャッシュ・履歴消去による進捗消失にご注意ください
                   </p>
-                  <p className="text-[11px] text-slate-700 dark:text-slate-300 leading-relaxed">
+                  <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
                     本サイトは登録不要で利用できるため、学習進捗はお使いのブラウザ（localStorage）に保存されています。ブラウザの「閲覧履歴・Cookieの消去」を実行すると進捗がリセットされるため、大切な学習記録は定期的に下の「引継ぎコード」をコピーしてメモ帳等にバックアップしてください。
                   </p>
                 </div>
@@ -573,11 +573,11 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
                 <div className="p-4 rounded-2xl bg-white/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 flex flex-col justify-between gap-3">
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-[11px] font-mono font-bold text-cyan-400 uppercase tracking-wider flex items-center gap-1.5">
+                      <span className="text-xs font-mono font-bold text-cyan-400 uppercase tracking-wider flex items-center gap-1.5">
                         <Download className="w-3.5 h-3.5" />
                         <span>進捗を書き出し（エクスポート）</span>
                       </span>
-                      <span className="text-[10px] font-mono px-2 py-0.5 rounded bg-cyan-100 text-cyan-900 border border-cyan-300 dark:bg-cyan-950/60 dark:text-cyan-300 dark:border-cyan-500/30">
+                      <span className="text-xs font-mono px-2 py-0.5 rounded bg-cyan-100 text-cyan-900 border border-cyan-300 dark:bg-cyan-950/60 dark:text-cyan-300 dark:border-cyan-500/30">
                         {totalCount}章完了
                       </span>
                     </div>
@@ -608,7 +608,7 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
                       )}
                     </button>
 
-                    <div className="flex items-center justify-between text-[11px] font-mono">
+                    <div className="flex items-center justify-between text-xs font-mono">
                       <button
                         onClick={() => setShowCodePreview((prev) => !prev)}
                         className="text-slate-600 dark:text-slate-400 hover:text-cyan-400 underline cursor-pointer"
@@ -618,7 +618,7 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
                     </div>
 
                     {showCodePreview && (
-                      <div className="p-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-[10px] font-mono text-slate-800 dark:text-slate-300 break-all select-all animate-fadeIn">
+                      <div className="p-2 rounded-xl bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-mono text-slate-800 dark:text-slate-300 break-all select-all animate-fadeIn">
                         {currentBackupCode}
                       </div>
                     )}
@@ -628,7 +628,7 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
                 {/* 2. 読み込み（インポート） */}
                 <div className="p-4 rounded-2xl bg-white/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 flex flex-col justify-between gap-3">
                   <div className="space-y-1.5">
-                    <span className="text-[11px] font-mono font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+                    <span className="text-xs font-mono font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
                       <Upload className="w-3.5 h-3.5" />
                       <span>進捗を復元（インポート）</span>
                     </span>

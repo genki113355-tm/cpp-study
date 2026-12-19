@@ -46,7 +46,7 @@ export const ParadigmComparisonView: React.FC<ParadigmComparisonViewProps> = ({ 
             <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="px-2.5 py-1 rounded-lg bg-rose-100 border border-rose-300 text-rose-900 dark:bg-rose-950 dark:border-rose-700 dark:text-rose-300 text-xs sm:text-sm font-bold font-mono">C言語</span>
-                <span className="px-2 py-0.5 rounded-full bg-rose-100/90 text-rose-900 border border-rose-300 dark:bg-rose-950/90 dark:text-rose-300 dark:border-rose-500/60 text-[11px] font-bold font-mono flex items-center gap-1">
+                <span className="px-2 py-0.5 rounded-full bg-rose-100/90 text-rose-900 border border-rose-300 dark:bg-rose-950/90 dark:text-rose-300 dark:border-rose-500/60 text-xs font-bold font-mono flex items-center gap-1">
                   <AlertTriangle className="w-3 h-3 text-rose-600 dark:text-rose-400" />
                   <span>実務コピペ厳禁</span>
                 </span>
@@ -104,7 +104,7 @@ export const ParadigmComparisonView: React.FC<ParadigmComparisonViewProps> = ({ 
             <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
               <div className="flex items-center gap-2 flex-wrap">
                 <span className="px-2.5 py-1 rounded-lg bg-cyan-100 border border-cyan-300 text-cyan-900 dark:bg-cyan-950 dark:border-cyan-700 dark:text-cyan-300 text-xs sm:text-sm font-bold font-mono">C++</span>
-                <span className="px-2 py-0.5 rounded-full bg-cyan-100/90 text-cyan-900 border border-cyan-300 dark:bg-cyan-950/90 dark:text-cyan-300 dark:border-cyan-500/60 text-[11px] font-bold font-mono flex items-center gap-1">
+                <span className="px-2 py-0.5 rounded-full bg-cyan-100/90 text-cyan-900 border border-cyan-300 dark:bg-cyan-950/90 dark:text-cyan-300 dark:border-cyan-500/60 text-xs font-bold font-mono flex items-center gap-1">
                   <CheckCircle2 className="w-3 h-3 text-cyan-600 dark:text-cyan-400" />
                   <span>推奨モダン設計</span>
                 </span>
