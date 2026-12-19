@@ -156,6 +156,32 @@ int main() {
 
 > **⚠️ 注意: std::endl より '\\n' を使おう**
 > \`std::endl\` は改行と同時に「バッファの強制フラッシュ（flush）」を行うため、ゲームループ内で多用すると劇的に処理速度が落ちます。普段は \`\\n\` を使いましょう。
+
+#### \`std::cin >>\` と \`std::getline()\` を混在させるときの罠（\`std::ws\` / \`cin.ignore\`）
+\`std::cin >> x;\` は区切りの改行 \`\\n\` を入力バッファに残します。直後に \`std::getline(std::cin, s)\` を呼ぶと、その残った改行を読んで **即座に空文字 \`""\`** を返してしまうのが定番のバグです。
+
+\`\`\`cpp
+#include <iostream>
+#include <limits>
+#include <string>
+
+int main() {
+    int n = 0;
+    std::string line;
+    std::cin >> n;
+
+    // 方法1: 先頭の改行や空白・空行をまとめて読み飛ばす（行内のスペースはそのまま残る）
+    std::getline(std::cin >> std::ws, line);
+
+    // 方法2: 空行や行頭の空白自体もデータとして残したい時は、直前の改行まで1行分を破棄
+    // std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\\n');
+    // std::getline(std::cin, line);
+    return 0;
+}
+\`\`\`
+
+- **\`std::getline(std::cin >> std::ws, line)\`**: \`>>\` 直後の改行や前後の空白・空行を読み捨てて次の入力行を取得したいときに最適（行の途中にあるスペースは消えません）。
+- **\`std::cin.ignore(std::numeric_limits<std::streamsize>::max(), '\\n')\`**: 行頭のインデントや意図的な空行もそのまま残したい場合は、\`cin.ignore()\`（引数なし＝1文字しか捨てない罠）ではなく、最大長を指定して改行 \`'\\n'\` まで捨てる形でバッファを掃除します。
       `
     },
     {
