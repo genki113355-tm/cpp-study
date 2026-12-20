@@ -14,12 +14,14 @@ export interface BookItem {
 
 export interface ServiceAffiliateItem {
   id: string;
+  programId?: string;
   name: string;
   category: 'course' | 'career' | 'qual' | 'travel' | 'shopping';
   badge: string;
   description: string;
   priceNote?: string;
   linkUrl: string;
+  officialAnchorText?: string;
   trackingPixelUrl?: string;
   icon: string;
   recommendPoint: string;
@@ -132,13 +134,57 @@ export const NEWSLETTER_SAMPLES = [
 
 export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
   {
+    id: 'a8-audible-cpp',
+    programId: 's00000027126001',
+    name: 'Amazon Audible（設計書・教養書の耳学習）',
+    category: 'course',
+    badge: '30日間無料体験',
+    description: '通勤・休憩時間にソフトウェア設計論や教養書を耳からインプット。無料期間内の解約もWebから簡単に行えます。',
+    priceNote: '初回30日間 ¥0',
+    linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BGAV1+584ZXU+5TB0+5Z6WY',
+    officialAnchorText: 'Audibleプレミアムプラン 30日間無料体験',
+    trackingPixelUrl: 'https://www12.a8.net/0.gif?a8mat=4BGAV1+584ZXU+5TB0+5Z6WY',
+    icon: '🎧',
+    recommendPoint: 'コードに向き合う以外の時間も学習時間に変えられる、最も続けやすいサブスクじゃ！'
+  },
+  {
+    id: 'a8-vps-cpp',
+    programId: 's00000001642013',
+    name: 'XServer VPS（Linux×GCC実機検証サーバー）',
+    category: 'course',
+    badge: '実機環境',
+    description: 'Ubuntu / AlmaLinux を数分で構築し、C++・CMake・ASan・ソケット通信のLinux実機ビルドを実験できます。',
+    priceNote: '国内高速NVMe・SSH即接続',
+    linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BIV7T+3F8R02+CO4+25FF82',
+    officialAnchorText: 'VPSでいろいろ試すなら『XServer VPS』',
+    trackingPixelUrl: 'https://www15.a8.net/0.gif?a8mat=4BIV7T+3F8R02+CO4+25FF82',
+    icon: '🖥️',
+    recommendPoint: 'ローカル環境を汚さずに Linux 実機テストや常駐プロセスを動かせるのは便利すぎるぞ！'
+  },
+  {
+    id: 'a8-career-company-cpp',
+    programId: 's00000027288001',
+    name: 'キャリアカンパニー（未経験からのIT開発相談）',
+    category: 'career',
+    badge: '無料相談・未経験OK',
+    description: 'スキル構築中〜未経験からのITキャリアを伴走型でサポート。学習したC++や設計力の活かし方を相談できます。',
+    priceNote: '相談完全無料',
+    linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BGNCK+H9LBM+5UK0+5YJRM',
+    officialAnchorText: 'IT業界特化！未経験に徹底的に寄り添う伴走型転職支援サービス【キャリアカンパニー】',
+    trackingPixelUrl: 'https://www12.a8.net/0.gif?a8mat=4BGNCK+H9LBM+5UK0+5YJRM',
+    icon: '💼',
+    recommendPoint: '独学のゴールが見えにくいときこそ、採用現場が求めるレベル感をプロに聞いてみるのが近道じゃ。'
+  },
+  {
     id: 'a8-rakuten-cpp',
+    programId: 's00000011623001',
     name: '楽天市場 C++技術書・キーボード・プログラミング機材',
     category: 'shopping',
     badge: 'ポイント還元',
     description: 'オライリー・技術評論社・インプレス書籍や開発用モニター・メカニカルキーボードをお得に購入。',
     priceNote: '楽天お買い物マラソン・ポイント最大利用',
     linkUrl: A8_RAKUTEN_TOP_URL,
+    officialAnchorText: '楽天市場で技術書・機材を探す ↗',
     trackingPixelUrl: A8_RAKUTEN_TOP_PIXEL,
     icon: '🛒',
     recommendPoint: '技術書は定価が高いので、楽天ブックスの買い回りマラソンを活用するのが最安じゃ！'

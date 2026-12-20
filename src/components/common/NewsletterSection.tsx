@@ -106,15 +106,17 @@ export const NewsletterSection: React.FC = () => {
                       {service.priceNote}
                     </span>
                   )}
-                  <a
-                    href={service.linkUrl}
-                    target="_blank"
-                    rel="nofollow sponsored noopener noreferrer"
-                    className="ml-auto inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs sm:text-sm font-bold shadow-xs hover:shadow transition-all cursor-pointer font-mono"
-                  >
-                    <span>公式サイトを見る</span>
-                    <ExternalLink className="w-3.5 h-3.5" />
-                  </a>
+                    <a
+                      href={service.linkUrl}
+                      target="_blank"
+                      rel="nofollow sponsored noopener noreferrer"
+                      data-affiliate-slot="cpp-newsletter-services"
+                      data-a8-program={service.programId || ''}
+                      className="ml-auto inline-flex items-center gap-1 px-4 py-2 rounded-xl bg-cyan-600 hover:bg-cyan-700 text-white text-xs font-bold shadow-xs hover:shadow transition-all cursor-pointer font-mono text-right"
+                    >
+                      <span>{service.officialAnchorText || '公式サイトを見る'}</span>
+                      <ExternalLink className="w-3.5 h-3.5 shrink-0" />
+                    </a>
                 </div>
                 {service.trackingPixelUrl && (
                   <img
