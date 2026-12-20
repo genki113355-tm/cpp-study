@@ -100,8 +100,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 className="group flex items-center justify-between gap-3 p-3 rounded-2xl bg-white dark:bg-slate-900/90 hover:bg-slate-50 dark:hover:bg-slate-850 border border-slate-200 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-500/40 transition-all shadow-sm dark:shadow-lg text-left"
               >
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 to-yellow-400 flex items-center justify-center text-white text-lg flex-shrink-0 shadow-md">
-                    ⚡
+                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 to-yellow-400 flex items-center justify-center text-white text-[10px] font-mono font-extrabold tracking-tight flex-shrink-0 shadow-md">
+                    AUTO
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1 mb-0.5">
@@ -127,8 +127,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 className="group flex items-center justify-between gap-3 p-3 rounded-2xl bg-white dark:bg-slate-900/90 hover:bg-slate-50 dark:hover:bg-slate-850 border border-slate-200 dark:border-slate-800 hover:border-emerald-400 dark:hover:border-emerald-500/40 transition-all shadow-sm dark:shadow-lg text-left"
               >
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white text-lg flex-shrink-0 shadow-md">
-                    🖥️
+                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white text-[10px] font-mono font-extrabold tracking-tight flex-shrink-0 shadow-md">
+                    QT
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1 mb-0.5">
@@ -154,8 +154,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 className="group flex items-center justify-between gap-3 p-3 rounded-2xl bg-white dark:bg-slate-900/90 hover:bg-slate-50 dark:hover:bg-slate-850 border border-slate-200 dark:border-slate-800 hover:border-blue-400 dark:hover:border-blue-500/40 transition-all shadow-sm dark:shadow-lg text-left"
               >
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-500 flex items-center justify-center text-white text-lg flex-shrink-0 shadow-md">
-                    🌊
+                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-blue-600 to-cyan-500 flex items-center justify-center text-white text-[10px] font-mono font-extrabold tracking-tight flex-shrink-0 shadow-md">
+                    SONAR
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1 mb-0.5">
@@ -208,8 +208,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 className="group flex items-center justify-between gap-3 p-3 rounded-2xl bg-white dark:bg-slate-900/90 hover:bg-slate-50 dark:hover:bg-slate-850 border border-slate-200 dark:border-slate-800 hover:border-purple-400 dark:hover:border-purple-500/40 transition-all shadow-sm dark:shadow-lg text-left"
               >
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-purple-600 to-pink-500 flex items-center justify-center text-white text-lg flex-shrink-0 shadow-md">
-                    🤖
+                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-purple-600 to-pink-500 flex items-center justify-center text-white text-[10px] font-mono font-extrabold tracking-tight flex-shrink-0 shadow-md">
+                    AI
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1 mb-0.5">
@@ -320,10 +320,10 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 </a>
               </li>
               <li>
-                <a href="/es/" className="text-slate-600 dark:text-slate-400 hover:text-teal-700 underline underline-offset-4">💾 ES対策</a>
+                <a href="/es/" className="text-slate-600 dark:text-slate-400 hover:text-teal-700 underline underline-offset-4">ES対策</a>
               </li>
               <li>
-                <a href="/linux/" className="text-slate-600 dark:text-slate-400 hover:text-orange-700 underline underline-offset-4">🐧 Linux/Git</a>
+                <a href="/linux/" className="text-slate-600 dark:text-slate-400 hover:text-orange-700 underline underline-offset-4">Linux/Git</a>
               </li>
               <li>
                 <a href="/sonarsim/" className="text-slate-600 dark:text-slate-400 hover:text-cyan-700 underline underline-offset-4">🎛️ SonarSim</a>

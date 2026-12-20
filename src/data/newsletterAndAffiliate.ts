@@ -82,7 +82,7 @@ export const CPP_RECOMMENDED_PRODUCTS: BookItem[] = [
     author: 'Scott Meyers（高木信尚 訳）',
     publisher: 'オライリー・ジャパン',
     category: 'モダンC++入門',
-    tag: '⚡️ スマートポインタ・ムーブ・型推論の実践42項目',
+    tag: 'スマートポインタ・ムーブ・型推論の実践42項目',
     icon: '📙',
     isbnOrKeyword: 'Effective Modern C++ Scott Meyers',
     priceHint: '定番リファレンス（Amazon・楽天）',
@@ -158,7 +158,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BIV7T+3F8R02+CO4+25FF82',
     officialAnchorText: 'VPSでいろいろ試すなら『XServer VPS』',
     trackingPixelUrl: 'https://www11.a8.net/0.gif?a8mat=4BIV7T+3F8R02+CO4+25FF82',
-    icon: '🖥️',
+    icon: 'VPS',
     recommendPoint: 'ローカル環境を汚さずに Linux 実機テストや常駐プロセスを動かせるのは便利すぎるぞ！'
   },
   {

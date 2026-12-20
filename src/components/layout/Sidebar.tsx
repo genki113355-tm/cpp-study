@@ -668,7 +668,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               className="group flex items-center justify-between px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900/80 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition shadow-sm"
             >
               <span className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-amber-700 dark:group-hover:text-amber-300 font-sans truncate">
-                ⚡ シロクマC++自動化ラボ
+                シロクマC++自動化ラボ
               </span>
               <span className="text-xs text-slate-500 dark:text-slate-400 font-mono shrink-0">↗</span>
             </a>
@@ -680,7 +680,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               className="group flex items-center justify-between px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900/80 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition shadow-sm"
             >
               <span className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-cyan-700 dark:group-hover:text-cyan-300 font-sans truncate">
-                🖥️ シロクマQt×C++ラボ
+                シロクマQt×C++ラボ
               </span>
               <span className="text-xs text-slate-500 dark:text-slate-400 font-mono shrink-0">↗</span>
             </a>
@@ -704,7 +704,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               className="group flex items-center justify-between px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900/80 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition shadow-sm"
             >
               <span className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-blue-700 dark:group-hover:text-blue-300 font-sans truncate">
-                🌊 水中音響・ソナー入門
+                水中音響・ソナー入門
               </span>
               <span className="text-xs text-slate-500 dark:text-slate-400 font-mono shrink-0">↗</span>
             </a>

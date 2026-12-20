@@ -85,7 +85,7 @@ export const AFFILIATE_DATA: {
       id: 'cpp-vps-item',
       category: 'reward',
       badge: 'Linux実機環境',
-      emoji: '🖥️',
+      emoji: 'VPS',
       title: 'XServer VPS（仮想専用Linuxサーバー）',
       subtitle: 'ブラウザの外で本格的なg++/clang・Docker・CI環境を構築',
       description:

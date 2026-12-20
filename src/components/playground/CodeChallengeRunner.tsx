@@ -143,7 +143,7 @@ export const CodeChallengeRunner: React.FC<CodeChallengeRunnerProps> = ({ challe
           </div>
 
           <span className="text-xs font-mono text-emerald-800 dark:text-emerald-400 px-2.5 py-1 rounded bg-emerald-50 dark:bg-slate-900 border border-emerald-300 dark:border-emerald-500/30 font-bold">
-            ⚡ 本物GCC (C++23) 即時実行
+            本物GCC (C++23) 即時実行
           </span>
         </div>
 
@@ -396,7 +396,7 @@ export const CodeChallengeRunner: React.FC<CodeChallengeRunnerProps> = ({ challe
             className="flex items-center gap-1.5 px-4 py-3 rounded-xl bg-white hover:bg-slate-50 dark:bg-slate-800/80 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 text-xs sm:text-sm font-mono transition border border-slate-300 dark:border-slate-700 shadow-sm"
             title="Compiler Explorer (Godbolt) でアセンブリを確認"
           >
-            <span>⚡ Godboltで開く</span>
+            <span>Godboltで開く</span>
             <ExternalLink className="w-3.5 h-3.5 text-slate-500" />
           </a>
         </div>

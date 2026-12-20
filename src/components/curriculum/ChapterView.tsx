@@ -763,7 +763,6 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                     return (
                       <div className="space-y-1.5 text-center">
                         <div className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-mono font-bold text-cyan-900 bg-cyan-100/90 dark:text-cyan-400 dark:bg-cyan-950/60 px-3.5 py-1 rounded-full border border-cyan-300 dark:border-cyan-500/30 shadow-sm">
-                          <span>👾</span>
                           <span>RETRO SPACE SHOOTER</span>
                           <span className="text-slate-400">•</span>
                           <span className="text-cyan-700 dark:text-cyan-300 font-extrabold">{code}</span>
@@ -913,7 +912,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
               <div className="lg:col-span-7 space-y-2.5">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-cyan-100 text-cyan-800 border border-cyan-300 dark:bg-cyan-950 dark:text-cyan-300 dark:border-cyan-500/40">
-                    ⚡ 30秒で掴む要点
+                    30秒で掴む要点
                   </span>
                   <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
                     {code} • 全{chapter.sections.length}セクション
@@ -1296,7 +1295,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
-                <span>⚡ 演習2: 本物GCC コーディング道場</span>
+                <span>演習2: 本物GCC コーディング道場</span>
               </button>
             </div>
           )}
@@ -1613,7 +1612,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
           <div className="absolute -top-12 -right-12 w-48 h-48 bg-amber-500/10 rounded-full blur-2xl pointer-events-none" />
           <div className="space-y-2 text-center md:text-left relative z-10">
             <div className="flex items-center justify-center md:justify-start gap-2 text-xs font-mono text-amber-800 dark:text-amber-300 font-bold">
-              <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-500/40">NEXT STAGE ⚡</span>
+              <span className="px-2.5 py-0.5 rounded-full bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-500/40">NEXT STAGE</span>
               <span>シロクマ技術探検隊・第2ステージ</span>
             </div>
             <h4 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white">

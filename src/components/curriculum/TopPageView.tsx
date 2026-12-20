@@ -532,7 +532,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                     className="p-5 rounded-xl bg-white dark:bg-slate-800/80 hover:bg-sky-50 dark:hover:bg-cyan-950/40 border border-sky-200 dark:border-slate-700 hover:border-cyan-400 text-left transition cursor-pointer shadow-sm flex flex-col justify-between gap-3"
                   >
                     <div className="space-y-1.5">
-                      <span className="text-2xl block">⚡</span>
+                      <span className="inline-block text-xs font-mono font-bold px-2 py-0.5 rounded bg-sky-100 text-sky-800 dark:bg-sky-950 dark:text-sky-300">STEP UP</span>
                       <div className="text-base font-bold text-slate-900 dark:text-white">他言語経験者 / C++既習</div>
                       <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
                         文法の基本は把握している。モダン機能や実務コード読解へ進みたい。
