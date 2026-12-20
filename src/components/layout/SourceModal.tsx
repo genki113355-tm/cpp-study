@@ -49,7 +49,6 @@ g++ -std=c++17 main.cpp Game.cpp Player.cpp Item.cpp BitDrone.cpp Bullet.cpp Par
         <div className="p-4 rounded-2xl bg-gradient-to-r from-sky-50 via-cyan-50/70 to-white dark:from-cyan-950/70 dark:via-slate-900 dark:to-blue-950/70 border border-sky-300 dark:border-cyan-500/40 mb-5 shadow-md flex flex-col sm:flex-row items-center justify-between gap-4">
           <div className="space-y-1 text-center sm:text-left">
             <div className="text-sm font-bold text-slate-900 dark:text-white flex items-center justify-center sm:justify-start gap-2 flex-wrap">
-              <span className="text-base">📦</span>
               <span>全7章のC++実機ソースコード一式</span>
               <span className="text-xs font-mono px-2 py-0.5 rounded-full bg-cyan-100 text-cyan-900 border border-cyan-300 dark:bg-cyan-950 dark:text-cyan-300 dark:border-cyan-500/30">
                 ZIP形式 (約55KB)

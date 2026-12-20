@@ -23,7 +23,7 @@ export const AFFILIATE_DATA: {
       id: 'cpp-audible-item',
       category: 'busy',
       badge: '30日間無料体験',
-      emoji: '🎧',
+      emoji: '',
       title: 'Amazon Audible（耳学習インプット）',
       subtitle: '通勤・作業中のスキマ時間に設計思想やIT教養書を耳から聴ける',
       description:
@@ -43,7 +43,7 @@ export const AFFILIATE_DATA: {
       id: 'cpp-onsuku-item',
       category: 'busy',
       badge: '定額資格学習',
-      emoji: '📘',
+      emoji: '',
       title: 'オンスク.JP（資格動画ウケホーダイ）',
       subtitle: '1日10分のスマホ動画で情報・IT資格を並列対策',
       description:
@@ -65,7 +65,7 @@ export const AFFILIATE_DATA: {
       id: 'cpp-pcwrap-item',
       category: 'reward',
       badge: '開発環境整備',
-      emoji: '💻',
+      emoji: '',
       title: 'PC WRAP（長期保証付き中古ワークステーション・PC）',
       subtitle: 'Linux検証・ビルド専用サブ機をお得に用意',
       description:

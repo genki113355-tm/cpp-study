@@ -57,7 +57,6 @@ export const DialogueBubble: React.FC<DialogueBubbleProps> = ({ dialogue }) => {
                 : 'border-amber-100 dark:border-amber-500/20 text-amber-900 dark:text-amber-300/90 bg-amber-50/70 dark:bg-amber-950/20 px-3.5 py-2 rounded-xl'
             }`}
           >
-            <span className="text-base">💭</span>
             <span className="italic">{dialogue.sideNote}</span>
           </div>
         )}

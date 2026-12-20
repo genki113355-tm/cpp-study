@@ -74,7 +74,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               >
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
                   <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white text-lg flex-shrink-0 shadow-md">
-                    📝
+                   
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1 mb-0.5">
@@ -182,7 +182,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               >
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
                   <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-sky-600 to-indigo-500 flex items-center justify-center text-white text-lg flex-shrink-0 shadow-md">
-                    🛡️
+                   
                   </div>
                   <div className="min-w-0 flex-1">
                     <div className="flex items-center gap-1 mb-0.5">
@@ -242,7 +242,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               現場で不可欠な「生ポインタ撲滅・RAIIリソース管理・ゼロオーバーヘッド原則」を体系化。主要3大コンパイラ（GCC 13+ / Clang 17+ / MSVC 2022, C++11〜C++20規格）にて全コードを実機動作検証済みです。
             </p>
             <div className="flex items-center justify-center gap-4 text-xs text-slate-500 dark:text-slate-400 font-mono flex-wrap pt-0.5">
-              <span>📍 運営拠点: 日本</span>
+              <span>運営拠点: 日本</span>
               <span>•</span>
               <a
                 href="https://github.com/genki113355-tm/cpp-study"
@@ -326,7 +326,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a href="/linux/" className="text-slate-600 dark:text-slate-400 hover:text-orange-700 underline underline-offset-4">Linux/Git</a>
               </li>
               <li>
-                <a href="/sonarsim/" className="text-slate-600 dark:text-slate-400 hover:text-cyan-700 underline underline-offset-4">🎛️ SonarSim</a>
+                <a href="/sonarsim/" className="text-slate-600 dark:text-slate-400 hover:text-cyan-700 underline underline-offset-4">SonarSim</a>
               </li>
               <li>
                 <a href="https://www.youtube.com/@sonarsim-lab" target="_blank" rel="noopener noreferrer" className="text-slate-600 dark:text-slate-400 hover:text-rose-600 underline underline-offset-4">▶ YouTube｜シロクマTech</a>
@@ -343,7 +343,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           {/* 商標および免責事項 */}
           <div className="p-3.5 rounded-xl bg-white dark:bg-slate-950/80 border border-slate-200 dark:border-slate-800/80 max-w-2xl mx-auto text-left space-y-1 shadow-sm">
             <div className="text-xs font-bold text-slate-800 dark:text-slate-300 font-sans flex items-center gap-1">
-              <span>⚖️ 商標および学習用教材に関する免責事項</span>
+              <span>商標および学習用教材に関する免責事項</span>
             </div>
             <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed font-sans">
               ※「スペースインベーダー（SPACE INVADERS）」は株式会社タイトーの登録商標です。当サイトで提供する教材および「RETRO SPACE SHOOTER」等のプログラムは、古典的な固定画面シューティングゲームのアルゴリズムやオブジェクト指向設計を自作・学習するための完全オリジナルの教育コンテンツであり、株式会社タイトーとは一切関係ありません。

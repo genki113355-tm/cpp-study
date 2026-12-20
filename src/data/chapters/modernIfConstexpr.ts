@@ -46,7 +46,7 @@ export const chapterModernIfConstexpr: Chapter = {
       paradigmComparison: {
         title: 'C++14 SFINAE (enable_if) vs C++17 if constexpr',
         cApproach: {
-          title: '❌ C++11/14 SFINAE（std::enable_if_t による難解なオーバーロード）',
+          title: 'C++11/14 SFINAE（std::enable_if_t による難解なオーバーロード）',
           code: `#include <type_traits>
 
 // 整数型向けのオーバーロード
@@ -73,7 +73,7 @@ void processValue(T val) {
           ]
         },
         cppApproach: {
-          title: '✨ C++17 if constexpr （1つの関数内に直感的に記述）',
+          title: 'C++17 if constexpr （1つの関数内に直感的に記述）',
           code: `#include <type_traits>
 
 template <typename T>

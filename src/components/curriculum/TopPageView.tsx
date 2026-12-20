@@ -388,7 +388,6 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
 
           <div className="lg:col-span-7 space-y-3.5">
             <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-400/40 text-rose-200 font-mono text-xs font-bold">
-              <span>🎬</span>
               <span>YOUTUBE ずんだもん解説動画連動 • チャプター付き</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-white leading-snug">
@@ -467,7 +466,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
           <div className="rounded-2xl bg-sky-50/60 dark:bg-slate-900 border-2 border-sky-300 dark:border-cyan-500/30 p-6 space-y-5 shadow-md">
             <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-sky-200 dark:border-slate-800 pb-3">
               <h3 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white font-sans">
-                🧭 あなたに最適なスタート地点診断
+                あなたに最適なスタート地点診断
               </h3>
               {diagnosisStep > 1 && (
                 <button
@@ -496,7 +495,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                     className="p-5 rounded-xl bg-white dark:bg-slate-800/80 hover:bg-sky-50 dark:hover:bg-cyan-950/40 border border-sky-200 dark:border-slate-700 hover:border-cyan-400 text-left transition cursor-pointer shadow-sm flex flex-col justify-between gap-3"
                   >
                     <div className="space-y-1.5">
-                      <span className="text-2xl block">🌱</span>
+                      <span className="inline-block text-xs font-mono font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">BEGINNER</span>
                       <div className="text-base font-bold text-slate-900 dark:text-white">完全初学者・C言語も不安</div>
                       <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
                         ポインタやメモリがよく分からない。まずは土台から着実に学びたい。
@@ -514,7 +513,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                     className="p-5 rounded-xl bg-white dark:bg-slate-800/80 hover:bg-sky-50 dark:hover:bg-cyan-950/40 border border-sky-200 dark:border-slate-700 hover:border-cyan-400 text-left transition cursor-pointer shadow-sm flex flex-col justify-between gap-3"
                   >
                     <div className="space-y-1.5">
-                      <span className="text-2xl block">🌿</span>
+                      <span className="inline-block text-xs font-mono font-bold px-2 py-0.5 rounded bg-cyan-100 text-cyan-800 dark:bg-cyan-950 dark:text-cyan-300">C LANG</span>
                       <div className="text-base font-bold text-slate-900 dark:text-white">C言語は基本わかる</div>
                       <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
                         構造体やポインタは知っているが、C++のクラスやOOPの必要性を体感したい。
@@ -559,7 +558,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                     className="p-5 rounded-xl bg-white dark:bg-slate-800/80 hover:bg-sky-50 dark:hover:bg-blue-950/40 border border-slate-200 dark:border-slate-700 hover:border-sky-400 text-left transition cursor-pointer shadow-sm flex flex-col justify-between gap-3"
                   >
                     <div className="space-y-1.5">
-                      <span className="text-2xl block">🛡️</span>
+                      <span className="inline-block text-xs font-mono font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800 dark:bg-blue-950 dark:text-blue-300">MODERN</span>
                       <div className="text-base font-bold text-slate-900 dark:text-white">現代的モダンC++を極める</div>
                       <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
                         スマートポインタ（RAII）やC++20 Ranges・Conceptsを学びたい。
@@ -577,7 +576,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                     className="p-5 rounded-xl bg-white dark:bg-slate-800/80 hover:bg-emerald-50 dark:hover:bg-emerald-950/40 border border-slate-200 dark:border-slate-700 hover:border-emerald-400 text-left transition cursor-pointer shadow-sm flex flex-col justify-between gap-3"
                   >
                     <div className="space-y-1.5">
-                      <span className="text-2xl block">🔍</span>
+                      <span className="inline-block text-xs font-mono font-bold px-2 py-0.5 rounded bg-emerald-100 text-emerald-800 dark:bg-emerald-950 dark:text-emerald-300">INSPECT</span>
                       <div className="text-base font-bold text-slate-900 dark:text-white">実務コード読解・鑑識眼</div>
                       <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
                         巨大リポジトリや他人の難解コードをスラスラ読み解く力を鍛えたい。
@@ -595,7 +594,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                     className="p-5 rounded-xl bg-white dark:bg-slate-800/80 hover:bg-purple-50 dark:hover:bg-purple-950/40 border border-slate-200 dark:border-slate-700 hover:border-purple-400 text-left transition cursor-pointer shadow-sm flex flex-col justify-between gap-3"
                   >
                     <div className="space-y-1.5">
-                      <span className="text-2xl block">⚙️</span>
+                      <span className="inline-block text-xs font-mono font-bold px-2 py-0.5 rounded bg-purple-100 text-purple-800 dark:bg-purple-950 dark:text-purple-300">LOW LEVEL</span>
                       <div className="text-base font-bold text-slate-900 dark:text-white">極限低レイヤ・性能設計</div>
                       <p className="text-sm text-slate-600 dark:text-slate-400 leading-relaxed font-sans">
                         メモリプール、キャッシュ効率化、マルチスレッドに挑みたい。
@@ -657,7 +656,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
 
               <div>
                 <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white font-sans">
-                  🏛️ クラシックC++現場実務編
+                  クラシックC++現場実務編
                 </h3>
                 <p className="text-xs sm:text-sm font-mono text-amber-800 dark:text-amber-400 font-bold mt-1">
                   C言語・C++03 / 組込み・制約環境の設計原理
@@ -705,7 +704,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
 
               <div>
                 <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white font-sans">
-                  🚀 モダンC++実践編
+                  モダンC++実践編
                 </h3>
                 <p className="text-xs sm:text-sm font-mono text-cyan-800 dark:text-cyan-400 font-bold mt-1">
                   C++11〜20 現代規格・ゼロオーバーヘッド設計
@@ -753,7 +752,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
 
               <div>
                 <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white font-sans">
-                  🧭 コード読解・現場鑑識演習
+                  コード読解・現場鑑識演習
                 </h3>
                 <p className="text-xs sm:text-sm font-mono text-purple-800 dark:text-purple-400 font-bold mt-1">
                   実務即戦力・OSS解読・競合＆メモリ破壊捜査
@@ -801,7 +800,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
 
               <div>
                 <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white font-sans">
-                  📚 現場特集・実践チートシート
+                  現場特集・実践チートシート
                 </h3>
                 <p className="text-xs sm:text-sm font-mono text-emerald-800 dark:text-emerald-400 font-bold mt-1">
                   文法逆引き・GoogleTest TDD・UML設計・言語思想
@@ -1066,7 +1065,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
-                <span>🏛️ クラシック ({CLASSIC_CHAPTERS.length})</span>
+                <span>クラシック ({CLASSIC_CHAPTERS.length})</span>
               </button>
               <button
                 type="button"
@@ -1077,7 +1076,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
-                <span>🚀 モダン ({MODERN_CHAPTERS.length})</span>
+                <span>モダン ({MODERN_CHAPTERS.length})</span>
               </button>
               <button
                 type="button"
@@ -1088,7 +1087,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
-                <span>🧭 コード読解 ({READING_CHAPTERS.length})</span>
+                <span>コード読解 ({READING_CHAPTERS.length})</span>
               </button>
               <button
                 type="button"
@@ -1099,7 +1098,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
-                <span>📚 特集・文法 ({SPECIAL_GUIDES.length})</span>
+                <span>特集・文法 ({SPECIAL_GUIDES.length})</span>
               </button>
             </div>
 

@@ -58,7 +58,7 @@ export const CodeViewer: React.FC<CodeViewerProps> = ({ files, targetHighlight }
       desc.includes('アンチパターン') ||
       desc.includes('破綻') ||
       desc.includes('悪い例') ||
-      code.includes('// ❌') ||
+      code.includes('//') ||
       code.includes('// 【アンチパターン】') ||
       code.includes('// ※悪い例')
     );
@@ -293,7 +293,7 @@ export const CodeViewer: React.FC<CodeViewerProps> = ({ files, targetHighlight }
           <span>↔</span>
           <span>左右スワイプで全文表示</span>
         </span>
-        <span className="text-slate-600 dark:text-slate-500">💡 行タップで構文解説</span>
+        <span className="text-slate-600 dark:text-slate-500">行タップで構文解説</span>
       </div>
 
       {/* コード表示エリア（行番号 ＆ 核心行ハイライト付き） */}
@@ -339,7 +339,7 @@ export const CodeViewer: React.FC<CodeViewerProps> = ({ files, targetHighlight }
                           isExpanded ? 'text-amber-500 scale-125' : 'text-amber-500/60 group-hover:text-amber-600 group-hover:scale-110'
                         }`}
                       >
-                        💡
+                       
                       </span>
                     )}
                     <span>{line.lineNumber}</span>
@@ -396,7 +396,7 @@ export const CodeViewer: React.FC<CodeViewerProps> = ({ files, targetHighlight }
                     {/* 落とし穴 */}
                     {explanation.pitfall && (
                       <div className="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-500/40 text-sm text-amber-950 dark:text-amber-200 flex items-start gap-2.5 font-sans leading-relaxed">
-                        <span className="text-base shrink-0">⚠️</span>
+                        <span className="text-[11px] font-mono font-extrabold px-1.5 py-0.5 rounded bg-amber-200/70 dark:bg-amber-900/60 text-amber-900 dark:text-amber-300 shrink-0">WARN</span>
                         <div>
                           <strong className="text-amber-800 dark:text-amber-300 font-bold">もし書かないと起きる問題：</strong>
                           <span>{explanation.pitfall}</span>
@@ -424,7 +424,7 @@ export const CodeViewer: React.FC<CodeViewerProps> = ({ files, targetHighlight }
           {anatomyCount > 0 && (
             <span className="text-amber-700 dark:text-amber-400 text-xs flex items-center gap-1 font-bold">
               <Microscope className="w-3.5 h-3.5" />
-              <span>解剖解説: {anatomyCount} 行（💡クリックで個別展開）</span>
+              <span>解剖解説: {anatomyCount} 行（クリックで個別展開）</span>
             </span>
           )}
         </div>

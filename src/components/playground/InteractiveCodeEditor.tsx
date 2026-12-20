@@ -124,7 +124,7 @@ export const InteractiveCodeEditor: React.FC<InteractiveCodeEditorProps> = ({
 
           {!readOnly ? (
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-500/40 text-xs font-bold">
-              <span>✏️ 直接入力・編集できます</span>
+              <span>直接入力・編集できます</span>
             </span>
           ) : (
             <span className="inline-flex items-center gap-1 px-2 py-0.5 rounded-full bg-slate-100 text-slate-700 border border-slate-300 dark:bg-slate-800 dark:text-slate-300 dark:border-slate-700 text-xs">
@@ -192,7 +192,6 @@ export const InteractiveCodeEditor: React.FC<InteractiveCodeEditorProps> = ({
           className="px-3 py-1.5 bg-cyan-50 dark:bg-cyan-950/40 border-b border-cyan-200 dark:border-cyan-500/20 text-cyan-900 dark:text-cyan-300 text-xs font-mono flex items-center justify-between gap-2 select-none cursor-text"
         >
           <span className="flex items-center gap-1.5">
-            <span>👇</span>
             <span className="font-semibold">ここをクリックするとカーソルが入り、キーボードでコードを書き換えられます</span>
           </span>
           <span className="text-cyan-400/80 text-xs hidden sm:inline">（Tabキーでインデント・Enter自動補完）</span>
@@ -246,7 +245,7 @@ export const InteractiveCodeEditor: React.FC<InteractiveCodeEditorProps> = ({
         onClick={(e) => e.stopPropagation()}
         className="px-3 py-1.5 bg-slate-50 dark:bg-[#03060c] border-t border-slate-200 dark:border-slate-800/60 flex items-center justify-between text-xs font-mono text-slate-600 dark:text-slate-400 cursor-default"
       >
-        <span className="hidden sm:inline">💡 コードを修正したら、下の「▶ コードをテスト実行する」ボタンを押してください</span>
+        <span className="hidden sm:inline">コードを修正したら、下の「▶ コードをテスト実行する」ボタンを押してください</span>
         <span className="ml-auto text-slate-600 dark:text-slate-400">GCC (gnu++2b / -O2 -Wall)</span>
       </div>
     </div>

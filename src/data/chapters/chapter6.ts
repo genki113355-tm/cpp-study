@@ -313,7 +313,7 @@ game.notify(GameEvent::ENEMY_DEFEATED, 100, "Normal enemy defeated");`,
         {
           stepNumber: 2,
           title: 'AchievementObserver の実装',
-          description: 'トータル撃破数や特定イベントを監視し、条件達成時に「🏆 実績解除」ログを自立して発行します。',
+          description: 'トータル撃破数や特定イベントを監視し、条件達成時に「 実績解除」ログを自立して発行します。',
           impact: '実績解除ロジックがゲーム本体から100%独立',
           codeSnippet: 'void onNotify(GameEvent event, int value, const std::string& msg);',
           designIntent: '実績の追加・変更時に敵の撃破コードを1行も弄らなくて済む開閉原則の実現。'

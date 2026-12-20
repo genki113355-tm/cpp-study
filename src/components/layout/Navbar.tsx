@@ -116,13 +116,12 @@ export const Navbar: React.FC<NavbarProps> = ({
                 : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800'
             }`}
           >
-            <span>🏠</span>
             <span>TOP</span>
           </button>
 
           {/* レガシーC++コースグループ */}
           <div className="flex items-center gap-1 pl-1.5 border-l border-slate-300 dark:border-slate-800 flex-shrink-0">
-            <span className="text-xs text-amber-700 dark:text-amber-400/80 font-bold px-1 select-none flex-shrink-0 whitespace-nowrap">🏛️ レガシー</span>
+            <span className="text-xs text-amber-700 dark:text-amber-400/80 font-bold px-1 select-none flex-shrink-0 whitespace-nowrap">レガシー</span>
             {CLASSIC_CHAPTERS.map((ch) => {
               const isActive = ch.id === currentChapterId;
               const code = (ch.courseChapterCode || `C${ch.id}`).replace(/^C/, 'L');
@@ -146,7 +145,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* モダンコースグループ */}
           <div className="flex items-center gap-1 pl-1.5 border-l border-slate-300 dark:border-slate-800 flex-shrink-0">
-            <span className="text-xs text-cyan-700 dark:text-cyan-400/80 font-bold px-1 select-none flex-shrink-0 whitespace-nowrap">🚀 モダン</span>
+            <span className="text-xs text-cyan-700 dark:text-cyan-400/80 font-bold px-1 select-none flex-shrink-0 whitespace-nowrap">モダン</span>
             {MODERN_CHAPTERS.map((ch) => {
               const isActive = ch.id === currentChapterId;
               const code = ch.courseChapterCode || `M${ch.id}`;
@@ -170,7 +169,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* 読解演習トラックグループ */}
           <div className="flex items-center gap-1 pl-1.5 border-l border-slate-300 dark:border-slate-800 flex-shrink-0">
-            <span className="text-xs text-purple-700 dark:text-purple-400/80 font-bold px-1 select-none flex-shrink-0 whitespace-nowrap">🧭 読解</span>
+            <span className="text-xs text-purple-700 dark:text-purple-400/80 font-bold px-1 select-none flex-shrink-0 whitespace-nowrap">読解</span>
             {READING_CHAPTERS.map((ch) => {
               const isActive = ch.id === currentChapterId;
               const code = ch.courseChapterCode || `R${ch.id}`;
@@ -194,7 +193,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           {/* 特集・品質保証グループ */}
           <div className="flex items-center gap-1 pl-1.5 border-l border-slate-300 dark:border-slate-800 flex-shrink-0">
-            <span className="text-xs text-emerald-700 dark:text-emerald-400/80 font-bold px-1 select-none flex-shrink-0 whitespace-nowrap">📚 特集</span>
+            <span className="text-xs text-emerald-700 dark:text-emerald-400/80 font-bold px-1 select-none flex-shrink-0 whitespace-nowrap">特集</span>
             {SPECIAL_GUIDES.map((guide) => {
               const isActive = guide.id === currentChapterId;
               const isColumn = guide.category === 'column';

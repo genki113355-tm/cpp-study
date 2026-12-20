@@ -258,7 +258,7 @@ export const RichExplanation: React.FC<RichExplanationProps> = ({ content }) => 
     // 引用・キャラクターTipsブロック ( > で始まる行 )
     if (trimmed.startsWith("> ")) {
       const quoteText = trimmed.slice(2);
-      const isShirokuma = quoteText.includes("🐻‍❄️") || quoteText.includes("シロクマ先生") || quoteText.includes("シロクマ君");
+      const isShirokuma = quoteText.includes("") || quoteText.includes("シロクマ先生") || quoteText.includes("シロクマ君");
       const isPenguin = quoteText.includes("🐧") || quoteText.includes("ペンギン");
 
       if (isShirokuma) {

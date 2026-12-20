@@ -212,7 +212,7 @@ export const OnlinePlaygroundModal: React.FC<OnlinePlaygroundModalProps> = ({
             }`}
           >
             <BookOpen className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
-            <span>{showExplanation ? '解説パネルを閉じる' : '📋 コードの解説・実験ヒントを見る'}</span>
+            <span>{showExplanation ? '解説パネルを閉じる' : 'コードの解説・実験ヒントを見る'}</span>
           </button>
         </div>
 
@@ -244,7 +244,7 @@ export const OnlinePlaygroundModal: React.FC<OnlinePlaygroundModalProps> = ({
 
                 {/* 目的サマリー */}
                 <div className="p-2.5 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-sky-100 dark:border-slate-800 text-slate-700 dark:text-slate-300 text-[11.5px] leading-relaxed shadow-sm">
-                  <span className="text-cyan-700 dark:text-cyan-400 font-bold font-mono mr-1.5">🎯 このコードの目的:</span>
+                  <span className="text-cyan-700 dark:text-cyan-400 font-bold font-mono mr-1.5">このコードの目的:</span>
                   <span>{currentTemplate.summary}</span>
                 </div>
 

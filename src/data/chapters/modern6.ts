@@ -46,7 +46,7 @@ export const chapterM6: Chapter = {
       paradigmComparison: {
         title: 'SFINAE（enable_if の黒魔術） vs C++20 コンセプト（直感的制約）',
         cApproach: {
-          title: '❌ C++17 以前：SFINAE と enable_if による難解な型制約',
+          title: 'C++17 以前：SFINAE と enable_if による難解な型制約',
           code: `// C++17: 型 T が draw() メンバ関数を持っているか SFINAE で判定
 template <typename T, typename = void>
 struct has_draw : std::false_type {};
@@ -67,7 +67,7 @@ void renderEntity(T& entity) {
           ]
         },
         cppApproach: {
-          title: '⭕ C++20：コンセプトによる明快な自己文書化制約',
+          title: '✓ C++20：コンセプトによる明快な自己文書化制約',
           code: `// 1. 求める要件を concept としてシンプルに定義！
 template <typename T>
 concept Renderable = requires(T obj) {

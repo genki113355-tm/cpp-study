@@ -46,7 +46,7 @@ export const chapterModernFilesystem: Chapter = {
       paradigmComparison: {
         title: 'レガシーOS生API分岐 vs C++17 std::filesystem',
         cApproach: {
-          title: '❌ レガシー：#ifdef によるOSネイティブAPI分岐と文字列パス結合',
+          title: 'レガシー：#ifdef によるOSネイティブAPI分岐と文字列パス結合',
           code: `// OSごとにマクロ分岐する地獄
 #if defined(_WIN32)
   #include <windows.h>
@@ -74,7 +74,7 @@ std::string path = "assets" + sep + "textures" + sep + "alien.png";
           ]
         },
         cppApproach: {
-          title: '✨ C++17 std::filesystem （完全クロスプラットフォーム）',
+          title: 'C++17 std::filesystem （完全クロスプラットフォーム）',
           code: `#include <filesystem>
 #include <iostream>
 

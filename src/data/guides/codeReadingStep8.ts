@@ -154,7 +154,7 @@ void runScoreCharacterizationTest() {
           filename: 'LegacyRefactorCompare.cpp',
           language: 'cpp',
           description: 'マクロ・グローバル地獄から型安全な関数設計への進化',
-          code: `// ❌ 【解体前】危険なマクロと隠れたグローバル変数
+          code: `// 【解体前】危険なマクロと隠れたグローバル変数
 #define BONUS_MULTIPLIER 1.5f
 #define CALC_BONUS(score) ((int)((score) * BONUS_MULTIPLIER))
 extern int g_StageDifficulty; // どこかで誰かが書き換える謎グローバル

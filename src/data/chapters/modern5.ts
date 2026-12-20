@@ -46,7 +46,7 @@ export const chapterM5: Chapter = {
       paradigmComparison: {
         title: '古典的ステートマシン（フラグとタイマー管理） vs C++20 コルーチン（co_await）',
         cApproach: {
-          title: '❌ 古典的設計：状態変数とタイマーで細切れにした switch-case',
+          title: '古典的設計：状態変数とタイマーで細切れにした switch-case',
           code: `// 状態とタイマーをメンバ変数として持ち、毎フレーム更新
 enum class BossState { Spawning, WaitBeam, FiringBeam, WaitBullets, FiringBullets };
 
@@ -79,7 +79,7 @@ class Boss {
           ]
         },
         cppApproach: {
-          title: '⭕ C++20 コルーチン：直感的な直線的コード（co_await）',
+          title: '✓ C++20 コルーチン：直感的な直線的コード（co_await）',
           code: `// ボスの行動AIを「時系列シナリオ」としてそのまま直線的に記述！
 Task runBossAI(Boss& boss) {
     // 1. 出現演出を行い、完了まで2秒待機

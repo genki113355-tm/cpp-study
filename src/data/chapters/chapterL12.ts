@@ -46,7 +46,7 @@ export const chapterL12: Chapter = {
       paradigmComparison: {
         title: '可変デルタタイム vs 固定デルタタイム・アキュムレータ方式',
         cApproach: {
-          title: '❌ 素朴な可変デルタタイム（非決定論的・弾抜けの温床）',
+          title: '素朴な可変デルタタイム（非決定論的・弾抜けの温床）',
           code: `// 毎フレームの経過時間 dt を直接物理演算に使う
 void gameLoop() {
     float lastTime = getTime();
@@ -70,7 +70,7 @@ void gameLoop() {
           ]
         },
         cppApproach: {
-          title: '⭕ 固定デルタタイム ＋ アキュムレータ方式（プロ標準設計）',
+          title: '✓ 固定デルタタイム ＋ アキュムレータ方式（プロ標準設計）',
           code: `// 物理演算は常に厳格な固定時間（例: 1/60秒 = 0.0166秒）で回す！
 void gameLoop() {
     const float FIXED_DT = 1.0f / 60.0f; // 物理更新刻み

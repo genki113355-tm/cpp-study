@@ -95,7 +95,7 @@ export const NewsletterSection: React.FC = () => {
                     {service.description}
                   </p>
                   <div className="text-xs bg-slate-50 dark:bg-slate-900/50 p-3 rounded-xl border border-slate-200 dark:border-slate-700 text-slate-700 dark:text-slate-300">
-                    <span className="font-bold block text-xs text-slate-800 dark:text-slate-200 mb-0.5">💡 推奨ポイント:</span>
+                    <span className="font-bold block text-xs text-slate-800 dark:text-slate-200 mb-0.5">推奨ポイント:</span>
                     {service.recommendPoint}
                   </div>
                 </div>

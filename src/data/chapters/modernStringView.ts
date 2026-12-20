@@ -46,7 +46,7 @@ export const chapterModernStringView: Chapter = {
       paradigmComparison: {
         title: 'const std::string& vs std::string_view の引数渡し',
         cApproach: {
-          title: '❌ const std::string& （リテラル渡しで暗黙のヒープ確保が発生）',
+          title: 'const std::string& （リテラル渡しで暗黙のヒープ確保が発生）',
           code: `// 引数は std::string 参照
 void playSound(const std::string& assetName) {
     // 再生処理
@@ -64,7 +64,7 @@ playSound("laser_fire.wav");
           ]
         },
         cppApproach: {
-          title: '✨ C++17 std::string_view （ゼロコピー＆ヒープ確保ゼロ）',
+          title: 'C++17 std::string_view （ゼロコピー＆ヒープ確保ゼロ）',
           code: `#include <string_view>
 
 // ポインタとサイズだけを受け取る超軽量ビュー（値渡しがベストプラクティス）

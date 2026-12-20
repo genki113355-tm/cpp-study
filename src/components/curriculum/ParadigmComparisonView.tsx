@@ -60,7 +60,7 @@ export const ParadigmComparisonView: React.FC<ParadigmComparisonViewProps> = ({ 
                 {copiedC ? (
                   <>
                     <Check className="w-3.5 h-3.5 text-amber-600 dark:text-amber-400" />
-                    <span className="text-amber-700 dark:text-amber-300 font-bold">⚠️ 転用非推奨</span>
+                    <span className="text-amber-700 dark:text-amber-300 font-bold">転用非推奨</span>
                   </>
                 ) : (
                   <>
@@ -86,7 +86,7 @@ export const ParadigmComparisonView: React.FC<ParadigmComparisonViewProps> = ({ 
 
             {/* 課題・破綻点 */}
             <div className="space-y-2.5 mt-5">
-              <span className="text-sm sm:text-base font-mono font-bold text-rose-800 dark:text-rose-300 block">⚠️ 現場で起きる破綻：</span>
+              <span className="text-sm sm:text-base font-mono font-bold text-rose-800 dark:text-rose-300 block">現場で起きる破綻：</span>
               {data.cApproach.drawbacks.map((item, idx) => (
                 <div key={idx} className="flex items-start gap-3 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed font-sans">
                   <XCircle className="w-5 h-5 text-rose-500 flex-shrink-0 mt-0.5" />
@@ -144,7 +144,7 @@ export const ParadigmComparisonView: React.FC<ParadigmComparisonViewProps> = ({ 
 
             {/* メリット */}
             <div className="space-y-2.5 mt-5">
-              <span className="text-sm sm:text-base font-mono font-bold text-cyan-800 dark:text-cyan-300 block">✨ オブジェクト指向の恩恵：</span>
+              <span className="text-sm sm:text-base font-mono font-bold text-cyan-800 dark:text-cyan-300 block">オブジェクト指向の恩恵：</span>
               {data.cppApproach.benefits.map((item, idx) => (
                 <div key={idx} className="flex items-start gap-3 text-sm sm:text-base text-slate-800 dark:text-slate-200 leading-relaxed font-sans">
                   <CheckCircle2 className="w-5 h-5 text-cyan-600 dark:text-cyan-400 flex-shrink-0 mt-0.5" />

@@ -46,7 +46,7 @@ export const chapterM8: Chapter = {
       paradigmComparison: {
         title: '古典的 #include（テキスト置換・マクロ漏洩） vs C++20 モジュール（意味論的インポート）',
         cApproach: {
-          title: '❌ 古典的設計：#include によるテキスト展開とマクロ汚染',
+          title: '古典的設計：#include によるテキスト展開とマクロ汚染',
           code: `// Enemy.h: 悪意なきヘッダファイル
 #pragma once
 #include <windows.h> // 凶悪な #define max(a,b) が内部で定義される！
@@ -68,7 +68,7 @@ class Enemy {
           ]
         },
         cppApproach: {
-          title: '⭕ C++20 モジュール：完全隔離された export / import',
+          title: '✓ C++20 モジュール：完全隔離された export / import',
           code: `// 1. モジュール定義ファイル (Enemy.ixx または Enemy.cppm)
 export module EnemyModule; // モジュール宣言
 

@@ -352,7 +352,7 @@ ECS World ＋ RAII ＋ Stateマシン ＋ ゼロコスト抽象化 ＋ 単体テ
                 title={`${currentStage.title} のゲームエミュレータを今すぐ起動`}
               >
                 <Gamepad2 className="w-4 h-4 text-slate-950" />
-                <span>🎮 この世代を遊ぶ</span>
+                <span>この世代を遊ぶ</span>
               </button>
             )}
 
@@ -425,7 +425,7 @@ ECS World ＋ RAII ＋ Stateマシン ＋ ゼロコスト抽象化 ＋ 単体テ
           <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
             <div className="rounded-xl overflow-hidden border border-rose-200 dark:border-rose-500/30 bg-rose-50/40 dark:bg-slate-950 shadow-sm">
               <div className="px-3.5 py-2 bg-rose-100 dark:bg-rose-950/50 border-b border-rose-200 dark:border-rose-500/20 text-xs font-mono font-bold text-rose-900 dark:text-rose-300">
-                ❌ 問題のコード（または考え方）
+                問題のコード（または考え方）
               </div>
               <pre className="p-4 text-xs sm:text-sm font-mono text-slate-900 dark:text-slate-200 overflow-x-auto leading-relaxed">
                 <code>{currentStage.codeSnippetBefore}</code>
@@ -433,7 +433,7 @@ ECS World ＋ RAII ＋ Stateマシン ＋ ゼロコスト抽象化 ＋ 単体テ
             </div>
             <div className="rounded-xl overflow-hidden border border-emerald-200 dark:border-emerald-500/30 bg-emerald-50/40 dark:bg-slate-950 shadow-sm">
               <div className="px-3.5 py-2 bg-emerald-100 dark:bg-emerald-950/50 border-b border-emerald-200 dark:border-emerald-500/20 text-xs font-mono font-bold text-emerald-900 dark:text-emerald-300">
-                ✨ 改善後の設計コード（または指針）
+                改善後の設計コード（または指針）
               </div>
               <pre className="p-4 text-xs sm:text-sm font-mono text-emerald-950 dark:text-emerald-200 overflow-x-auto leading-relaxed font-semibold">
                 <code>{currentStage.codeSnippetAfter}</code>

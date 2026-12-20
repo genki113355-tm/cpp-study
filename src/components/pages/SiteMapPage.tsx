@@ -38,7 +38,6 @@ export const SiteMapPage: React.FC<SiteMapPageProps> = ({ onNavigate }) => {
       {/* 主要固定ページ */}
       <section className="space-y-3">
         <h2 className="text-base sm:text-lg font-bold text-slate-900 dark:text-white flex items-center gap-2 border-b border-slate-200 dark:border-slate-800/80 pb-2">
-          <span>🏛️</span>
           <span>サイト基本情報・ポリシー</span>
         </h2>
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 text-xs font-mono">
@@ -89,7 +88,6 @@ export const SiteMapPage: React.FC<SiteMapPageProps> = ({ onNavigate }) => {
       <section className="space-y-3">
         <div className="flex items-center justify-between border-b border-amber-300 dark:border-amber-500/30 pb-2">
           <h2 className="text-base sm:text-lg font-bold text-amber-800 dark:text-amber-300 flex items-center gap-2">
-            <span>🏛️</span>
             <span>レガシーC++編（全12章・生ポインタと手続き型の限界を体感）</span>
           </h2>
           <span className="text-xs font-mono text-amber-700 dark:text-amber-400/80">L1 〜 L12</span>
@@ -121,7 +119,6 @@ export const SiteMapPage: React.FC<SiteMapPageProps> = ({ onNavigate }) => {
       <section className="space-y-3">
         <div className="flex items-center justify-between border-b border-cyan-300 dark:border-cyan-500/30 pb-2">
           <h2 className="text-base sm:text-lg font-bold text-cyan-800 dark:text-cyan-300 flex items-center gap-2">
-            <span>🚀</span>
             <span>モダンC++編（全14章・RAII・ECS・C++17/20実践設計）</span>
           </h2>
           <span className="text-xs font-mono text-cyan-700 dark:text-cyan-400/80">M1 〜 M14</span>
@@ -153,7 +150,6 @@ export const SiteMapPage: React.FC<SiteMapPageProps> = ({ onNavigate }) => {
       <section className="space-y-3">
         <div className="flex items-center justify-between border-b border-purple-300 dark:border-purple-500/30 pb-2">
           <h2 className="text-base sm:text-lg font-bold text-purple-800 dark:text-purple-300 flex items-center gap-2">
-            <span>🧭</span>
             <span>読解演習トラック（全13ステップ・現場コードの鑑識眼）</span>
           </h2>
           <span className="text-xs font-mono text-purple-700 dark:text-purple-400/80">R1 〜 R13</span>
@@ -185,7 +181,6 @@ export const SiteMapPage: React.FC<SiteMapPageProps> = ({ onNavigate }) => {
       <section className="space-y-3">
         <div className="flex items-center justify-between border-b border-emerald-300 dark:border-emerald-500/30 pb-2">
           <h2 className="text-base sm:text-lg font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
-            <span>📚</span>
             <span>特集コラム・文法チートシート・品質保証（全13編）</span>
           </h2>
           <span className="text-xs font-mono text-emerald-700 dark:text-emerald-400/80">GUIDE</span>

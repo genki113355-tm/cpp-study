@@ -46,7 +46,7 @@ export const chapterL19: Chapter = {
       paradigmComparison: {
         title: 'TCP（信頼性重視） vs UDP（即時性・低遅延重視）',
         cApproach: {
-          title: '❌ TCP通信（パケロス時にゲームが数秒フリーズする）',
+          title: 'TCP通信（パケロス時にゲームが数秒フリーズする）',
           code: `// TCPは送達確認（ACK）と順序保証をOSカーネルが行う
 // パケット#42がネットの混雑で消滅すると...
 // パケット#43, #44, #45が届いてもOSがゲームに渡さずブロック！
@@ -58,7 +58,7 @@ export const chapterL19: Chapter = {
           ]
         },
         cppApproach: {
-          title: '⭕ UDP通信 ＋ アプリケーション層での取捨選択',
+          title: '✓ UDP通信 ＋ アプリケーション層での取捨選択',
           code: `// UDPはパケットを投げっぱなし（Fire-and-Forget）
 // パケット#42が消えても、直後に届いた最新のパケット#43を即時処理！
 // 古い#42は再送すら待たずに無視する！

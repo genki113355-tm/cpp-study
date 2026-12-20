@@ -149,9 +149,9 @@ export const Sidebar: React.FC<SidebarProps> = ({
             />
           </div>
           <div className="grid grid-cols-3 text-xs text-slate-600 dark:text-slate-400 mt-2.5 font-mono gap-1 text-center">
-            <span className="bg-white dark:bg-slate-900/80 py-1 rounded border border-slate-200 dark:border-slate-800">🏛️ {classicCount}/{CLASSIC_CHAPTERS.length}</span>
-            <span className="bg-white dark:bg-slate-900/80 py-1 rounded border border-slate-200 dark:border-slate-800">🚀 {modernCount}/{MODERN_CHAPTERS.length}</span>
-            <span className="bg-white dark:bg-slate-900/80 py-1 rounded border border-slate-200 dark:border-slate-800">🧭 {readingCount}/{READING_CHAPTERS.length}</span>
+            <span className="bg-white dark:bg-slate-900/80 py-1 rounded border border-slate-200 dark:border-slate-800">{classicCount}/{CLASSIC_CHAPTERS.length}</span>
+            <span className="bg-white dark:bg-slate-900/80 py-1 rounded border border-slate-200 dark:border-slate-800">{modernCount}/{MODERN_CHAPTERS.length}</span>
+            <span className="bg-white dark:bg-slate-900/80 py-1 rounded border border-slate-200 dark:border-slate-800">{readingCount}/{READING_CHAPTERS.length}</span>
           </div>
 
           {onOpenMilestoneModal && (
@@ -187,7 +187,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   : 'text-slate-600 dark:text-slate-400 hover:text-amber-700 dark:hover:text-amber-300'
               }`}
             >
-              🏛️ 現場
+              現場
             </button>
             <button
               onClick={() => setActiveTab('modern')}
@@ -197,7 +197,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   : 'text-slate-600 dark:text-slate-400 hover:text-cyan-700 dark:hover:text-cyan-300'
               }`}
             >
-              🚀 モダン
+              モダン
             </button>
             <button
               onClick={() => setActiveTab('reading')}
@@ -207,7 +207,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   : 'text-slate-600 dark:text-slate-400 hover:text-purple-700 dark:hover:text-purple-300'
               }`}
             >
-              🧭 読解
+              読解
             </button>
             <button
               onClick={() => setActiveTab('guide')}
@@ -217,7 +217,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                   : 'text-slate-600 dark:text-slate-400 hover:text-emerald-700 dark:hover:text-emerald-300'
               }`}
             >
-              📚 特集・ガイド
+              特集・ガイド
             </button>
           </div>
 
@@ -234,7 +234,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
             }}
           >
             <div className="flex items-center gap-2.5">
-              <span className="text-base">🏠</span>
               <div>
                 <span className="text-sm font-bold font-sans block">
                   はじめに・全体ロードマップ
@@ -280,7 +279,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       activeTab === 'classic' || expandedCategories.classic ? 'rotate-0' : '-rotate-90'
                     }`}
                   />
-                  <span className="truncate">🏛️ レガシーC++（現場実務）</span>
+                  <span className="truncate">レガシーC++（現場実務）</span>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
@@ -371,7 +370,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       activeTab === 'modern' || expandedCategories.modern ? 'rotate-0' : '-rotate-90'
                     }`}
                   />
-                  <span className="truncate">🚀 モダンC++（新世代）</span>
+                  <span className="truncate">モダンC++（新世代）</span>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
@@ -462,7 +461,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       activeTab === 'reading' || expandedCategories.reading ? 'rotate-0' : '-rotate-90'
                     }`}
                   />
-                  <span className="truncate">🧭 コード読解（現場鑑識）</span>
+                  <span className="truncate">コード読解（現場鑑識）</span>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
@@ -553,7 +552,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                       activeTab === 'guide' || expandedCategories.guide ? 'rotate-0' : '-rotate-90'
                     }`}
                   />
-                  <span className="truncate">📚 特集ガイド＆コラム</span>
+                  <span className="truncate">特集ガイド＆コラム</span>
                 </div>
                 <div className="flex items-center gap-1.5 shrink-0">
                   <span className="text-xs text-slate-500 dark:text-slate-400 font-mono">
@@ -573,18 +572,18 @@ export const Sidebar: React.FC<SidebarProps> = ({
                     const isColumn = guide.category === 'column';
                     const meta = getChapterMeta(guide);
                     const icon = guide.slug === 'guide-googletest-tdd'
-                      ? '🧪'
+                      ? ''
                       : guide.slug === 'guide-code-reading' 
-                      ? '🧭' 
+                      ? '' 
                       : guide.slug === 'column-design-patterns'
-                      ? '🧩'
+                      ? 'MEM'
                       : guide.slug === 'column-why-cpp-is-hard'
-                      ? '🧠' 
+                      ? 'WHY' 
                       : guide.slug === 'column-why-cpp-is-great'
-                      ? '🔥'
+                      ? 'CORE'
                       : guide.slug === 'guide-uml-design'
-                      ? '📐'
-                      : '🛠️';
+                      ? 'UML'
+                      : 'LAB';
 
                     return (
                       <div
@@ -616,7 +615,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
                               <Circle className="w-4 h-4" />
                             )}
                           </button>
-                          <span className="text-xs">{icon}</span>
+                          <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300">{icon}</span>
                           <span
                             className={`text-xs font-mono font-bold ${
                               isActive 
@@ -655,7 +654,6 @@ export const Sidebar: React.FC<SidebarProps> = ({
         <div className="mt-auto p-3.5 border-t border-slate-200 dark:border-slate-800/80 bg-slate-50 dark:bg-slate-950/60 space-y-2 shrink-0">
           <div className="text-xs font-mono text-slate-600 dark:text-slate-400 font-bold mb-1 flex items-center justify-between">
             <span className="flex items-center gap-1.5 text-cyan-700 dark:text-cyan-400">
-              <span>🔗</span>
               <span>姉妹ラボ</span>
             </span>
           </div>
@@ -692,7 +690,7 @@ export const Sidebar: React.FC<SidebarProps> = ({
               className="group flex items-center justify-between px-2.5 py-2 rounded-xl bg-white dark:bg-slate-900/80 hover:bg-slate-100 dark:hover:bg-slate-800 border border-slate-200 dark:border-slate-800 transition shadow-sm"
             >
               <span className="text-xs font-bold text-slate-800 dark:text-slate-200 group-hover:text-emerald-700 dark:group-hover:text-emerald-300 font-sans truncate">
-                🎬 SonarSim 動画講座
+                SonarSim 動画講座
               </span>
               <span className="text-xs text-slate-500 dark:text-slate-400 font-mono shrink-0">↗</span>
             </a>

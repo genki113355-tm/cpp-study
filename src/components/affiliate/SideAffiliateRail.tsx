@@ -81,7 +81,7 @@ export const SideAffiliateRail: React.FC = () => {
             </span>
             <div className="min-w-0">
               <div className="text-xs sm:text-sm font-black text-slate-900 dark:text-white group-hover:text-rose-700 truncate">
-                🛒 楽天市場・技術書＆PC周辺機器を探す
+                楽天市場・技術書＆PC周辺機器を探す
               </div>
               <div className="text-xs text-slate-600 dark:text-slate-400 truncate">
                 楽天ポイント還元で開発書や開発環境をお得に

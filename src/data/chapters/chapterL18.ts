@@ -46,9 +46,9 @@ export const chapterL18: Chapter = {
       paradigmComparison: {
         title: 'ブラックボックスnew vs メモリトラッキングnew',
         cApproach: {
-          title: '❌ 標準の生 new / malloc（リーク元の情報が完全に消失）',
+          title: '標準の生 new / malloc（リーク元の情報が完全に消失）',
           code: `// 通常の new はサイズ情報しか渡らない
-Enemy* e = new Enemy(); // ⚠️ 内部で malloc(sizeof(Enemy)) が呼ばれるだけ
+Enemy* e = new Enemy(); // 内部で malloc(sizeof(Enemy)) が呼ばれるだけ
 // もし delete e; を忘れてゲームを終了すると:
 // 「32 bytes leaked at address 0x0045F120」
 // どのファイルの何行目で確保されたか全く分からない！`,
@@ -59,7 +59,7 @@ Enemy* e = new Enemy(); // ⚠️ 内部で malloc(sizeof(Enemy)) が呼ばれ�
           ]
         },
         cppApproach: {
-          title: '⭕ グローバル operator new オーバーライド ＋ デバッグマクロ',
+          title: '✓ グローバル operator new オーバーライド ＋ デバッグマクロ',
           code: `// #define new new(__FILE__, __LINE__) マクロにより
 // 呼び出し元のファイル名と行番号が自動的に注入される！
 Enemy* e = new Enemy(); // 実際は new("EnemyManager.cpp", 42) Enemy()

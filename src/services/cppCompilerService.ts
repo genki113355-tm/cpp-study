@@ -81,8 +81,8 @@ export async function compileCppCode(
     return {
       status: -1,
       compiler_error: isAbort 
-        ? '⚠️ コンパイルタイムアウト（20秒を超過しました。無限ループや過度なテンプレート展開がないか確認してください）' 
-        : `⚠️ 実行サーバーとの通信に失敗しました: ${err.message || 'ネットワーク状態を確認してください'}`,
+        ? 'コンパイルタイムアウト（20秒を超過しました。無限ループや過度なテンプレート展開がないか確認してください）' 
+        : `実行サーバーとの通信に失敗しました: ${err.message || 'ネットワーク状態を確認してください'}`,
       isSuccess: false,
       executionTimeMs,
     };

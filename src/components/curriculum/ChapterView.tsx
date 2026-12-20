@@ -286,7 +286,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
       tabs.push({
         id: 'game',
         stepNum: toCircled(counter++),
-        icon: '🎮',
+        icon: 'GAME',
         label: 'ゲーム体験',
         shortLabel: 'ゲーム',
         countBadge: code,
@@ -297,7 +297,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
     tabs.push({
       id: 'learn',
       stepNum: toCircled(counter++),
-      icon: '📖',
+      icon: 'GUIDE',
       label: '本文解説・設計',
       shortLabel: '解説',
       countBadge: `${chapter.sections.length}節`,
@@ -308,7 +308,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
       tabs.push({
         id: 'practice',
         stepNum: toCircled(counter++),
-        icon: '🧪',
+        icon: 'LAB',
         label: '実践演習',
         shortLabel: '演習',
         countBadge: hasLab && hasChallenge ? '2演習' : '1演習',
@@ -320,7 +320,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
     tabs.push({
       id: 'quiz',
       stepNum: toCircled(counter++),
-      icon: hasQuiz ? '🎯' : '🏁',
+      icon: hasQuiz ? 'QUIZ' : 'DONE',
       label: hasQuiz ? '理解度クイズ' : '章の修了・次へ',
       shortLabel: hasQuiz ? 'クイズ' : '修了',
       countBadge: hasQuiz && chapter.quiz ? `${chapter.quiz.length}問` : '完読',
@@ -329,7 +329,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
 
     tabs.push({
       id: 'all',
-      icon: '📜',
+      icon: 'ALL',
       label: 'すべて表示',
       shortLabel: 'すべて',
       description: '全コンテンツを縦スクロールで一括通読',
@@ -357,7 +357,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
       return (
         <span className="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full border flex items-center gap-2 shadow-sm bg-purple-100 dark:bg-purple-950/80 text-purple-800 dark:text-purple-300 border-purple-300 dark:border-purple-500/40">
           <span className="w-2.5 h-2.5 rounded-full animate-ping inline-block bg-purple-400" />
-          🧠 C++深掘り思想コラム
+          C++深掘り思想コラム
         </span>
       );
     }
@@ -365,7 +365,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
       return (
         <span className="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full border flex items-center gap-2 shadow-sm bg-emerald-100 text-emerald-900 border-emerald-300 dark:bg-emerald-950/80 dark:text-emerald-300 dark:border-emerald-500/40">
           <span className="w-2.5 h-2.5 rounded-full animate-ping inline-block bg-emerald-500 dark:bg-emerald-400" />
-          🧭 実践手引き・現場ガイド
+          実践手引き・現場ガイド
         </span>
       );
     }
@@ -373,7 +373,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
       return (
         <span className="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full border flex items-center gap-2 shadow-sm bg-purple-100 dark:bg-purple-950/80 text-purple-800 dark:text-purple-300 border-purple-300 dark:border-purple-500/40">
           <span className="w-2.5 h-2.5 rounded-full animate-ping inline-block bg-purple-400" />
-          🧭 コード読解演習トラック 【R】Step {code.replace(/^[CMR]/, '')}
+          コード読解演習トラック 【R】Step {code.replace(/^[CMR]/, '')}
         </span>
       );
     }
@@ -381,14 +381,14 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
       return (
         <span className="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full border flex items-center gap-2 shadow-sm bg-amber-100 dark:bg-amber-950/80 text-amber-800 dark:text-amber-300 border-amber-300 dark:border-amber-500/40">
           <span className="w-2.5 h-2.5 rounded-full animate-ping inline-block bg-amber-400" />
-          🏛️ レガシーC++コース 【L】第{code.replace(/^[CML]/, '')}章
+          レガシーC++コース 【L】第{code.replace(/^[CML]/, '')}章
         </span>
       );
     }
     return (
       <span className="text-xs sm:text-sm font-mono font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full border flex items-center gap-2 shadow-sm bg-cyan-100 dark:bg-cyan-950/80 text-cyan-800 dark:text-cyan-300 border-cyan-300 dark:border-cyan-500/40">
         <span className="w-2.5 h-2.5 rounded-full animate-ping inline-block bg-cyan-400" />
-        🚀 モダンコース 【M】第{code.replace(/^[CML]/, '')}章
+        モダンコース 【M】第{code.replace(/^[CML]/, '')}章
       </span>
     );
   };
@@ -428,7 +428,6 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                 className="inline-flex items-center gap-1.5 px-3 py-1 rounded-lg bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 border border-slate-300 dark:bg-slate-800/90 dark:hover:bg-slate-700 dark:text-slate-300 dark:hover:text-white dark:border-slate-700 transition shadow-sm cursor-pointer"
                 title="トップページへ戻る"
               >
-                <span>🏠</span>
                 <span>TOP</span>
               </button>
               <span className="text-slate-400 dark:text-slate-600">/</span>
@@ -467,7 +466,6 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                 {heading.prefix && (
                   <div className="flex items-center gap-2 flex-wrap">
                     <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs sm:text-sm font-mono font-bold bg-cyan-100 dark:bg-cyan-950/80 text-cyan-800 dark:text-cyan-300 border border-cyan-300 dark:border-cyan-500/30 tracking-wide shadow-sm">
-                      <span>📖</span>
                       <span>{heading.prefix}</span>
                     </span>
                     {chapter.courseChapterCode && (
@@ -543,7 +541,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
 
             {meta.keyTakeaway && (
               <div className="text-sm sm:text-base text-slate-800 dark:text-slate-200 flex items-start gap-2 pt-2.5 border-t border-slate-200 dark:border-slate-800/80">
-                <span className="text-amber-700 dark:text-amber-400 font-bold shrink-0 font-mono">🎯 到達目標:</span>
+                <span className="text-amber-700 dark:text-amber-400 font-bold shrink-0 font-mono">到達目標:</span>
                 <span className="font-sans leading-relaxed">{meta.keyTakeaway}</span>
               </div>
             )}
@@ -564,7 +562,6 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
             className="w-full px-4 py-3 flex items-center justify-between gap-2 text-sm font-mono font-bold text-slate-700 dark:text-slate-300 hover:bg-sky-50/50 dark:hover:bg-slate-800/50 transition cursor-pointer"
           >
             <span className="flex items-center gap-2">
-              <span className="text-cyan-600 dark:text-cyan-400">📌</span>
               <span>章内目次・セクション一覧（全{chapter.sections.length}節{hasPractice ? ' ＋ 演習' : ''}{hasQuiz ? ' ＋ クイズ' : ''}）</span>
             </span>
             <ChevronDown className={`w-4 h-4 transition-transform ${showToc ? 'rotate-180' : ''}`} />
@@ -607,7 +604,6 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                   }}
                   className="px-3 py-1.5 rounded-xl bg-indigo-50 hover:bg-indigo-100 border border-indigo-200 text-indigo-900 dark:bg-indigo-950/70 dark:border-indigo-500/40 dark:text-indigo-300 text-xs sm:text-sm font-mono font-bold transition flex items-center gap-1.5 cursor-pointer shadow-sm"
                 >
-                  <span>🧪</span>
                   <span>実践演習</span>
                 </button>
               )}
@@ -623,7 +619,6 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                   }}
                   className="px-3 py-1.5 rounded-xl bg-purple-50 hover:bg-purple-100 border border-purple-200 text-purple-900 dark:bg-purple-950/60 dark:border-purple-500/40 dark:text-purple-300 text-xs sm:text-sm font-mono font-bold transition flex items-center gap-1.5 cursor-pointer shadow-sm"
                 >
-                  <span>🎯</span>
                   <span>理解度クイズ ({chapter.quiz?.length || 0}問)</span>
                 </button>
               ) : (
@@ -632,7 +627,6 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                   onClick={() => switchTab('quiz')}
                   className="px-3 py-1.5 rounded-xl bg-emerald-50 hover:bg-emerald-100 border border-emerald-200 text-emerald-900 dark:bg-emerald-950/60 dark:border-emerald-500/40 dark:text-emerald-300 text-xs sm:text-sm font-mono font-bold transition flex items-center gap-1.5 cursor-pointer shadow-sm"
                 >
-                  <span>🏁</span>
                   <span>章の修了・次へ</span>
                 </button>
               )}
@@ -685,7 +679,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                         {tab.stepNum}
                       </span>
                     ) : (
-                      <span className="text-sm shrink-0">{tab.icon}</span>
+                      <span className="text-[10px] font-mono font-bold px-1.5 py-0.5 rounded bg-slate-200 dark:bg-slate-800 text-slate-700 dark:text-slate-300 shrink-0">{tab.icon}</span>
                     )}
 
                     <span className="flex items-center gap-1">
@@ -778,7 +772,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                   {!isFirstChapter ? (
                     <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono bg-white dark:bg-slate-900/90 px-3.5 py-2 rounded-xl border border-amber-300 dark:border-amber-500/30 text-slate-800 dark:text-slate-300 shadow-sm max-w-xl text-left">
                       <span className="px-2 py-0.5 rounded bg-amber-100 dark:bg-amber-950 text-amber-800 dark:text-amber-300 font-bold border border-amber-300 dark:border-amber-500/40 flex-shrink-0 text-xs">
-                        🔄 前章からの進化
+                        前章からの進化
                       </span>
                       <span className="leading-snug text-amber-900 dark:text-amber-100 font-medium">
                         {evolution.headline}
@@ -786,7 +780,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                     </div>
                   ) : (
                     <div className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-mono bg-white dark:bg-slate-900/80 px-3.5 py-2 rounded-xl border border-cyan-300 dark:border-cyan-500/30 max-w-xl shadow-sm text-slate-800 dark:text-slate-200">
-                      🚀 <span className="text-cyan-800 dark:text-cyan-300 font-bold">原点の固定画面シューティング：</span>1ファイル・グローバル変数・単発射撃から始まるC++オブジェクト指向への旅！
+                      <span className="text-cyan-800 dark:text-cyan-300 font-bold">原点の固定画面シューティング：</span>1ファイル・グローバル変数・単発射撃から始まるC++オブジェクト指向への旅！
                     </div>
                   )}
                 </div>
@@ -809,11 +803,11 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
 
                   <div className="flex items-center gap-3 text-xs text-slate-600 dark:text-slate-400 font-mono pt-1 flex-wrap justify-center">
                     <span className="flex items-center gap-1 text-emerald-700 dark:text-emerald-400 font-semibold">
-                      <span>🎨 2Dグラフィック</span>
+                      <span>2Dグラフィック</span>
                     </span>
                     <span>•</span>
                     <span className="flex items-center gap-1 text-cyan-700 dark:text-cyan-400 font-semibold">
-                      <span>📟 CUI文字切替</span>
+                      <span>CUI文字切替</span>
                     </span>
                     <span>•</span>
                     <span className="text-slate-700 dark:text-slate-300">キーボード/タッチ対応</span>
@@ -879,7 +873,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                 <div className="space-y-1.5 text-center sm:text-left">
                   <div className="flex items-center justify-center sm:justify-start gap-2 text-xs font-mono text-cyan-800 dark:text-cyan-400 font-bold">
                     <span className="w-2 h-2 rounded-full bg-cyan-400 animate-ping inline-block" />
-                    <span>STEP 1 🎮 ゲームの挙動を体感しました！</span>
+                    <span>STEP 1 ゲームの挙動を体感しました！</span>
                   </div>
                   <h4 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white font-sans">
                     次はコードの構造とオブジェクト指向の仕組みを解剖しよう
@@ -931,7 +925,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                       onClick={() => switchTab('practice')}
                       className="inline-flex items-center px-3.5 py-2.5 min-h-[40px] rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs sm:text-sm font-bold transition cursor-pointer"
                     >
-                      🧪 実践演習へ
+                      実践演習へ
                     </button>
                   )}
                   <button
@@ -939,7 +933,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                     onClick={() => switchTab('quiz')}
                     className="inline-flex items-center px-3.5 py-2.5 min-h-[40px] rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-bold transition cursor-pointer"
                   >
-                    {hasQuiz ? '🎯 クイズで確認' : '🏁 到達目標へ'}
+                    {hasQuiz ? 'クイズで確認' : '到達目標へ'}
                   </button>
                 </div>
               </div>
@@ -989,7 +983,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                 <p className="text-xs text-slate-300 line-clamp-2 leading-snug">{chapterVideo.title}</p>
                 {chapterVideo.upcomingShort && (
                   <p className="text-[11px] font-mono text-amber-300 bg-amber-950/50 border border-amber-500/30 rounded-lg px-2 py-1">
-                    ⏳ 連動予定：{chapterVideo.upcomingShort.label}
+                    連動予定：{chapterVideo.upcomingShort.label}
                   </p>
                 )}
               </div>
@@ -1222,7 +1216,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
               <div className="space-y-1.5 text-center sm:text-left">
                 <div className="flex items-center justify-center sm:justify-start gap-2 text-xs font-mono text-indigo-700 dark:text-indigo-400 font-bold">
                   <CheckCircle2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400" />
-                  <span>STEP {hasGame ? '2' : '1'} 📖 本文解説のインプット完了！</span>
+                  <span>STEP {hasGame ? '2' : '1'} 本文解説のインプット完了！</span>
                 </div>
                 <h4 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white font-sans">
                   {hasPractice 
@@ -1284,7 +1278,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                     : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white'
                 }`}
               >
-                <span>💻 演習1: 対話型設計ターミナル</span>
+                <span>演習1: 対話型設計ターミナル</span>
               </button>
               <button
                 type="button"
@@ -1318,7 +1312,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
               <div className="space-y-1.5 text-center sm:text-left">
                 <div className="flex items-center justify-center sm:justify-start gap-2 text-xs font-mono text-purple-700 dark:text-purple-400 font-bold">
                   <Trophy className="w-4 h-4 text-amber-500 dark:text-amber-400" />
-                  <span>STEP {hasGame ? '3' : '2'} 🧪 手を動かしてコードを書きました！</span>
+                  <span>STEP {hasGame ? '3' : '2'} 手を動かしてコードを書きました！</span>
                 </div>
                 <h4 className="text-lg sm:text-xl font-black text-slate-900 dark:text-white font-sans">
                   {hasQuiz 
@@ -1365,8 +1359,8 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
           {activeTab === 'quiz' && (
             <div className="flex items-center justify-between p-4 rounded-2xl bg-slate-100 dark:bg-slate-900/60 border border-slate-200 dark:border-slate-800 text-xs font-mono mb-6">
               <div className="flex items-center gap-2 text-slate-600 dark:text-slate-400">
-                <span className={hasQuiz ? "text-purple-600 dark:text-purple-400 font-bold text-sm" : "text-emerald-600 dark:text-emerald-400 font-bold text-sm"}>
-                  {hasQuiz ? '🎯' : '🏁'}
+                <span className={hasQuiz ? "text-purple-600 dark:text-purple-400 font-bold text-xs" : "text-emerald-600 dark:text-emerald-400 font-bold text-xs"}>
+                  {hasQuiz ? 'QUIZ' : 'DONE'}
                 </span>
                 <span>
                   STEP {hasGame ? (hasPractice ? '4' : '3') : (hasPractice ? '3' : '2')}: {hasQuiz ? '理解度チェック ＆ 章修了' : '到達目標の達成 ＆ 章修了'}
@@ -1400,14 +1394,14 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
             <div className="p-6 sm:p-8 rounded-3xl bg-gradient-to-br from-indigo-50 via-white to-slate-50 dark:from-slate-900 dark:via-indigo-950/30 dark:to-slate-950 border border-indigo-200 dark:border-indigo-500/30 shadow-xl space-y-4 my-6">
               <div className="flex items-center gap-2.5 text-xs font-mono font-bold text-indigo-700 dark:text-indigo-300">
                 <Trophy className="w-4 h-4 text-amber-500 dark:text-amber-400" />
-                <span>本章の学習目標達成 🎓</span>
+                <span>本章の学習目標達成</span>
               </div>
               <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white">
                 {chapter.title} の学習を修了しました！
               </h3>
               {meta.keyTakeaway && (
                 <div className="p-4 rounded-2xl bg-slate-100 dark:bg-slate-950/70 border border-slate-200 dark:border-slate-800 text-xs sm:text-sm text-slate-700 dark:text-slate-200 font-sans leading-relaxed">
-                  <span className="text-amber-600 dark:text-amber-400 font-bold font-mono mr-2">🎯 到達目標の復習:</span>
+                  <span className="text-amber-600 dark:text-amber-400 font-bold font-mono mr-2">到達目標の復習:</span>
                   <span>{meta.keyTakeaway}</span>
                 </div>
               )}
@@ -1491,7 +1485,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                       )}
                       <div className="space-y-1">
                         <div className="font-bold mb-1 flex items-center gap-2 text-base sm:text-lg">
-                          {isCorrect ? '🎉 正解！シロクマ先生とハイタッチ！' : '❌ おしい！'}
+                          {isCorrect ? '正解！シロクマ先生とハイタッチ！' : 'おしい！'}
                         </div>
                         <div className="text-slate-700 dark:text-slate-200 leading-relaxed">{q.explanation}</div>
                         {isCorrect && (
@@ -1529,7 +1523,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
               ? 'bg-emerald-500/20 text-emerald-600 dark:text-emerald-300 border border-emerald-400 dark:border-emerald-500/40 shadow-emerald-500/10' 
               : 'bg-cyan-500/20 text-cyan-700 dark:text-cyan-300 border border-cyan-400 dark:border-cyan-500/40 shadow-cyan-500/10'
           }`}>
-            {isCompleted ? '🎉' : '🎯'}
+            <span className="text-[11px] font-mono font-extrabold">{isCompleted ? 'DONE' : 'QUIZ'}</span>
           </div>
           <div>
             <div className="text-base sm:text-lg font-bold text-slate-900 dark:text-white font-sans flex items-center gap-2 flex-wrap">
@@ -1567,7 +1561,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                 className="w-full sm:w-auto px-5 py-3.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-emerald-700 dark:text-emerald-300 border border-emerald-400/50 dark:border-emerald-500/40 hover:border-emerald-500 font-bold font-mono text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-sm active:scale-95 cursor-pointer"
               >
                 <CheckCircle2 className="w-4 h-4" />
-                <span>✅ この章を完了にする</span>
+                <span>この章を完了にする</span>
               </button>
 
               {chapter.nextChapterSlug && (
@@ -1583,7 +1577,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                   }}
                   className="w-full sm:w-auto px-6 py-3.5 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-black font-mono text-xs sm:text-sm transition flex items-center justify-center gap-2 shadow-lg shadow-cyan-500/30 active:scale-95 cursor-pointer"
                 >
-                  <span>✅ 完了にして次の章へ進む</span>
+                  <span>完了にして次の章へ進む</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               )}
@@ -1692,12 +1686,12 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
               <CheckCircle className="w-4 h-4 sm:w-5 sm:h-5" />
               <span>
                 {isGuide
-                  ? `🎉 本ガイド・コラムの読了お疲れ様でした！実践・学習にお役立てください！`
+                  ? `本ガイド・コラムの読了お疲れ様でした！実践・学習にお役立てください！`
                   : isReading
-                  ? `🧭 コード読解演習トラック（全${READING_CHAPTERS.length}ステップ）読了！現場鑑識の基礎を制覇しました！🎓`
+                  ? `コード読解演習トラック（全${READING_CHAPTERS.length}ステップ）読了！現場鑑識の基礎を制覇しました！`
                   : isClassic
-                  ? `🏛️ レガシーC++コース（現行${CLASSIC_CHAPTERS.length}章）読破！お疲れ様でした！🎓`
-                  : `🚀 モダンコース（現行${MODERN_CHAPTERS.length}章）読破！お疲れ様でした！🎓`}
+                  ? `レガシーC++コース（現行${CLASSIC_CHAPTERS.length}章）読破！お疲れ様でした！`
+                  : `モダンコース（現行${MODERN_CHAPTERS.length}章）読破！お疲れ様でした！`}
               </span>
             </span>
 
@@ -1708,7 +1702,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                   onClick={() => onNavigate('chapter-modern-1-smart-pointers-raii')}
                   className="flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-cyan-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-slate-950 font-bold font-mono text-xs sm:text-sm transition shadow-lg shadow-cyan-500/30 active:scale-95 cursor-pointer"
                 >
-                  <span>🚀 モダン【M】第1章へ挑戦する</span>
+                  <span>モダン【M】第1章へ挑戦する</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               ) : isReading ? (
@@ -1716,7 +1710,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                   onClick={() => onNavigate('chapter-classic-1-spaghetti-code')}
                   className="flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold font-mono text-sm transition shadow-lg shadow-amber-500/20 active:scale-95 cursor-pointer"
                 >
-                  <span>🏛️ レガシー【L】第1章へ挑戦する</span>
+                  <span>レガシー【L】第1章へ挑戦する</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               ) : (
@@ -1724,7 +1718,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                   onClick={() => onNavigate('chapter-classic-1-spaghetti-code')}
                   className="flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-amber-600 hover:from-amber-400 hover:to-amber-500 text-slate-950 font-bold font-mono text-sm transition shadow-lg shadow-amber-500/20 active:scale-95 cursor-pointer"
                 >
-                  <span>🏛️ レガシー【L】第1章へ挑戦する</span>
+                  <span>レガシー【L】第1章へ挑戦する</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               )
@@ -1736,7 +1730,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                 className="flex items-center gap-2 px-5 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-bold font-mono text-sm transition shadow-lg shadow-amber-500/20 active:scale-95 cursor-pointer"
               >
                 <Trophy className="w-4 h-4 text-slate-950" />
-                <span>🏆 公式修了証を確認する</span>
+                <span>公式修了証を確認する</span>
               </button>
             )}
 

@@ -55,7 +55,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
         code: [
           '#include <iostream>',
           '',
-          '// ❌ 危険：誰でもアクセス可能なグローバル変数',
+          '// 危険：誰でもアクセス可能なグローバル変数',
           'int g_player_x = 10;',
           'int g_score = 0;',
           '',
@@ -81,7 +81,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
             '$ ./spaghetti_bad',
             '[GAME START] プレイヤー座標: 10',
             '[UPDATE] 敵の更新後... プレイヤー座標: -999',
-            '💥 [CRASH] プレイヤーが画面外へ吹き飛びゲームがフリーズしました！',
+            '[CRASH] プレイヤーが画面外へ吹き飛びゲームがフリーズしました！',
             'ERROR: g_player_x is -999 (Invalid negative coordinate).'
           ]
         },
@@ -104,7 +104,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
         code: [
           '#include <iostream>',
           '',
-          '// 🛡️ 改善：ファイル外から隠蔽（static）',
+          '// 改善：ファイル外から隠蔽（static）',
           'static int s_player_x = 10;',
           '',
           '// 関所（セッター）：不正な値は門前払いする',
@@ -168,9 +168,9 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
             '[TEST 1] 正常移動 (+5)...',
             'プレイヤー座標: 15',
             '[TEST 2] 画面外飛び出し (-100)...',
-            '⚠️ [GUARD] 警告: 画面外（マイナス座標）への移動をブロックしました！',
+            '[GUARD] 警告: 画面外（マイナス座標）への移動をブロックしました！',
             'プレイヤー座標: 15 (安全に保護された！)',
-            '🎉 ALL TESTS PASSED: カプセル化による防壁が完成しました！'
+            'ALL TESTS PASSED: カプセル化による防壁が完成しました！'
           ]
         },
         dialogue: {
@@ -203,7 +203,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
         code: [
           '#include <iostream>',
           '',
-          '// ❌ 危険：すべてのメンバが誰でも書き換え可能な struct',
+          '// 危険：すべてのメンバが誰でも書き換え可能な struct',
           'struct BadPlayer {',
           '    int hp = 100;',
           '    int lives = 3;',
@@ -228,7 +228,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
             '$ ./bad_game',
             '初期HP: 100',
             '改ざん後HP: -999',
-            '💥 [BUG] HPが不正な負の値になり、残機処理をすっ飛ばして即死しました！',
+            '[BUG] HPが不正な負の値になり、残機処理をすっ飛ばして即死しました！',
             'ERROR: BadPlayer::hp is negative (-999).'
           ]
         },
@@ -253,7 +253,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
           '',
           'class Player {',
           'private:',
-          '    int m_hp = 100; // 🛡️ 外部からは1ミリも触らせない！',
+          ' int m_hp = 100; // 外部からは1ミリも触らせない！',
           '    int m_lives = 3;',
           'public:',
           '    void takeDamage(int amount) {',
@@ -264,7 +264,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
           '',
           'int main() {',
           '    Player p;',
-          '    p.m_hp = -999; // ❌ コンパイル拒絶！',
+          ' p.m_hp = -999; // コンパイル拒絶！',
           '    return 0;',
           '}'
         ].join('\n'),
@@ -277,7 +277,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
             "player_class_private.cpp:15:7: error: 'int Player::m_hp' is private within this context",
             '   15 |     p.m_hp = -999;',
             '      |       ^~~~',
-            '🛑 コンパイル拒絶！コンパイラが不正アクセスを物理的に遮断しました！'
+            'コンパイル拒絶！コンパイラが不正アクセスを物理的に遮断しました！'
           ]
         },
         dialogue: {
@@ -320,7 +320,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
             '残りHP: 70',
             '大ダメージ 100 を適用 (残機減算テスト)...',
             '残り残機: 2, 復活後HP: 100',
-            '🎉 ALL TESTS PASSED: private カプセル化による安全なライフサイクル確認！'
+            'ALL TESTS PASSED: private カプセル化による安全なライフサイクル確認！'
           ]
         },
         dialogue: {
@@ -358,7 +358,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
           '    Bullet* b = new Bullet(); // ヒープ確保',
           '    if (hitBoss) {',
           '        std::cout << "ボスに直撃！ステージクリア！" << std::endl;',
-          '        return; // 💥 危険：delete b を呼ばずに早期return！',
+          ' return; // 危険：delete b を呼ばずに早期return！',
           '    }',
           '    delete b;',
           '}',
@@ -374,10 +374,10 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
           lines: [
             '$ ./leak_game',
             'ボスに直撃！ステージクリア！',
-            '⚠️ [VALGRIND MEMCHECK]:',
+            '[VALGRIND MEMCHECK]:',
             '==12345== definitely lost: 4 bytes in 1 blocks',
             '==12345== total heap usage: 1 allocs, 0 frees',
-            '💥 LEAK DETECTED: Bullet破棄デストラクタが呼ばれていません！'
+            'LEAK DETECTED: Bullet破棄デストラクタが呼ばれていません！'
           ]
         },
         dialogue: {
@@ -403,11 +403,11 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
           'struct Bullet { int damage = 50; ~Bullet() { std::cout << "🛡️ [RAII] Bullet がスコープ脱出時に自動消滅！" << std::endl; } };',
           '',
           'void fireBulletModern(bool hitBoss) {',
-          '    // ✨ delete不要！スコープを抜けると自動解放される',
+          ' // delete不要！スコープを抜けると自動解放される',
           '    auto b = std::make_unique<Bullet>();',
           '    if (hitBoss) {',
           '        std::cout << "ボスに直撃！ステージクリア！" << std::endl;',
-          '        return; // 🛡️ ここでreturnしても、bの寿命が尽きて自動delete！',
+          ' return; // ここでreturnしても、bの寿命が尽きて自動delete！',
           '    }',
           '}'
         ].join('\n'),
@@ -458,7 +458,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
             '=================================================================',
             '==12345==AddressSanitizer: 0 errors detected (leak check: OK)',
             '==12345==All heap blocks were freed -- no leaks are possible',
-            '🎉 ALL 1000 BULLETS FREED: メモリリーク0バイト！'
+            'ALL 1000 BULLETS FREED: メモリリーク0バイト！'
           ]
         },
         dialogue: {
@@ -508,7 +508,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
             'Running benchmark on 10,000 entities...',
             'L1 Cache Miss Rate: 42.8% (極めて高い！)',
             'Execution Time: 0.1084 ms',
-            '⚠️ WARNING: ポインタ参照とvtableジャンプでCPUがメモリ待ちになっています。'
+            'WARNING: ポインタ参照とvtableジャンプでCPUがメモリ待ちになっています。'
           ]
         },
         dialogue: {
@@ -589,7 +589,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
             'Running benchmark on 10,000 entities...',
             'L1 Cache Hit Rate: 99.8%',
             'Execution Time: 0.0021 ms (50倍高速！)',
-            '🎉 BENCHMARK PASSED: データ指向ECSアーキテクチャ制覇！'
+            'BENCHMARK PASSED: データ指向ECSアーキテクチャ制覇！'
           ]
         },
         dialogue: {
@@ -626,7 +626,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
           'void onEnemyKilled(int enemyX, int enemyY) {',
           '    std::cout << "[EVENT] 敵撃破！火花パーティクルを20個ヒープ生成..." << std::endl;',
           '    for (int i = 0; i < 20; ++i) {',
-          '        // 💥 危険：リアルタイム描画ループ内で malloc/new を乱発！',
+          ' // 危険：リアルタイム描画ループ内で malloc/new を乱発！',
           '        Particle* p = new Particle{ (float)enemyX, (float)enemyY, 1.0f, -1.0f, 30 };',
           '        // delete p のタイミングが散逸し、メモリリークと断片化を引き起こす！',
           '    }',
@@ -646,8 +646,8 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
           lines: [
             '$ ./particle_leak',
             '[EVENT] 敵撃破！火花パーティクルを20個ヒープ生成...',
-            '⚠️ [HEAP WARNING] 60FPSで毎秒1,200個の new/delete が発生！',
-            '💥 [CRASH] メモリ断片化によりヒープ確保に失敗 (std::bad_alloc) しました！',
+            '[HEAP WARNING] 60FPSで毎秒1,200個の new/delete が発生！',
+            '[CRASH] メモリ断片化によりヒープ確保に失敗 (std::bad_alloc) しました！',
             'ERROR: Heap allocation failed in tight game loop.'
           ]
         },
@@ -680,7 +680,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
           '    };',
           '',
           'private:',
-          '    // 🛡️ 静的領域に固定長配列を事前確保（ヒープ確保ゼロ！）',
+          ' // 静的領域に固定長配列を事前確保（ヒープ確保ゼロ！）',
           '    Particle m_pool[MAX_PARTICLES];',
           '',
           'public:',
@@ -747,7 +747,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
             '[TEST] 10,000回の火花エフェクト発生＆自動再利用サイクルを実行...',
             '動的メモリ確保回数: 0 回 (完全ゼロアロケーション)',
             'メモリリーク: 0 bytes',
-            '🎉 ALL TESTS PASSED: 静的オブジェクトプールによる安定稼働を証明！'
+            'ALL TESTS PASSED: 静的オブジェクトプールによる安定稼働を証明！'
           ]
         },
         dialogue: {
@@ -787,11 +787,11 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
           '};',
           '',
           'void updateEnemy(BadEnemy& e) {',
-          '    // ❌ 危険：敵の種類ごとに switch 文で分岐',
+          ' // 危険：敵の種類ごとに switch 文で分岐',
           '    switch (e.type) {',
           '        case NORMAL: e.x += 2; break;',
           '        case SHIELD: e.x += 1; break;',
-          '        // ⚠️ バグ：UFO のケースを書き忘れた！',
+          ' // バグ：UFO のケースを書き忘れた！',
           '        default: break;',
           '    }',
           '}',
@@ -814,7 +814,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
             '$ ./switch_nightmare',
             '[SPAWN] ボーナス敵(UFO) を配置... 初期X: 0',
             '[UPDATE] 更新後X: 0',
-            '⚠️ [BUG DETECTED] switch文に case UFO が無く、UFOが画面端でフリーズしています！',
+            '[BUG DETECTED] switch文に case UFO が無く、UFOが画面端でフリーズしています！',
             'ERROR: EnemyType::UFO is unhandled in updateEnemy().'
           ]
         },
@@ -837,7 +837,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
         code: [
           '#include <iostream>',
           '',
-          '// 🛡️ 抽象基底クラス：全種類の敵が満たすべき契約',
+          '// 抽象基底クラス：全種類の敵が満たすべき契約',
           'class Enemy {',
           'protected:',
           '    int m_x, m_y;',
@@ -897,7 +897,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
           '',
           '    std::cout << "[TEST] 統一ポインタで一括更新実行..." << std::endl;',
           '    for (Enemy* e : enemies) {',
-          '        e->update(); // ✨ switch文ゼロ！多態的に解決される！',
+          ' e->update(); // switch文ゼロ！多態的に解決される！',
           '    }',
           '    for (Enemy* e : enemies) delete e;',
           '    std::cout << "🎉 ALL TESTS PASSED: switch文0個で全種類の敵が自律行動しました！" << std::endl;',
@@ -910,9 +910,9 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
           lines: [
             '$ ./test_polymorphism',
             '[TEST] 統一ポインタで一括更新実行...',
-            '👾 通常敵: 横移動 (X=12)',
-            '🛸 UFO敵: 上空を高速移動 (X=5)',
-            '🎉 ALL TESTS PASSED: switch文0個で全種類の敵が自律行動しました！'
+            '通常敵: 横移動 (X=12)',
+            'UFO敵: 上空を高速移動 (X=5)',
+            'ALL TESTS PASSED: switch文0個で全種類の敵が自律行動しました！'
           ]
         },
         dialogue: {
@@ -944,7 +944,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
         codeFilename: 'state_spaghetti_flags.cpp',
         code: [
           '#include <iostream>',
-          '// ❌ 危険：複数の状態フラグがバラバラに散在',
+          '// 危険：複数の状態フラグがバラバラに散在',
           'bool g_isPlaying = true;',
           'bool g_isPaused = false;',
           'bool g_isGameOver = false;',
@@ -976,7 +976,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
           type: 'error',
           lines: [
             '$ ./bad_state_flags',
-            '💥 [STATE CONFLICT] ポーズ中なのに裏で被弾してゲームオーバーになりました！',
+            '[STATE CONFLICT] ポーズ中なのに裏で被弾してゲームオーバーになりました！',
             'ERROR: Inconsistent game state (isPaused=true && isGameOver=true).'
           ]
         },
@@ -1000,7 +1000,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
           '#include <iostream>',
           'class GameContext;',
           '',
-          '// 🛡️ 状態の共通インターフェース',
+          '// 状態の共通インターフェース',
           'class GameState {',
           'public:',
           '    virtual ~GameState() {}',
@@ -1070,7 +1070,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
             '[SCENE] PlayingState ➔ [Pキー] ➔ PausedState に遷移 (ゲーム更新停止)',
             '[SCENE] PausedState ➔ [Pキー] ➔ PlayingState に安全復帰',
             '[SCENE] PlayingState ➔ [残機0] ➔ GameOverState に遷移',
-            '🎉 ALL TESTS PASSED: Stateパターンによるクリーンな状態遷移を確認！'
+            'ALL TESTS PASSED: Stateパターンによるクリーンな状態遷移を確認！'
           ]
         },
         dialogue: {
@@ -1115,7 +1115,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
           '    C_Vec2 vel{ 2.0f, -5.0f };',
           '    C_Vec2 result{ 0, 0 };',
           '',
-          '    // ❌ 危険：第1引数と第3引数のポインタを取り違えた！',
+          ' // 危険：第1引数と第3引数のポインタを取り違えた！',
           '    Vec2_Add(&result, &vel, &pos);',
           '    std::cout << "更新後座標: (" << pos.x << ", " << pos.y << ")" << std::endl;',
           '    if (pos.x == 2.0f && pos.y == -5.0f) {',
@@ -1130,7 +1130,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
           lines: [
             '$ ./c_vector_bug',
             '更新後座標: (2, -5)',
-            '⚠️ [ARG MISMATCH] 元の座標 (10, 50) が速度で上書きされて吹き飛びました！',
+            '[ARG MISMATCH] 元の座標 (10, 50) が速度で上書きされて吹き飛びました！',
             'ERROR: Wrong pointer passed to Vec2_Add (position reset).'
           ]
         },
@@ -1157,7 +1157,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
           '    float x, y;',
           '    Vec2(float x = 0, float y = 0) : x(x), y(y) {}',
           '',
-          '    // 🛡️ 演算子オーバーロード（operator+）',
+          ' // 演算子オーバーロード（operator+）',
           '    Vec2 operator+(const Vec2& rhs) const {',
           '        return Vec2(x + rhs.x, y + rhs.y);',
           '    }',
@@ -1209,7 +1209,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
           '    float dt = 2.0f;',
           '',
           '    std::cout << "[CALC] 初期位置: (" << pos.x << ", " << pos.y << ")" << std::endl;',
-          '    // ✨ 高校の物理の教科書通りに記述可能！',
+          ' // 高校の物理の教科書通りに記述可能！',
           '    pos += vel * dt;',
           '    std::cout << "[UPDATE] 着弾位置: (" << pos.x << ", " << pos.y << ")" << std::endl;',
           '    std::cout << "🎉 ALL TESTS PASSED: 演算子オーバーロードによる直感的弾道計算を確認！" << std::endl;',
@@ -1223,7 +1223,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
             '$ ./test_vector_math',
             '[CALC] 初期位置: (10, 50)',
             '[UPDATE] 着弾位置: (14, 40)',
-            '🎉 ALL TESTS PASSED: 演算子オーバーロードによる直感的弾道計算を確認！'
+            'ALL TESTS PASSED: 演算子オーバーロードによる直感的弾道計算を確認！'
           ]
         },
         dialogue: {
@@ -1255,13 +1255,13 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
         codeFilename: 'bad_struct_dump.cpp',
         code: [
           '#include <iostream>',
-          '// ❌ 危険：アライメントパディングを考慮しない構造体',
+          '// 危険：アライメントパディングを考慮しない構造体',
           'struct BadSaveData {',
           '    char rank;    // 1バイト',
-          '    // ⚠️ ここに3バイトの未定義ゴミ（パディング）が挿入される！',
+          ' // ここに3バイトの未定義ゴミ（パディング）が挿入される！',
           '    int score;    // 4バイト',
           '    short stage;  // 2バイト',
-          '    // ⚠️ 末尾にも2バイトのパディングが挿入される！',
+          ' // 末尾にも2バイトのパディングが挿入される！',
           '};',
           '',
           'int main() {',
@@ -1281,7 +1281,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
             '$ ./dump_corrupt',
             '論理上のサイズ: 1 + 4 + 2 = 7 バイト',
             '実際の sizeof:  12 バイト！',
-            '⚠️ [ALIGNMENT TRAP] 5バイトのゴミ（パディング）が混入し、他OSで読むとスコアが破壊されます！',
+            '[ALIGNMENT TRAP] 5バイトのゴミ（パディング）が混入し、他OSで読むとスコアが破壊されます！',
             'ERROR: Binary save format is non-portable across compilers/architectures.'
           ]
         },
@@ -1308,7 +1308,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
           '',
           'class SafeSaveSerializer {',
           'public:',
-          '    // 🛡️ 隙間なく7バイト固定バッファに書き込む',
+          ' // 隙間なく7バイト固定バッファに書き込む',
           '    static void serialize(uint8_t rank, uint32_t score, uint16_t stage, uint8_t* outBuf) {',
           '        outBuf[0] = rank;                                 // 1バイト目 (0..1)',
           '        std::memcpy(outBuf + 1, &score, sizeof(score));   // 2〜5バイト目 (1..5)',
@@ -1372,7 +1372,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
             '$ ./test_save_load',
             '[RESTORE] 復元ランク: S, スコア: 95000, ステージ: 5',
             'データサイズ: 厳密に 7 bytes (パディング0バイト)',
-            '🎉 ALL TESTS PASSED: パディングなし7バイトでの完全データ復元に成功！'
+            'ALL TESTS PASSED: パディングなし7バイトでの完全データ復元に成功！'
           ]
         },
         dialogue: {
@@ -1413,7 +1413,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
           '}',
           '',
           'void addScoreCallback(void* userData) {',
-          '    // ❌ 危険：本当は SoundManager が渡されたのに、Player と思い込んでキャスト！',
+          ' // 危険：本当は SoundManager が渡されたのに、Player と思い込んでキャスト！',
           '    Player* p = (Player*)userData;',
           '    p->score += 500;',
           '    std::cout << "スコア加算: " << p->score << std::endl;',
@@ -1431,7 +1431,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
           type: 'error',
           lines: [
             '$ ./c_callback_crash',
-            '💥 [SEGMENTATION FAULT] 不正なメモリアクセスが発生しました！',
+            '[SEGMENTATION FAULT] 不正なメモリアクセスが発生しました！',
             'Player* pointer was pointing to SoundManager instance.',
             'ERROR: Memory corruption due to unsafe void* downcasting.'
           ]
@@ -1459,7 +1459,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
           'class Delegate {',
           'private:',
           '    T* m_instance;',
-          '    void (T::*m_method)(int); // 🛡️ 型安全なメンバ関数ポインタ',
+          ' void (T::*m_method)(int); // 型安全なメンバ関数ポインタ',
           '',
           'public:',
           '    Delegate(T* inst, void (T::*method)(int))',
@@ -1524,7 +1524,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
             '$ ./test_delegate',
             '[EVENT] インベーダー撃破！500点通知をディスパッチ...',
             '更新後スコア: 500',
-            '🎉 ALL TESTS PASSED: 型安全なメンバ関数デリゲートによる通知成功！'
+            'ALL TESTS PASSED: 型安全なメンバ関数デリゲートによる通知成功！'
           ]
         },
         dialogue: {
@@ -1557,16 +1557,16 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
         code: [
           '#include <iostream>',
           'class Enemy { public: int hp = 100; };',
-          '// ❌ 通常の継承',
+          '// 通常の継承',
           'class FlyingEnemy : public Enemy { public: void fly() {} };',
           'class ShootingEnemy : public Enemy { public: void shoot() {} };',
           '',
-          '// 💥 菱形継承：Enemy が 2 つ実体化してしまう！',
+          '// 菱形継承：Enemy が 2 つ実体化してしまう！',
           'class BossEnemy : public FlyingEnemy, public ShootingEnemy {};',
           '',
           'int main() {',
           '    BossEnemy boss;',
-          '    // boss.hp = 500; // ⚠️ コンパイルエラー: \'Enemy::hp\' is ambiguous!',
+          ' // boss.hp = 500; // コンパイルエラー: \'Enemy::hp\' is ambiguous!',
           '    std::cout << "FlyingEnemy経由のHP:   " << boss.FlyingEnemy::hp << std::endl;',
           '    std::cout << "ShootingEnemy経由のHP: " << boss.ShootingEnemy::hp << std::endl;',
           '    std::cout << "⚠️ [DIAMOND TRAP] HP変数が2個存在し、片方を攻撃しても撃破できません！" << std::endl;',
@@ -1580,7 +1580,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
             '$ ./diamond_error',
             'FlyingEnemy経由のHP:   100',
             'ShootingEnemy経由のHP: 100',
-            '⚠️ [DIAMOND TRAP] HP変数が2個存在し、片方を攻撃しても撃破できません！',
+            '[DIAMOND TRAP] HP変数が2個存在し、片方を攻撃しても撃破できません！',
             'ERROR: Ambiguous base class \'Enemy\' in \'BossEnemy\'.'
           ]
         },
@@ -1609,7 +1609,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
           '    Enemy(int h = 100) : hp(h) {}',
           '};',
           '',
-          '// 🛡️ virtual 継承：共通基底を共有することを宣言',
+          '// virtual 継承：共通基底を共有することを宣言',
           'class FlyingEnemy : virtual public Enemy {',
           'public:',
           '    FlyingEnemy() : Enemy(100) {}',
@@ -1670,7 +1670,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
             '$ ./test_boss_diamond',
             '[SPAWN] ボスHP: 500 (曖昧性なく直接アクセス可能！)',
             '[DAMAGE] 150被弾後のボスHP: 350',
-            '🎉 ALL TESTS PASSED: 仮想継承による単一基底HP管理の成功を証明！'
+            'ALL TESTS PASSED: 仮想継承による単一基底HP管理の成功を証明！'
           ]
         },
         dialogue: {
@@ -1705,7 +1705,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
           'class VirtualBullet {',
           'public:',
           '    float x = 0, y = 0;',
-          '    // ❌ 仮想関数：vtable経由の間接呼び出しとなりインライン展開不可！',
+          ' // 仮想関数：vtable経由の間接呼び出しとなりインライン展開不可！',
           '    virtual void update() { y -= 1.0f; }',
           '    virtual ~VirtualBullet() {}',
           '};',
@@ -1725,7 +1725,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
             '[BENCH] 仮想関数による弾丸10,000発の更新ベンチマーク...',
             '実行時間: 1.240 ms (vtable参照オーバーヘッド発生)',
             'インライン展開: 不可能 (間接ポインタジャンプ)',
-            '⚠️ [PERF WARNING] virtual関数のためコンパイラがループをインライン最適化できません！'
+            '[PERF WARNING] virtual関数のためコンパイラがループをインライン最適化できません！'
           ]
         },
         dialogue: {
@@ -1747,7 +1747,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
         code: [
           '#include <iostream>',
           '',
-          '// 🛡️ CRTP基底クラス：仮想関数テーブル（vptr）ゼロ！',
+          '// CRTP基底クラス：仮想関数テーブル（vptr）ゼロ！',
           'template <typename Derived>',
           'class CRTPBulletBase {',
           'public:',
@@ -1760,7 +1760,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
           '',
           'class FastLaser : public CRTPBulletBase<FastLaser> {',
           'public:',
-          '    void updateImpl() { y -= 5.0f; } // ✨ 完全にインライン展開される！',
+          ' void updateImpl() { y -= 5.0f; } // 完全にインライン展開される！',
           '};'
         ].join('\n'),
         actionButtonText: 'CRTP静的ポリモーフィズム設計を確認・解析する ➔',
@@ -1807,7 +1807,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
             '[BENCH] CRTP静的ポリモーフィズムによる弾丸10,000発更新...',
             '実行時間: 0.380 ms (約 3.2 倍の爆速化達成！)',
             'vtable参照: 0 回 (完全インライン展開)',
-            '🎉 ALL TESTS PASSED: CRTPによるゼロコスト静的ポリモーフィズムの実証成功！'
+            'ALL TESTS PASSED: CRTPによるゼロコスト静的ポリモーフィズムの実証成功！'
           ]
         },
         dialogue: {

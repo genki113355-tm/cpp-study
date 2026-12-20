@@ -67,7 +67,7 @@ export const CHAPTER_EVOLUTION_MAP: Record<string, ChapterEvolutionInfo> = {
     afterSummary: 'std::vectorによる動的弾丸管理、最大3連射バースト、撃破時の火花粒子拡散エフェクト',
     diffItems: [
       { label: '射撃システム', before: '画面内に1発のみ（固定配列）', after: '最大3連射バースト射撃（std::vectorで動的生成・消滅）' },
-      { label: '撃破エフェクト', before: '敵が一瞬で消えるのみ（演出なし）', after: '撃破時に14個以上の火花粒子（* + . ✨）が四方に炸裂' },
+      { label: '撃破エフェクト', before: '敵が一瞬で消えるのみ（演出なし）', after: '撃破時に14個以上の火花粒子（* + . ）が四方に炸裂' },
       { label: 'メモリ管理', before: '静的配列で要素数上限が固定', after: '動的確保とRule of Three（デストラクタ・コピー制御）' },
     ],
     cppArchitecturePoint: '動的メモリを安全に扱うためのデストラクタ・コピーコンストラクタ・コピー代入演算子の三位一体を習得します。',
@@ -98,7 +98,7 @@ export const CHAPTER_EVOLUTION_MAP: Record<string, ChapterEvolutionInfo> = {
     diffItems: [
       { label: 'ゲーム状態制御', before: 'isPlaying等の巨大if文分岐', after: 'StateパターンによるTitle/Playing/Paused/GameOver独立オブジェクト' },
       { label: 'ポーズ機能', before: '一時停止不可（即座に侵略開始）', after: '「Pキー」でポーズ画面表示・安全にゲームを中断/再開' },
-      { label: 'イベント通知', before: '撃破処理の中にUI表示が直書き混在', after: 'Observerパターンで「🛸 UFO撃破」等の実績トーストを疎結合発火' },
+      { label: 'イベント通知', before: '撃破処理の中にUI表示が直書き混在', after: 'Observerパターンで「 UFO撃破」等の実績トーストを疎結合発火' },
     ],
     cppArchitecturePoint: 'GoFデザインパターンを活用し、状態遷移とイベント購読をクリーンなオブジェクト指向で構築します。',
   },

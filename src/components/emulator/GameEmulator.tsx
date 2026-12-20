@@ -477,7 +477,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
   const spawnExplosion = useCallback((x: number, y: number, isUfo: boolean = false) => {
     if (version === 'v1_spaghetti' || version === 'v2_classes') return;
 
-    const glyphs = isUfo ? ['✦', '★', '*', '#', '✨'] : ['*', '+', '.', 'x', '#', '✦'];
+    const glyphs = isUfo ? ['✦', '★', '*', '#', ''] : ['*', '+', '.', 'x', '#', '✦'];
     const colors = isUfo
       ? ['#facc15', '#f59e0b', '#38bdf8', '#fbbf24', '#ffffff']
       : ['#f59e0b', '#ef4444', '#38bdf8', '#fb7185', '#34d399'];
@@ -600,11 +600,11 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
                   if (item.type === 'power') {
                     setHasTripleShot(true);
                     setScore((s) => s + 300);
-                    triggerAchievement("⚡ 3WAY LASER UNLOCKED!");
+                    triggerAchievement("3WAY LASER UNLOCKED!");
                   } else if (item.type === 'bit') {
                     setDrones((d) => (d.length < 2 ? [...d, { id: Date.now(), angle: Math.PI }] : d));
                     setScore((s) => s + 200);
-                    triggerAchievement("🛰️ BIT DRONE DEPLOYED!");
+                    triggerAchievement("BIT DRONE DEPLOYED!");
                   }
                   audioManager.play('powerup');
                   spawnExplosion(targetX, ny, true);
@@ -728,16 +728,16 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
                   let pts = 100;
                   if (inv.type === 'boss') {
                     pts = 1000;
-                    triggerAchievement("🏆 BOSS DESTROYED! (ECS FINAL)");
+                    triggerAchievement("BOSS DESTROYED! (ECS FINAL)");
                   } else if (inv.type === 'ufo') {
                     pts = 500;
-                    triggerAchievement("🛸 SHARPSHOOTER (UFO DOWN)");
+                    triggerAchievement("SHARPSHOOTER (UFO DOWN)");
                   } else if (inv.type === 'elite') {
                     pts = 300;
-                    triggerAchievement("⚡ ELITE CRUSHED!");
+                    triggerAchievement("ELITE CRUSHED!");
                   } else if (inv.type === 'bomb') {
                     pts = 200;
-                    triggerAchievement("💥 CHAIN DETONATION!");
+                    triggerAchievement("CHAIN DETONATION!");
                   } else if (inv.type === 'shield') {
                     pts = 200;
                   }
@@ -1328,7 +1328,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
           stage: '第1段階 / 構造化前夜',
           stageColor: 'text-amber-400 border-amber-500/40 bg-amber-950/60',
           title: 'RETRO SPACE SHOOTER C (PROCEDURAL)',
-          icon: '📜',
+          icon: 'STAGE 1',
           features: [
             'C言語スタイル：単一ファイル・手続き型設計',
             '単発弾丸・白黒ASCIIコンソール描画',
@@ -1341,7 +1341,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
           stage: '第2段階 / クラス化・カプセル化',
           stageColor: 'text-cyan-400 border-cyan-500/40 bg-cyan-950/60',
           title: 'RETRO SPACE SHOOTER OOP (CLASSES)',
-          icon: '🛡️',
+          icon: 'STAGE 2',
           features: [
             'C++クラス化：Player / Bullet / Invader を独立カプセル化',
             '座標・状態の隠蔽とRGBカラーコンソール出力',
@@ -1354,7 +1354,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
           stage: '第3段階 / 動的メモリ・パーティクル',
           stageColor: 'text-emerald-400 border-emerald-500/40 bg-emerald-950/60',
           title: 'RETRO SPACE SHOOTER DYNAMIC (STL)',
-          icon: '✨',
+          icon: 'STAGE 3',
           features: [
             'std::vector導入による弾丸・爆発の動的メモリ管理',
             '3連射バースト射撃システムのアンロック',
@@ -1367,7 +1367,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
           stage: '第4段階 / 継承とポリモーフィズム',
           stageColor: 'text-purple-400 border-purple-500/40 bg-purple-950/60',
           title: 'RETRO SPACE SHOOTER POLYMORPHISM',
-          icon: '🛸',
+          icon: 'STAGE 4',
           features: [
             '基底Enemyクラスとvirtual関数による多態的ディスパッチ',
             '耐久力2のシールド敵 [S] ＆ 上空を高速通過するボーナスUFO [U]',
@@ -1380,7 +1380,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
           stage: '第5段階 / スマートポインタ・RAII',
           stageColor: 'text-cyan-400 border-cyan-500/40 bg-cyan-950/60',
           title: 'RETRO SPACE SHOOTER MODERN RAII',
-          icon: '🛰️',
+          icon: 'STAGE 5',
           features: [
             'std::unique_ptrによる敵・アイテムの完全所有権管理（生delete撤滅）',
             'std::shared_ptrで自機周囲を旋回援護する護衛ビットドローン [o]',
@@ -1393,7 +1393,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
           stage: '第6段階 / ゲームデザインパターン',
           stageColor: 'text-amber-400 border-amber-500/40 bg-amber-950/60',
           title: 'RETRO SPACE SHOOTER PATTERNS',
-          icon: '🎮',
+          icon: 'STAGE 6',
           features: [
             'Stateパターンによるタイトル・プレイ・ポーズ・ゲームオーバー遷移',
             'Observerパターンによる実績解除（UFO撃破・クリア通知）の疎結合発火',
@@ -1406,7 +1406,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
           stage: '第7段階 / ECSアーキテクチャ完結編',
           stageColor: 'text-rose-400 border-rose-500/40 bg-rose-950/60',
           title: 'RETRO SPACE SHOOTER ECS FINAL',
-          icon: '💥',
+          icon: 'FINAL',
           features: [
             'Entity Component System（Transform/Render/Shooter/Health）合成',
             '深層多重継承を完全排除し、振る舞いを動的アセンブル',
@@ -1467,7 +1467,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
               }`}
               title="2Dスプライト画像によるグラフィック描画（レトロアーケード）"
             >
-              <span>🎨 GUI画像</span>
+              <span>GUI画像</span>
             </button>
             <button
               onClick={() => setRenderMode('cui')}
@@ -1478,7 +1478,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
               }`}
               title="C++コンソール出力（ASCII文字）描画"
             >
-              <span>📟 CUI文字</span>
+              <span>CUI文字</span>
             </button>
           </div>
 
@@ -1573,7 +1573,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
           <div className="flex items-center justify-between border-b border-slate-800 pb-2.5 flex-wrap gap-2">
             <div className="flex items-center gap-2 text-amber-300 font-bold">
               <Sparkles className="w-4 h-4 text-amber-400" />
-              <span>🔄 前の章（{evolution.previousChapter}）との違い・進化差分</span>
+              <span>前の章（{evolution.previousChapter}）との違い・進化差分</span>
             </div>
             <button
               onClick={() => setShowEvolutionDiff(false)}
@@ -1584,14 +1584,13 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
           </div>
 
           <div className="p-3 rounded-xl bg-amber-100 border border-amber-300 text-amber-950 dark:bg-amber-950/40 dark:border-amber-500/30 dark:text-amber-200 text-xs sm:text-sm font-sans font-bold leading-relaxed">
-            ✨ {evolution.headline}
+            {evolution.headline}
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
             {evolution.diffItems.map((item, idx) => (
               <div key={idx} className="p-3 rounded-xl bg-white dark:bg-slate-950 border border-amber-200 dark:border-slate-800 space-y-2 flex flex-col justify-between">
                 <div className="text-cyan-400 font-bold text-xs flex items-center gap-1.5 border-b border-slate-800/80 pb-1">
-                  <span>📌</span>
                   <span>{item.label}</span>
                 </div>
                 <div className="space-y-1.5 flex-1">
@@ -1611,7 +1610,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
           <div className="p-3 rounded-xl bg-white dark:bg-slate-950 border border-sky-200 dark:border-cyan-500/30 text-xs text-slate-700 dark:text-slate-300 flex items-start gap-2.5">
             <Info className="w-4 h-4 text-cyan-400 flex-shrink-0 mt-0.5" />
             <div className="leading-relaxed">
-              <span className="text-cyan-300 font-bold">💡 C++設計アーキテクチャの背景: </span>
+              <span className="text-cyan-300 font-bold">C++設計アーキテクチャの背景: </span>
               <span className="font-sans">{evolution.cppArchitecturePoint}</span>
             </div>
           </div>
@@ -1624,7 +1623,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
           <div className="flex items-center justify-between border-b border-slate-800 pb-2.5 flex-wrap gap-2">
             <div className="flex items-center gap-2 text-cyan-300 font-bold">
               <Sliders className="w-4 h-4 text-cyan-400" />
-              <span>⚙️ C++設計定数・インタラクティブ実験室（Sandbox）</span>
+              <span>C++設計定数・インタラクティブ実験室（Sandbox）</span>
             </div>
             <button
               onClick={resetSandbox}
@@ -1707,7 +1706,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
                     : 'bg-slate-100 hover:bg-slate-200 text-slate-700 border-slate-300 dark:bg-slate-800 dark:text-slate-400 dark:border-slate-700'
                 }`}
               >
-                {sandboxTripleShot || hasTripleShot ? '✨ 3WAY 有効化中' : '通常弾 (単発)'}
+                {sandboxTripleShot || hasTripleShot ? '3WAY 有効化中' : '通常弾 (単発)'}
               </button>
               <span className="text-xs text-slate-600 dark:text-slate-400 font-mono block">`constexpr bool kEnableTripleShot`</span>
             </div>
@@ -1715,7 +1714,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
 
           {/* リアルタイムC++定数コードプレビュー */}
           <div className="p-3 rounded-xl bg-slate-50 dark:bg-slate-950/90 border border-sky-200 dark:border-cyan-500/30 text-xs font-mono text-cyan-900 dark:text-cyan-300">
-            <span className="text-slate-600 dark:text-slate-400 block mb-1 font-sans">// 💡 リアルタイムに適用された C++ 設計定数:</span>
+            <span className="text-slate-600 dark:text-slate-400 block mb-1 font-sans">// リアルタイムに適用された C++ 設計定数:</span>
             <code className="block overflow-x-auto whitespace-pre text-slate-800 dark:text-cyan-300">
               {`constexpr int kPlayerSpeed = ${playerSpeed}; // 1回あたりの横移動距離\nconstexpr size_t kMaxBullets = ${maxBullets}; // 同時に存在可能な弾の最大寿命\nconstexpr float kEnemySpeedMul = ${enemySpeedMul.toFixed(1)}f; // インベーダーの行軍周波数\nconstexpr bool kEnableTripleShot = ${sandboxTripleShot || hasTripleShot ? 'true' : 'false'}; // 3WAY弾幕コンポーネント`}
             </code>
@@ -1750,7 +1749,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
         {/* 実績解除トースト（Observer パターン） */}
         {achievementToast && (
           <div className="absolute top-3 left-1/2 -translate-x-1/2 z-30 flex items-center gap-2 bg-gradient-to-r from-amber-400 to-yellow-300 text-slate-950 px-3 py-1.5 rounded-xl font-mono font-black text-xs shadow-2xl border-2 border-white animate-bounce">
-            <span>🏆 [OBSERVER EVENT]</span>
+            <span>[OBSERVER EVENT]</span>
             <span>{achievementToast}</span>
           </div>
         )}
@@ -1784,7 +1783,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
                     else if (ch === 'U') colorClass = 'text-amber-300 font-black text-glow-yellow animate-pulse';
                     else if (ch === 'b') colorClass = 'text-cyan-300 font-bold animate-pulse text-glow-cyan';
                     else if (ch === 'P') colorClass = 'text-pink-400 font-black text-glow-yellow animate-bounce';
-                    else if (['*', '+', '.', 'x', '✦', '★', '✨'].includes(ch)) colorClass = 'text-emerald-400 text-glow-green animate-pulse';
+                    else if (['*', '+', '.', 'x', '✦', '★', ''].includes(ch)) colorClass = 'text-emerald-400 text-glow-green animate-pulse';
 
                     return (
                       <span key={x} className={`inline-block w-[1.15ch] text-center ${colorClass}`}>
@@ -1814,7 +1813,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
                 SYSTEMS: Movement | Render | Collision
               </span>
               <span className="text-pink-300 bg-pink-950/60 px-2 py-0.5 rounded border border-pink-500/30 font-bold animate-pulse">
-                ⚡ 3WAY ACTIVE
+                3WAY ACTIVE
               </span>
             </div>
           ) : version === 'v6_patterns' ? (
@@ -1839,7 +1838,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
               </div>
               {hasTripleShot && (
                 <span className="text-pink-400 font-bold animate-pulse bg-pink-950/60 px-2 py-0.5 rounded border border-pink-500/40">
-                  ⚡ 3WAY SHOT
+                  3WAY SHOT
                 </span>
               )}
             </div>
@@ -1854,7 +1853,6 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
               </div>
               {version === 'v4_polymorphism' && activeUfo && (
                 <div className="text-amber-300 font-bold animate-pulse flex items-center gap-1 bg-amber-950/60 px-2 py-0.5 rounded border border-amber-500/40 text-xs">
-                  <span>🛸</span>
                   <span>UFO DETECTED!</span>
                 </div>
               )}
@@ -1865,9 +1863,9 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
             {scene === 'gameover' ? (
               <span className="text-rose-500 font-bold animate-pulse">GAME OVER</span>
             ) : scene === 'gameclear' ? (
-              <span className="text-emerald-400 font-bold animate-pulse">CLEAR! 🏆</span>
+              <span className="text-emerald-400 font-bold animate-pulse">CLEAR!</span>
             ) : scene === 'paused' ? (
-              <span className="text-amber-400 font-bold">PAUSED ⏸️</span>
+              <span className="text-amber-400 font-bold">PAUSED</span>
             ) : (
               <span className="text-cyan-500 font-bold">READY</span>
             )}
@@ -1896,7 +1894,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
 
               {/* タイトル */}
               <div className="flex items-center justify-center gap-2">
-                <span className="text-2xl sm:text-3xl">{titleInfo.icon}</span>
+                <span className="text-xs font-mono font-black px-2 py-0.5 rounded bg-cyan-500/20 text-cyan-300 border border-cyan-500/40 shrink-0">{titleInfo.icon}</span>
                 <h4 className="text-lg sm:text-xl md:text-2xl font-black text-white font-mono tracking-wide text-glow-cyan">
                   {titleInfo.title}
                 </h4>
@@ -1921,7 +1919,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
                   <span>ゲーム開始 ▶ [SPACE または 画面クリック]</span>
                 </button>
                 <div className="text-xs text-cyan-300 font-mono text-center mt-1.5 font-bold">
-                  👆 画面のどこをクリックしても、SPACE / 矢印キーでも即スタート！
+                  画面のどこをクリックしても、SPACE / 矢印キーでも即スタート！
                 </div>
               </div>
 
@@ -1940,7 +1938,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
                     </div>
 
                     <div className="text-amber-100 font-sans font-bold text-xs sm:text-sm leading-snug">
-                      ✨ {evolution.headline}
+                      {evolution.headline}
                     </div>
 
                     <div className="space-y-1.5 pt-0.5">
@@ -1960,7 +1958,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
                   </div>
 
                   <p className="text-xs text-slate-300 font-mono italic leading-relaxed text-left px-1">
-                    💡 <span className="text-cyan-300 font-bold">C++設計の狙い: </span>{evolution.cppArchitecturePoint}
+                    <span className="text-cyan-300 font-bold">C++設計の狙い: </span>{evolution.cppArchitecturePoint}
                   </p>
                 </>
               ) : (
@@ -1983,7 +1981,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
                     </div>
                   </div>
                   <p className="text-xs text-slate-300 pt-0.5">
-                    💡 <span className="text-cyan-300 font-semibold">C++設計の狙い: </span>1ファイル・グローバル変数・単発弾による手続き型コードの限界を体感します。
+                    <span className="text-cyan-300 font-semibold">C++設計の狙い: </span>1ファイル・グローバル変数・単発弾による手続き型コードの限界を体感します。
                   </p>
                 </div>
               )}
@@ -1996,7 +1994,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
           <div className="absolute inset-0 bg-slate-950/80 backdrop-blur-sm flex flex-col items-center justify-center p-4 z-20">
             <div className="text-center max-w-sm space-y-3">
               <h4 className="text-2xl font-bold text-amber-400 font-mono">
-                ⏸️ PAUSED
+                PAUSED
               </h4>
               <p className="text-xs sm:text-sm text-slate-300 font-mono">
                 State パターンによりゲームループ更新が一時停止中
@@ -2037,7 +2035,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
                   TARGET DETECTED! VICTORY!
                 </h4>
                 <p className="text-xs text-slate-300 font-mono mb-2.5">
-                  全インベーダーを撃破！シロクマ先生とハイタッチ！🎉
+                  全インベーダーを撃破！シロクマ先生とハイタッチ！
                 </p>
                 <div className="flex items-center justify-center gap-2.5 flex-wrap">
                   <button
@@ -2213,7 +2211,7 @@ export const GameEmulator: React.FC<GameEmulatorProps> = ({
                   className="w-11 h-11 min-[380px]:w-12 min-[380px]:h-12 sm:w-13 sm:h-13 rounded-xl bg-gradient-to-b from-cyan-500 to-cyan-600 hover:from-cyan-400 hover:to-cyan-500 active:from-cyan-300 active:to-cyan-400 text-slate-950 font-black font-mono text-xs flex flex-col items-center justify-center transition shadow-lg shadow-cyan-500/40 border-2 border-cyan-300 active:scale-90 cursor-pointer touch-none"
                   aria-label="発射ボタン"
                 >
-                  <span className="text-base sm:text-lg leading-none">🚀</span>
+                  <span className="text-base sm:text-lg leading-none">▲</span>
                   <span className="tracking-wider leading-none mt-0.5">FIRE</span>
                 </button>
               </div>

@@ -144,12 +144,12 @@ export const StepByStepLab: React.FC<StepByStepLabProps> = ({ chapterSlug }) => 
         {
           id: nextLogId + 1,
           type: 'warning',
-          text: `⚠️ 目標のコマンドと異なります: "${cmd}"`
+          text: `目標のコマンドと異なります: "${cmd}"`
         },
         {
           id: nextLogId + 2,
           type: 'system',
-          text: `👉 指示: 「${currentStep.command}」と入力してください。（[Tab] キーで自動補完できます）`
+          text: `▸ 指示: 「${currentStep.command}」と入力してください。（[Tab] キーで自動補完できます）`
         }
       ];
       setTerminalHistory(prev => [...prev, ...mismatchLogs]);
@@ -191,7 +191,7 @@ export const StepByStepLab: React.FC<StepByStepLabProps> = ({ chapterSlug }) => 
           {isCompleted && (
             <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-emerald-100 text-emerald-900 border border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/40 animate-fadeIn">
               <CheckCircle2 size={13} className="text-emerald-700 dark:text-emerald-400" />
-              演習クリア達成 🏆
+              演習クリア達成
             </span>
           )}
           <span className="inline-flex items-center gap-1 text-xs text-slate-600 dark:text-slate-400 font-mono">
@@ -342,9 +342,9 @@ export const StepByStepLab: React.FC<StepByStepLabProps> = ({ chapterSlug }) => 
               let lineStyle = 'text-slate-200';
               if (log.type === 'error' || log.text.includes('ERROR') || log.text.includes('SIGSEGV') || log.text.includes('CRASH') || log.text.includes('LEAK')) {
                 lineStyle = 'text-rose-400 font-bold';
-              } else if (log.type === 'warning' || log.text.includes('WARNING') || log.text.includes('⚠️')) {
+              } else if (log.type === 'warning' || log.text.includes('WARNING') || log.text.includes('')) {
                 lineStyle = 'text-amber-300 font-medium';
-              } else if (log.type === 'success' || log.text.includes('PASSED') || log.text.includes('SAFE') || log.text.includes('🎉')) {
+              } else if (log.type === 'success' || log.text.includes('PASSED') || log.text.includes('SAFE') || log.text.includes('')) {
                 lineStyle = 'text-emerald-400 font-bold';
               } else if (log.type === 'system') {
                 lineStyle = 'text-cyan-300';
@@ -436,7 +436,7 @@ export const StepByStepLab: React.FC<StepByStepLabProps> = ({ chapterSlug }) => 
                   speaker: currentStep.dialogue.speaker,
                   emotion: currentStep.dialogue.emotion,
                   text: currentStep.dialogue.text,
-                  sideNote: '💡 演習ステップの裏側メカニズム解説'
+                  sideNote: '演習ステップの裏側メカニズム解説'
                 }}
               />
             </div>
@@ -473,7 +473,7 @@ export const StepByStepLab: React.FC<StepByStepLabProps> = ({ chapterSlug }) => 
                     </div>
                     <div>
                       <h4 className="text-base font-black text-slate-900 dark:text-white">
-                        🎉 全3ステップの対話型設計演習を完全クリア！
+                        全3ステップの対話型設計演習を完全クリア！
                       </h4>
                       <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 mt-0.5">
                         自分の手でコマンドを叩き、破綻の再現から安全な設計へのリファクタリング、その効果の検証まで体得しました。

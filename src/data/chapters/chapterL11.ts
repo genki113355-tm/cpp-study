@@ -46,7 +46,7 @@ export const chapterL11: Chapter = {
       paradigmComparison: {
         title: '毎フレームの new/delete vs 固定長メモリプール',
         cApproach: {
-          title: '❌ 危険：毎フレーム new / delete（フラグメンテーションの温床）',
+          title: '危険：毎フレーム new / delete（フラグメンテーションの温床）',
           code: `// 弾を発射するたびにOSのヒープを叩く
 void shootBullet(float x, float y) {
     // 1. OSの汎用アロケータがヒープから空き領域を線形探索
@@ -67,7 +67,7 @@ void onBulletHit(Bullet* b) {
           ]
         },
         cppApproach: {
-          title: '⭕ 安全：固定長メモリプール（事前一括確保＆O(1)再利用）',
+          title: '✓ 安全：固定長メモリプール（事前一括確保＆O(1)再利用）',
           code: `// ゲーム起動時に最大必要数（例: 2048個分）のメモリを1枚の板として一括確保！
 MemoryPool<Bullet, 2048> bulletPool;
 

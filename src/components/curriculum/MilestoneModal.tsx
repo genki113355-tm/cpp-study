@@ -127,9 +127,9 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
   const milestones: Milestone[] = [
     {
       id: 'classic',
-      title: '🏛️ クラシックC++＆オブジェクト指向設計 マスター',
+      title: 'クラシックC++＆オブジェクト指向設計 マスター',
       shortTitle: 'クラシック基礎修了証',
-      icon: '🏛️',
+      icon: 'CLASSIC',
       trackName: 'クラシック基礎編 (L1〜L20)',
       total: CLASSIC_CHAPTERS.length,
       completedCount: classicCount,
@@ -147,9 +147,9 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
     },
     {
       id: 'modern',
-      title: '🚀 モダンC++アーキテクト（C++11〜C++20規格）',
+      title: 'モダンC++アーキテクト（C++11〜C++20規格）',
       shortTitle: 'モダン実践修了証',
-      icon: '🚀',
+      icon: 'MODERN',
       trackName: 'モダン実践編 (M1〜M14)',
       total: MODERN_CHAPTERS.length,
       completedCount: modernCount,
@@ -166,9 +166,9 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
     },
     {
       id: 'reading',
-      title: '🧭 現場鑑識・プロフェッショナルコードインスペクター',
+      title: '現場鑑識・プロフェッショナルコードインスペクター',
       shortTitle: 'コード読解修了証',
-      icon: '🧭',
+      icon: 'INSPECT',
       trackName: `コード読解演習 (R1〜R${READING_CHAPTERS.length})`,
       total: READING_CHAPTERS.length,
       completedCount: readingCount,
@@ -188,9 +188,9 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
     },
     {
       id: 'guides',
-      title: '📚 現場特集・設計ツール＆品質保証 マスター',
+      title: '現場特集・設計ツール＆品質保証 マスター',
       shortTitle: '現場特集修了証',
-      icon: '📚',
+      icon: 'GUIDE',
       trackName: '現場特集・特別コラム (G1〜G5, コラム)',
       total: SPECIAL_GUIDES.length,
       completedCount: guidesCount,
@@ -207,9 +207,9 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
     },
     {
       id: 'master',
-      title: '👑 シロクマC++グランドマスター（全課程制覇）',
+      title: 'シロクマC++グランドマスター（全課程制覇）',
       shortTitle: '全カリキュラム総合修了証',
-      icon: '👑',
+      icon: 'MASTER',
       trackName: `全${ALL_CHAPTERS.length}章完全制覇`,
       total: ALL_CHAPTERS.length,
       completedCount: totalCount,
@@ -240,7 +240,7 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
 
   const handleShareOnX = (m: Milestone) => {
     const text = encodeURIComponent(
-      `🏆 【シロクマC++ラボ】「${m.title}」の公式修了証を獲得しました！\nゲーム開発を通してレガシー設計からモダンC++（RAII・スマートポインタ・現場鑑識）まで走破！\n\n#cpp #シロクマCPPラボ #プログラミング学習`
+      `【シロクマC++ラボ】「${m.title}」の公式修了証を獲得しました！\nゲーム開発を通してレガシー設計からモダンC++（RAII・スマートポインタ・現場鑑識）まで走破！\n\n#cpp #シロクマCPPラボ #プログラミング学習`
     );
     const url = encodeURIComponent('https://shirokuma-tech.jp/cpp/');
     window.open(`https://twitter.com/intent/tweet?text=${text}&url=${url}`, '_blank', 'noopener,noreferrer');
@@ -256,7 +256,7 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
         <div className="flex items-center justify-between px-5 sm:px-6 py-4 bg-white/90 dark:bg-slate-900/90 border-b border-slate-200 dark:border-slate-800 flex-shrink-0">
           <div className="flex items-center gap-3">
             <div className="w-10 h-10 rounded-xl bg-gradient-to-tr from-amber-500 to-yellow-400 flex items-center justify-center text-slate-950 font-bold shadow-lg shadow-amber-500/30 text-xl">
-              🏆
+             
             </div>
             <div>
               <h2 className="text-base sm:text-xl font-bold text-slate-900 dark:text-white font-sans leading-tight flex items-center gap-2">
@@ -311,7 +311,7 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
                   <span>← バッジ一覧に戻る</span>
                 </button>
                 <span className="text-xs font-mono text-slate-600 dark:text-slate-400">
-                  {activeMilestone.isUnlocked ? '✨ 修了証授与条件を達成しました' : '🔒 まだ未達成です'}
+                  {activeMilestone.isUnlocked ? '修了証授与条件を達成しました' : 'まだ未達成です'}
                 </span>
               </div>
 
@@ -399,7 +399,7 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
                   </button>
                 ) : (
                   <div className="text-xs font-mono text-rose-300 bg-rose-950/50 px-4 py-2 rounded-xl border border-rose-500/30">
-                    🔒 あと {activeMilestone.total - activeMilestone.completedCount} 章完了するとこの修了証が授与されます！
+                    あと {activeMilestone.total - activeMilestone.completedCount} 章完了するとこの修了証が授与されます！
                   </div>
                 )}
               </div>
@@ -422,7 +422,7 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
                   >
                     <div className="space-y-3">
                       <div className="flex items-center justify-between">
-                        <span className="text-2xl">{m.icon}</span>
+                        <span className="text-[11px] font-mono font-extrabold tracking-wider px-2.5 py-0.5 rounded-md bg-slate-100 dark:bg-slate-800 text-cyan-700 dark:text-cyan-300 border border-slate-200 dark:border-slate-700">{m.icon}</span>
                         {m.isUnlocked ? (
                           <span className="text-xs font-mono font-bold px-2.5 py-0.5 rounded-full bg-emerald-950 text-emerald-300 border border-emerald-500/40 flex items-center gap-1">
                             <CheckCircle2 className="w-3 h-3" />
@@ -535,7 +535,7 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
                 <AlertCircle className="w-4 h-4 text-amber-400 flex-shrink-0 mt-0.5" />
                 <div className="space-y-0.5 font-sans">
                   <p className="font-bold text-amber-900 dark:text-amber-300 font-mono text-xs">
-                    ⚠️ ブラウザのキャッシュ・履歴消去による進捗消失にご注意ください
+                    ブラウザのキャッシュ・履歴消去による進捗消失にご注意ください
                   </p>
                   <p className="text-xs text-slate-700 dark:text-slate-300 leading-relaxed">
                     本サイトは登録不要で利用できるため、学習進捗はお使いのブラウザ（localStorage）に保存されています。ブラウザの「閲覧履歴・Cookieの消去」を実行すると進捗がリセットされるため、大切な学習記録は定期的に下の「引継ぎコード」をコピーしてメモ帳等にバックアップしてください。

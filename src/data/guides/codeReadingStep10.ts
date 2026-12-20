@@ -48,10 +48,10 @@ export const CODE_READING_STEP_10: Chapter = {
 
 ソフトウェアの依存関係は、数学的に以下の2つのどちらかになります：
 
-- ⭕ **DAG（Directed Acyclic Graph：有向非巡回グラフ）**:
+- ✓ **DAG（Directed Acyclic Graph：有向非巡回グラフ）**:
   - 依存の矢印を辿っていっても、決して元のクラスに戻らない構造。
   - 利点: 変更の影響範囲が下流にしか及ばず、並行コンパイルが爆速で走り、末端の部品から単体テストできる。
-- ❌ **循環結合（Circular Cycles）**:
+- **循環結合（Circular Cycles）**:
   - A ➔ B ➔ C ➔ A と矢印が一周している構造。
   - 弊害: どこか1箇所を変更すると全員に波及し、単体テストしようとしても全システムをリンクしなければ動かない。
 
@@ -89,10 +89,10 @@ export const CODE_READING_STEP_10: Chapter = {
 
 | ケース | 前方宣言でOK？ | 理由 |
 | :--- | :--- | :--- |
-| 「class Player;」でポインタ保持 (Player* p;) | ⭕ **OK（推奨）** | ポインタのサイズは常に8バイト（64bit）で固定だから |
-| 関数の引数・戻り値で参照渡し (void hit(Player& p);) | ⭕ **OK（推奨）** | アドレスを渡すだけなので中身を知る必要がない |
-| 実体メンバとして保持 (Player m_player;) | ❌ **NG (#include必須)** | Player全体のバイト数を知らないとメモリ確保できない |
-| メンバ関数を呼び出す (p->attack();) | ❌ **NG (#include必須)** | 関数オフセットやシグネチャが必要（.cpp側でincludeする） |
+| 「class Player;」でポインタ保持 (Player* p;) | ✓ **OK（推奨）** | ポインタのサイズは常に8バイト（64bit）で固定だから |
+| 関数の引数・戻り値で参照渡し (void hit(Player& p);) | ✓ **OK（推奨）** | アドレスを渡すだけなので中身を知る必要がない |
+| 実体メンバとして保持 (Player m_player;) | **NG (#include必須)** | Player全体のバイト数を知らないとメモリ確保できない |
+| メンバ関数を呼び出す (p->attack();) | **NG (#include必須)** | 関数オフセットやシグネチャが必要（.cpp側でincludeする） |
 
 #### 【実践ルール】
 **「ヘッダ（.h）には前方宣言だけを書き、実体やメンバ関数呼び出しが必要な実装ファイル（.cpp）の中だけで #include を書く」**。
@@ -103,7 +103,7 @@ export const CODE_READING_STEP_10: Chapter = {
           filename: 'ForwardDeclarationBestPractice.hpp',
           language: 'cpp',
           description: 'ヘッダの結合度を極小化する前方宣言イディオム',
-          code: `// ❌ 【悪いヘッダ】無関係な巨大ヘッダをインクルードしまくる
+          code: `// 【悪いヘッダ】無関係な巨大ヘッダをインクルードしまくる
 // #include "HeavyMonster.hpp"
 // #include "SoundEngine.hpp"
 // #include "UiRenderer.hpp"
@@ -163,14 +163,14 @@ public:
           filename: 'DIPArchitectureRefactor.cpp',
           language: 'cpp',
           description: '依存性逆転（DIP）による神クラス解体とテスト容易性の獲得',
-          code: `// ⭕ 【抽象インターフェース】依存のクッション
+          code: `// ✓ 【抽象インターフェース】依存のクッション
 class IAudioPlayer {
 public:
     virtual ~IAudioPlayer() {}
     virtual void playSfx(int soundId) = 0;
 };
 
-// ⭕ 【高水準ビジネスロジック】具体的な音響APIを知らない！
+// ✓ 【高水準ビジネスロジック】具体的な音響APIを知らない！
 class SpaceShip {
 private:
     IAudioPlayer& m_audio; // 抽象にのみ依存

@@ -316,7 +316,7 @@ public:
 
 // メイン処理
 Enemy* e = new ShieldEnemy();
-delete e; // 💥 大惨事発生！
+delete e; // 大惨事発生！
 \`\`\`
 
 #### 2. なぜ大惨事になるのか？

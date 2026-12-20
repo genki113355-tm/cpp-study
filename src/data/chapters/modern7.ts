@@ -46,7 +46,7 @@ export const chapterM7: Chapter = {
       paradigmComparison: {
         title: '古典的for/ifループ（中間vector確保） vs C++20 Ranges パイプライン（ゼロ確保）',
         cApproach: {
-          title: '❌ 古典的設計：4重ネストと無駄な一時vector生成',
+          title: '古典的設計：4重ネストと無駄な一時vector生成',
           code: `// 生存中かつHP50%以下、かつ距離100以内の敵上位3体を抽出
 std::vector<Enemy> candidates;
 for (const auto& enemy : allEnemies) {
@@ -68,7 +68,7 @@ if (candidates.size() > 3) candidates.resize(3);`,
           ]
         },
         cppApproach: {
-          title: '⭕ C++20 Ranges：パイプ演算子による遅延評価パイプライン',
+          title: '✓ C++20 Ranges：パイプ演算子による遅延評価パイプライン',
           code: `// パイプラインで流れるように宣言的記述！一時メモリ確保はゼロ！
 auto targetView = allEnemies 
     | std::views::filter([](const auto& e) { return e.isAlive; })
@@ -119,7 +119,7 @@ int main() {
     auto bossTargets = armada 
         | std::views::filter([](const Invader& inv) { return inv.hp >= 100; })
         | std::views::take(2)
-        | std::views::transform([](const Invader& inv) { return "🚨 迎撃対象: " + inv.name + " (HP: " + std::to_string(inv.hp) + ")"; });
+        | std::views::transform([](const Invader& inv) { return "迎撃対象: " + inv.name + " (HP: " + std::to_string(inv.hp) + ")"; });
 
     // この for ループが回る瞬間まで、実際のフィルタリングは実行されない（遅延評価）！
     for (const auto& msg : bossTargets) {

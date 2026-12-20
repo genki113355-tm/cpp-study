@@ -161,7 +161,7 @@ export const PrivacyPolicyPage: React.FC<PrivacyPolicyPageProps> = ({ onNavigate
               当サイトからリンクやバナーなどによって移動された外部サイトにおいて提供される情報、サービス、商品等についても、当サイト運営者は一切の責任を負いません。
             </p>
             <div className="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-500/30 text-xs sm:text-sm text-amber-900 dark:text-amber-200/90 leading-relaxed">
-              <span className="font-bold text-amber-800 dark:text-amber-300">⚠️ 学習用アンチパターンコードの取扱いに関する注意：</span><br />
+              <span className="font-bold text-amber-800 dark:text-amber-300">学習用アンチパターンコードの取扱いに関する注意：</span><br />
               クラシック編の初期章等に掲載されている生ポインタ多用コードやスパゲティコードは、設計の破綻やメモリリーク・多重解放（Double Free）の危険性を体感するための【教育用アンチパターン】です。これらを商用プロダクション環境や実務システムへ直接転用・コピペすることはお控えください。
             </div>
           </div>

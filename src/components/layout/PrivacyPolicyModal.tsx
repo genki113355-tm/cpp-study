@@ -135,7 +135,7 @@ export const PrivacyPolicyModal: React.FC<PrivacyPolicyModalProps> = ({ isOpen, 
               掲載されているモダンC++コードは、主要3大コンパイラ（GCC 13+、Clang 17+、MSVC 2022）においてC++11〜C++20標準規格に準拠したビルドおよび動作検証を行っています。
             </p>
             <div className="p-3 rounded-xl bg-amber-50 border border-amber-200 text-xs text-amber-950 dark:bg-amber-950/40 dark:border-amber-500/40 dark:text-amber-200/90 leading-relaxed">
-              <span className="font-bold text-amber-900 dark:text-amber-300">⚠️ 教材用アンチパターンコードの取扱い：</span><br />
+              <span className="font-bold text-amber-900 dark:text-amber-300">教材用アンチパターンコードの取扱い：</span><br />
               クラシック基礎編等に掲載されている「C言語的アプローチ」や「第1章〜第4章のレガシーコード」は、設計の破綻やメモリリーク・スパゲティ構造を体感していただくための【反面教師としての学習用アンチパターン】です。これらを商用・実務プロダクション環境へ転用・コピペしたことにより生じたバグや損害について、当サイト運営チームは一切の責任を負いかねます。実務開発においては、各章で推奨しているモダンC++設計（RAII、スマートポインタ等）をご採用ください。
             </div>
           </section>

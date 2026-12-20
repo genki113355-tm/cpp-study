@@ -94,7 +94,7 @@ struct Enemy {
 struct Particle {
     float vx, vy;
     int life;
-    const Enemy* sourceEnemy; // ⚠️ 危険：敵への生ポインタ（所有権なし）
+    const Enemy* sourceEnemy; // 危険：敵への生ポインタ（所有権なし）
 
     Particle(float _vx, float _vy, const Enemy* src)
         : vx(_vx), vy(_vy), life(3), sourceEnemy(src) {}
@@ -127,12 +127,12 @@ public:
 
         // 1. 敵が倒されてリストから消去（ここで Enemy が delete される！）
         std::cout << "Action: 敵を撃破して消去します\\n";
-        m_enemies.clear(); // ⚠️ メモリ解放！
+        m_enemies.clear(); // メモリ解放！
 
         // 2. パーティクルの更新処理（既に死んだ Enemy を見に行く！）
         std::cout << "Action: 残留パーティクルを更新します\\n";
         for (auto& p : m_particles) {
-            p.update(); // 💥 Use-After-Free 発生！
+            p.update(); // Use-After-Free 発生！
         }
 
         std::cout << "--- Frame End ---\\n";

@@ -84,7 +84,7 @@ int main() {
 }
 `,
     expectedOutputPattern: '[CLEAR] L1_MISSION_SUCCESS',
-    successMessage: '🎉 お見事！関数による安全な状態変更（手続き化）の第一歩を踏み出しました！',
+    successMessage: 'お見事！関数による安全な状態変更（手続き化）の第一歩を踏み出しました！',
     hint: 'movePlayer では g_player_x += delta; を行った後、if (g_player_x < 0) g_player_x = 0; とするか、std::max(0, g_player_x + delta) を使いましょう。',
     solutionCode: `#include <iostream>
 #include <algorithm>
@@ -179,7 +179,7 @@ int main() {
 }
 `,
     expectedOutputPattern: '[CLEAR] L2_MISSION_SUCCESS',
-    successMessage: '🎉 完璧です！メンバ変数を private で守り、オブジェクトの独立性を確立しました！',
+    successMessage: '完璧です！メンバ変数を private で守り、オブジェクトの独立性を確立しました！',
     hint: 'class Player { private: int x_; int hp_; public: Player(int x, int hp) : x_(x), hp_(hp) {} ... }; のようにメンバ初期化子リストを使うと綺麗に書けます。',
     solutionCode: `#include <iostream>
 #include <algorithm>
@@ -282,7 +282,7 @@ int main() {
 }
 `,
     expectedOutputPattern: '[CLEAR] L3_MISSION_SUCCESS',
-    successMessage: '🎉 素晴らしい！動的配列 std::vector と std::erase_if でメモリリーク・不正参照を防ぎました！',
+    successMessage: '素晴らしい！動的配列 std::vector と std::erase_if でメモリリーク・不正参照を防ぎました！',
     hint: 'std::erase_if(bullets_, [](const Bullet& b) { return b.y < 0; }); と書くのが最もモダンです。',
     solutionCode: `#include <iostream>
 #include <vector>
@@ -386,7 +386,7 @@ int main() {
 }
 `,
     expectedOutputPattern: 'Boss: 3WAY拡散メガキャノン発射！',
-    successMessage: '🎉 大正解！仮想関数テーブル（vtable）による動的ディスパッチをその手で実現しました！',
+    successMessage: '大正解！仮想関数テーブル（vtable）による動的ディスパッチをその手で実現しました！',
     hint: 'class BossEnemy : public Enemy { public: void attack() const override { std::cout << "Boss: 3WAY拡散メガキャノン発射！" << std::endl; } }; と定義します。',
     solutionCode: `#include <iostream>
 #include <vector>
@@ -466,7 +466,7 @@ int main() {
 }
 `,
     expectedOutputPattern: '[GEN] シールド発生器安全に停止',
-    successMessage: '🎉 完璧です！deleteを一切書くことなく、スコープ脱出時に100%確実に安全解放されました！',
+    successMessage: '完璧です！deleteを一切書くことなく、スコープ脱出時に100%確実に安全解放されました！',
     hint: 'auto gen = std::make_unique<ShieldGenerator>(); gen->activate(); とするだけで、関数終了時に自動解放されます。',
     solutionCode: `#include <iostream>
 #include <memory>
@@ -530,7 +530,7 @@ int main() {
 }
 `,
     expectedOutputPattern: '👾 [CRTP INLINE] インベーダーを描画',
-    successMessage: '🎉 素晴らしい！vtableのメモリも間接参照コストもゼロの静的多態性を達成しました！',
+    successMessage: '素晴らしい！vtableのメモリも間接参照コストもゼロの静的多態性を達成しました！',
     hint: 'render() の中で static_cast<const Derived*>(this)->renderImpl(); と記述します。',
     solutionCode: `#include <iostream>
 
@@ -605,7 +605,7 @@ int main() {
 }
 `,
     expectedOutputPattern: '[POOL] 弾丸 #42 のデストラクタを実行！',
-    successMessage: '🎉 お見事！プレースメントnewと明示的デストラクタ呼び出しで、独自メモリアロケータの真髄を極めました！',
+    successMessage: 'お見事！プレースメントnewと明示的デストラクタ呼び出しで、独自メモリアロケータの真髄を極めました！',
     hint: 'Bullet* b = new (memoryBuffer) Bullet(42, 999); とし、破棄は b->~Bullet(); と直接関数呼び出しします。',
     solutionCode: `#include <iostream>
 #include <new>
@@ -706,7 +706,7 @@ int main() {
 }
 `,
     expectedOutputPattern: '[CLEAR] L12_MISSION_SUCCESS',
-    successMessage: '🎉 完璧です！アキュムレータ方式によって、処理落ちが発生しても弾抜けを起こさず決定論的に追いつくゲームループを構築できました！',
+    successMessage: '完璧です！アキュムレータ方式によって、処理落ちが発生しても弾抜けを起こさず決定論的に追いつくゲームループを構築できました！',
     hint: 'accumulator_ += clampedTime; のあと、while (accumulator_ >= FIXED_DT) { advancePhysicsStep(); accumulator_ -= FIXED_DT; } と記述します。',
     solutionCode: `#include <iostream>
 #include <algorithm>
@@ -836,7 +836,7 @@ int main() {
 }
 `,
     expectedOutputPattern: '[CLEAR] L13_MISSION_SUCCESS',
-    successMessage: '🎉 素晴らしい！同一アセットがメモリ上に1つだけ保持され、何百回再生要求されてもロードが1回で済むFlyweightアーキテクチャが完成しました！',
+    successMessage: '素晴らしい！同一アセットがメモリ上に1つだけ保持され、何百回再生要求されてもロードが1回で済むFlyweightアーキテクチャが完成しました！',
     hint: 'std::map<std::string, SoundEffect*>::iterator it = cache_.find(name); で検索し、it != cache_.end() なら it->second->refCount++; return it->second; とします。見つからなければ new して cache_[name] に保存します。',
     solutionCode: `#include <iostream>
 #include <string>
@@ -991,7 +991,7 @@ int main() {
 }
 `,
     expectedOutputPattern: '[CLEAR] L14_MISSION_SUCCESS',
-    successMessage: '🎉 お見事！遠く離れたオブジェクト同士の判定を空間分割で根こそぎ枝刈りし、判定回数を大幅に削減できました！',
+    successMessage: 'お見事！遠く離れたオブジェクト同士の判定を空間分割で根こそぎ枝刈りし、判定回数を大幅に削減できました！',
     hint: 'int cx = x / cellSize_; int cy = y / cellSize_; return cy * 1000 + cx; と実装します。',
     solutionCode: `#include <iostream>
 #include <vector>
@@ -1117,7 +1117,7 @@ int main() {
 }
 `,
     expectedOutputPattern: '[CLEAR] L15_MISSION_SUCCESS',
-    successMessage: '🎉 素晴らしい！外部テキストファイルからゲームステージの敵配置を動的にパース・ロードするデータ駆動アーキテクチャの基礎が完成しました！',
+    successMessage: '素晴らしい！外部テキストファイルからゲームステージの敵配置を動的にパース・ロードするデータ駆動アーキテクチャの基礎が完成しました！',
     hint: 'std::istringstream stream(scriptText); std::string line; while (std::getline(stream, line)) { if (line.empty() || line[0] == \'#\') continue; std::stringstream ls(line); SpawnData d; if (ls >> d.type >> d.x >> d.y >> d.hp) outList.push_back(d); } と記述します。',
     solutionCode: `#include <iostream>
 #include <sstream>
@@ -1264,7 +1264,7 @@ int main() {
 }
 `,
     expectedOutputPattern: '[CLEAR] L16_MISSION_SUCCESS',
-    successMessage: '🎉 完璧です！たった1つの整数で32種の状態をO(1)で操り、複合条件も一瞬で判定できる型安全ビットフラグをマスターしました！',
+    successMessage: '完璧です！たった1つの整数で32種の状態をO(1)で操り、複合条件も一瞬で判定できる型安全ビットフラグをマスターしました！',
     hint: 'addは flags_ = flags_ | effect; removeは flags_ = flags_ & (~effect); hasは (flags_ & effect) != StatusEffect::None; hasAllは (flags_ & combined) == combined; とします。',
     solutionCode: `#include <iostream>
 #include <stdint.h>
@@ -1372,7 +1372,7 @@ int main() {
 }
 `,
     expectedOutputPattern: '[CLEAR] M3_MISSION_SUCCESS',
-    successMessage: '🎉 お見事！ローカル変数を安全にキャプチャしたラムダ式で、インラインかつ型安全にコレクション処理を記述できました！',
+    successMessage: 'お見事！ローカル変数を安全にキャプチャしたラムダ式で、インラインかつ型安全にコレクション処理を記述できました！',
     hint: 'std::count_if(enemies.begin(), enemies.end(), [threshold](const Enemy& e) { return e.hp <= threshold; }); と記述します。',
     solutionCode: `#include <iostream>
 #include <vector>
@@ -1449,7 +1449,7 @@ int main() {
 }
 `,
     expectedOutputPattern: '[CLEAR] M4_MISSION_SUCCESS',
-    successMessage: '🎉 完璧です！引数の数や型に一切依存せず、ゼロコピーで直接オブジェクトを構築する万能ファクトリを完成させました！',
+    successMessage: '完璧です！引数の数や型に一切依存せず、ゼロコピーで直接オブジェクトを構築する万能ファクトリを完成させました！',
     hint: 'return std::unique_ptr<T>(new T(std::forward<Args>(args)...)); と記述します。',
     solutionCode: `#include <iostream>
 #include <string>
@@ -1536,7 +1536,7 @@ int main() {
 }
 `,
     expectedOutputPattern: '[CLEAR] M5_MISSION_SUCCESS',
-    successMessage: '🎉 素晴らしい！std::atomic により、重いOSミューテックスを使わずロックフリーにスレッド安全な高速カウンタを実現しました！',
+    successMessage: '素晴らしい！std::atomic により、重いOSミューテックスを使わずロックフリーにスレッド安全な高速カウンタを実現しました！',
     hint: 'score_.fetch_add(val); または score_ += val; と記述します。',
     solutionCode: `#include <iostream>
 #include <thread>
@@ -1614,7 +1614,7 @@ int main() {
 }
 `,
     expectedOutputPattern: '[CLEAR] M6_MISSION_SUCCESS',
-    successMessage: '🎉 お見事！std::string_view によるゼロコピー＆ゼロアロケーションな高速文字列判定をマスターしました！',
+    successMessage: 'お見事！std::string_view によるゼロコピー＆ゼロアロケーションな高速文字列判定をマスターしました！',
     hint: 'if (filepath.length() < targetExt.length()) return false; return filepath.substr(filepath.length() - targetExt.length()) == targetExt; と記述します。',
     solutionCode: `#include <iostream>
 #include <string_view>
@@ -1687,7 +1687,7 @@ int main() {
 }
 `,
     expectedOutputPattern: '[CLEAR] M8_MISSION_SUCCESS',
-    successMessage: '🎉 完璧です！if constexpr によるコンパイル時型分岐と、構造化束縛による多値受け取りを完全攻略しました！',
+    successMessage: '完璧です！if constexpr によるコンパイル時型分岐と、構造化束縛による多値受け取りを完全攻略しました！',
     hint: 'if constexpr (std::is_floating_point_v<T>) { return {static_cast<int>(baseDmg * mod), mod >= 1.5}; } else { return {baseDmg + static_cast<int>(mod), mod >= 50}; } と記述します。',
     solutionCode: `#include <iostream>
 #include <type_traits>
@@ -1767,7 +1767,7 @@ int main() {
 }
 `,
     expectedOutputPattern: '[CLEAR] M9_MISSION_SUCCESS',
-    successMessage: '🎉 お見事！std::filesystem によるスマートなパス構築と拡張子解析を完全に体得しました！',
+    successMessage: 'お見事！std::filesystem によるスマートなパス構築と拡張子解析を完全に体得しました！',
     hint: 'buildPath では fs::path p = fs::path(baseDir) / category / filename; return p.lexically_normal();、hasExtension では return p.extension() == targetExt; と記述します。',
     solutionCode: `#include <iostream>
 #include <filesystem>
@@ -1866,7 +1866,7 @@ int main() {
 }
 `,
     expectedOutputPattern: '[CLEAR] M5_MISSION_SUCCESS',
-    successMessage: '🎉 お見事！C++20 コルーチンの co_await による時間差シーケンスを完全マスターしました！',
+    successMessage: 'お見事！C++20 コルーチンの co_await による時間差シーケンスを完全マスターしました！',
     hint: 'g_attackPhase = 1; co_await YieldPoint{}; g_attackPhase = 2; co_await YieldPoint{}; g_attackPhase = 3; のように直線的に記述します。',
     solutionCode: `#include <iostream>
 #include <coroutine>
@@ -1973,7 +1973,7 @@ int main() {
 }
 `,
     expectedOutputPattern: '[CLEAR] M6_MISSION_SUCCESS',
-    successMessage: '🎉 素晴らしい！C++20 コンセプトによる美しい自己文書化ジェネリクスを習得しました！',
+    successMessage: '素晴らしい！C++20 コンセプトによる美しい自己文書化ジェネリクスを習得しました！',
     hint: 'concept Damageable = requires(T a, int dmg) { a.takeDamage(dmg); { a.getHp() } -> std::convertible_to<int>; }; と定義し、void hitEntity(Damageable auto& target, int dmg) { target.takeDamage(dmg); } と実装します。',
     solutionCode: `#include <iostream>
 #include <concepts>
@@ -2059,7 +2059,7 @@ int main() {
 }
 `,
     expectedOutputPattern: '[CLEAR] M7_MISSION_SUCCESS',
-    successMessage: '🎉 完璧です！C++20 Ranges による遅延評価パイプラインで、ゼロアロケーション走査を極めました！',
+    successMessage: '完璧です！C++20 Ranges による遅延評価パイプラインで、ゼロアロケーション走査を極めました！',
     hint: 'auto view = contacts | std::views::filter([](const auto& e){ return e.isAlive && e.threatLevel >= 3; }) | std::views::take(2); for (const auto& e : view) totalHp += e.hp; と記述します。',
     solutionCode: `#include <iostream>
 #include <vector>
@@ -2156,7 +2156,7 @@ int main() {
 }
 `,
     expectedOutputPattern: '[CLEAR] M8_MISSION_SUCCESS',
-    successMessage: '🎉 祝・全課程修了！C++20 モジュールによるクリーンアーキテクチャを完全制覇しました！',
+    successMessage: '祝・全課程修了！C++20 モジュールによるクリーンアーキテクチャを完全制覇しました！',
     hint: 'allocatedMemory_ = Internal::calculateInitialMemory(); initialized_ = true; と実装します。',
     solutionCode: `#include <iostream>
 #include <string>
@@ -2223,7 +2223,7 @@ export const PLAYGROUND_TEMPLATES: PlaygroundTemplate[] = [
     experimentTips: [
       '38行目の player.hp を 200 に増やして耐久力を2倍にしてみよう',
       '40行目の enemies 配列に新しい敵 {"中ボスM", 5, 120, \'M\'} を追加してみよう',
-      'ASCII描画の文字（▲ や 👾）を自分の好きな絵文字や記号に変えてみよう',
+      'ASCII描画の文字（▲ や ）を自分の好きな絵文字や記号に変えてみよう',
     ],
     code: `#include <iostream>
 #include <vector>

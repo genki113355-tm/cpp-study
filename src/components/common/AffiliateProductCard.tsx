@@ -16,7 +16,6 @@ export const AffiliateProductCard: React.FC<AffiliateProductCardProps> = ({ prod
         {/* ヘッダー・カテゴリ */}
         <div className="bg-gradient-to-r from-cyan-500/10 via-sky-50 to-cyan-50 dark:from-cyan-950/40 dark:via-slate-800 dark:to-cyan-950/20 p-3.5 border-b border-slate-100 dark:border-slate-700/60 flex items-center justify-between">
           <div className="flex items-center gap-2">
-            <span className="text-2xl">{product.icon}</span>
             <span className="text-xs font-bold px-2 py-0.5 rounded-full bg-cyan-600 text-white shadow-2xs font-mono">
               {product.category}
             </span>
@@ -48,7 +47,7 @@ export const AffiliateProductCard: React.FC<AffiliateProductCardProps> = ({ prod
           </p>
 
           <div className="text-xs bg-amber-50 dark:bg-amber-950/30 p-2.5 rounded-xl border border-amber-200/80 dark:border-amber-800/60 text-amber-950 dark:text-amber-200 mt-2">
-            <span className="font-bold block text-xs text-amber-900 dark:text-amber-300 mb-0.5">💡 シロクマ推奨ポイント:</span>
+            <span className="font-bold block text-xs text-amber-900 dark:text-amber-300 mb-0.5">シロクマ推奨ポイント:</span>
             {product.recommendPoint}
           </div>
         </div>

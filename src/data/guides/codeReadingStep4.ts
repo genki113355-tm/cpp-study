@@ -137,7 +137,7 @@ public:
 
     // 処理済み件数の取得
     int getProcessedCount() const {
-        return m_processedCount; // ⚠️ 疑問点D：ロックなしで直接読めるのか？
+        return m_processedCount; // 疑問点D：ロックなしで直接読めるのか？
     }
 
     void stop() {

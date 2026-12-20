@@ -112,7 +112,7 @@ export const UmlDiagramViewer: React.FC<UmlDiagramViewerProps> = ({
             <div className="flex items-center justify-between text-xs text-cyan-900 bg-cyan-50 border border-cyan-200 dark:text-cyan-300 dark:bg-cyan-950/40 dark:border-cyan-500/30 px-3.5 py-2.5 rounded-xl">
               <span className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-cyan-400 animate-pulse" />
-                <span>💡 クラス図内の属性・操作をクリックすると、画面左端（サイドメニュー上）にC++コードが並んでポップアップします</span>
+                <span>クラス図内の属性・操作をクリックすると、画面左端（サイドメニュー上）にC++コードが並んでポップアップします</span>
               </span>
               <span className="text-xs font-mono text-cyan-400/80 hidden sm:inline">UML ↔ Floating Inspector</span>
             </div>

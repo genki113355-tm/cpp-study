@@ -59,7 +59,7 @@ export const PersonaTrackSelector: React.FC<PersonaTrackSelectorProps> = ({ onSe
           }`}
         >
           <GraduationCap className="w-4 h-4 text-emerald-300" />
-          <span>🐣 C++初心者・他言語経験者</span>
+          <span>C++初心者・他言語経験者</span>
         </button>
         <button
           onClick={() => setActiveTab('experienced')}
@@ -70,7 +70,7 @@ export const PersonaTrackSelector: React.FC<PersonaTrackSelectorProps> = ({ onSe
           }`}
         >
           <Wrench className="w-4 h-4 text-amber-300" />
-          <span>🛠️ C++経験者・現場エンジニア</span>
+          <span>C++経験者・現場エンジニア</span>
         </button>
       </div>
 
@@ -81,7 +81,7 @@ export const PersonaTrackSelector: React.FC<PersonaTrackSelectorProps> = ({ onSe
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
             <div className="lg:col-span-7 space-y-4">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-emerald-100 dark:bg-emerald-950/80 border border-emerald-300 dark:border-emerald-500/30 text-emerald-900 dark:text-emerald-300 font-mono text-xs font-bold shadow-sm">
-                <span>🔰 初心者ロードマップ：ゼロからゲームを育てる旅</span>
+                <span>初心者ロードマップ：ゼロからゲームを育てる旅</span>
               </div>
               <h3 className="text-xl sm:text-3xl font-black text-slate-900 dark:text-white font-sans tracking-tight">
                 「文法は覚えた。でも、どうクラスを作ればいいか分からない」を完全解決。
@@ -159,7 +159,7 @@ export const PersonaTrackSelector: React.FC<PersonaTrackSelectorProps> = ({ onSe
                   onClick={() => onSelectChapter('chapter-classic-1-spaghetti-code')}
                   className="w-full py-3 rounded-xl bg-gradient-to-r from-emerald-500 to-teal-600 hover:from-emerald-400 hover:to-teal-500 text-slate-950 font-bold font-mono text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-emerald-500/20 active:scale-98"
                 >
-                  <span>🚀 ゼロから設計を育てる旅を始める (Stage 1へ)</span>
+                  <span>ゼロから設計を育てる旅を始める (Stage 1へ)</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
               </div>
@@ -172,7 +172,7 @@ export const PersonaTrackSelector: React.FC<PersonaTrackSelectorProps> = ({ onSe
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 items-start">
             <div className="lg:col-span-6 space-y-4">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-lg bg-amber-100 dark:bg-amber-950/80 border border-amber-300 dark:border-amber-500/30 text-amber-900 dark:text-amber-300 font-mono text-xs font-bold shadow-sm">
-                <span>⚠️ 経験者・現場リファクタリング診断</span>
+                <span>経験者・現場リファクタリング診断</span>
               </div>
               <h3 className="text-xl sm:text-3xl font-black text-slate-900 dark:text-white font-sans tracking-tight">
                 「動いてはいるが、怖くて誰も触れない」コードを卒業する。
@@ -193,15 +193,15 @@ export const PersonaTrackSelector: React.FC<PersonaTrackSelectorProps> = ({ onSe
                 <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-sans">
                   {smellCount >= 3 ? (
                     <span className="text-rose-700 dark:text-rose-400 font-semibold">
-                      🚨 重度のレガシー・アンチパターン警戒警報！「神クラス解体」「多態性へのリファクタリング」「RAII」を今すぐ適用して技術的負債を解消しましょう。
+                      重度のレガシー・アンチパターン警戒警報！「神クラス解体」「多態性へのリファクタリング」「RAII」を今すぐ適用して技術的負債を解消しましょう。
                     </span>
                   ) : smellCount > 0 ? (
                     <span className="text-amber-800 dark:text-amber-300 font-semibold">
-                      ⚠️ 潜伏バグの温床あり！仕様変更のたびにデグレが発生しやすい状態です。開閉原則（OCP）とスマートポインタを導入する絶好のタイミングです。
+                      潜伏バグの温床あり！仕様変更のたびにデグレが発生しやすい状態です。開閉原則（OCP）とスマートポインタを導入する絶好のタイミングです。
                     </span>
                   ) : (
                     <span className="text-emerald-800 dark:text-emerald-300 font-semibold">
-                      ✨ 素晴らしい！さらにワンランク上の「ゼロコスト抽象化」「モダンECS（Entity-Component-System）」へステップアップしましょう！
+                      素晴らしい！さらにワンランク上の「ゼロコスト抽象化」「モダンECS（Entity-Component-System）」へステップアップしましょう！
                     </span>
                   )}
                 </p>
@@ -213,12 +213,12 @@ export const PersonaTrackSelector: React.FC<PersonaTrackSelectorProps> = ({ onSe
                   onClick={() => onSelectChapter('chapter-classic-1-spaghetti-code')}
                   className="flex-1 sm:flex-initial px-5 py-3 rounded-xl bg-gradient-to-r from-amber-500 to-orange-600 hover:from-amber-400 hover:to-orange-500 text-slate-950 font-bold font-mono text-xs sm:text-sm flex items-center justify-center gap-2 transition shadow-lg shadow-amber-500/20 active:scale-98"
                 >
-                  <span>🏛️ レガシー脱却の旅へ (Stage 1へ)</span>
+                  <span>レガシー脱却の旅へ (Stage 1へ)</span>
                   <ArrowRight className="w-4 h-4" />
                 </button>
 
                 {(() => {
-                  const rankName = smellCount >= 3 ? '🚨 重度レガシー警戒級' : smellCount > 0 ? '⚠️ 潜伏負債あり級' : '✨ クリーンアーキテクト級';
+                  const rankName = smellCount >= 3 ? '重度レガシー警戒級' : smellCount > 0 ? '潜伏負債あり級' : 'クリーンアーキテクト級';
                   const tweetText = `シロクマC++ラボの【現場C++コードスメル診断】を受けました！\n危険度スコア: ${smellCount} / 5 項目該当\n判定: 【${rankName}】\nあなたの現場のコードは大丈夫？`;
                   const shareUrl = `https://twitter.com/intent/tweet?text=${encodeURIComponent(tweetText)}&url=${encodeURIComponent('https://shirokuma-tech.jp/cpp/')}&hashtags=${encodeURIComponent('シロクマcpp,cpp,オブジェクト指向,ゲーム開発')}`;
                   return (

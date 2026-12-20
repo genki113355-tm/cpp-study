@@ -85,7 +85,7 @@ C++の型は「ハードウェアのメモリ領域を何バイト確保し、�
 | \`wchar_t\` | C++98〜 | 2または4バイト | ワイド文字 (Windows: 16bit UTF-16 / Linux: 32bit UTF-32) | \`wchar_t wc = L'あ';\` |
 | \`char8_t\` | **C++20〜** | 1バイト | UTF-8専用文字型（charとの混同を型レベルで防止） | \`char8_t u8c = u8'A';\` |
 | \`char16_t\` | **C++11〜** | 2バイト | UTF-16文字型（サロゲートペア対応） | \`char16_t u16c = u'あ';\` |
-| \`char32_t\` | **C++11〜** | 4バイト | UTF-32文字型（全Unicodeを1文字1要素で表現） | \`char32_t u32c = U'🐱';\` |
+| \`char32_t\` | **C++11〜** | 4バイト | UTF-32文字型（全Unicodeを1文字1要素で表現） | \`char32_t u32c = U'';\` |
 
 #### ④ 浮動小数点数型（実数）
 | 型名 | 対応規格 | サイズ | 精度・有効桁数・用途 | 例 |
@@ -103,7 +103,7 @@ C++の型は「ハードウェアのメモリ領域を何バイト確保し、�
 | \`auto\` | **C++11〜** | コンパイル時決定 | 右辺の式から型を自動推論（イテレータやラムダ保持に必須） | \`auto iter = vec.begin();\` |
 | \`decltype(式)\` | **C++11〜** | 式の型 | 指定した式や変数の型をコンパイル時に取得する演算子 | \`decltype(score) newScore;\` |
 
-> **💡 シロクマ指導官のTips: なぜ固定幅整数型（int32_t等）が実務標準なのか？**
+> ** シロクマ指導官のTips: なぜ固定幅整数型（int32_t等）が実務標準なのか？**
 > C++規格では \`int\` は「16bit以上」、\`long\` は「32bit以上」としか定められておらず、Windows（64bitでもlongは4バイト）とLinux（64bitだとlongは8バイト）でサイズが食い違います。パケット通信やファイル保存で致命的なズレを生むため、現場では \`int32_t\` や \`uint64_t\` などの明示的ビット長を使うのが常識なんじゃ！
 
 ---
@@ -154,7 +154,7 @@ int main() {
 }
 \`\`\`
 
-> **⚠️ 注意: std::endl より '\\n' を使おう**
+> ** 注意: std::endl より '\\n' を使おう**
 > \`std::endl\` は改行と同時に「バッファの強制フラッシュ（flush）」を行うため、ゲームループ内で多用すると劇的に処理速度が落ちます。普段は \`\\n\` を使いましょう。
 
 #### \`std::cin >>\` と \`std::getline()\` を混在させるときの罠（\`std::ws\` / \`cin.ignore\`）
@@ -352,7 +352,7 @@ while (countdown > 0) {
 void printTarget(int id)    { std::cout << "ID: " << id << "\\n"; }
 void printTarget(Enemy* e) { std::cout << "Enemy Pointer\\n"; }
 
-printTarget(NULL); // 🚨 曖昧さエラー！あるいは printTarget(int) が呼ばれてしまう大事故！
+printTarget(NULL); // 曖昧さエラー！あるいは printTarget(int) が呼ばれてしまう大事故！
 
 // ⭕ 現代標準: nullptr 【C++11〜】(std::nullptr_t 型)
 printTarget(nullptr); // 確実に printTarget(Enemy*) が呼ばれる！100%型安全
@@ -609,7 +609,7 @@ public:
 
 std::vector<int> v = { 1, 2, 3 }; // 初期化子リスト 【C++11〜】
 v.push_back(10);                  // 末尾に追加（コピーまたはムーブ）
-v.emplace_back(20);               // 🌟 C++11: その場で直接コンストラクト（高速！）
+v.emplace_back(20); // C++11: その場で直接コンストラクト（高速！）
 
 std::cout << v[0];                // 添字アクセス（高速・範囲外チェックなし）
 std::cout << v.at(0);             // 範囲外なら例外を投げる安全アクセス
@@ -693,7 +693,7 @@ std::unique_ptr<Weapon> playerWeapon = std::move(weapon);
 // この時点で weapon は nullptr になる
 \`\`\`
 
-> **💡 shared_ptr / weak_ptr 【C++11〜】 の使いどころ**:
+> ** shared_ptr / weak_ptr 【C++11〜】 の使いどころ**:
 > 複数のオブジェクトで共同所有したい場合のみ \`std::shared_ptr\` / \`std::make_shared\` を使います。循環参照によるメモリリークを防ぐ監視役には \`std::weak_ptr\` を組み合わせます。
       `
     },
@@ -725,7 +725,7 @@ std::unique_ptr<Weapon> playerWeapon = std::move(weapon);
 | **\`const_cast\`** | \`const\` 修飾を一時的に外す（レガシーC言語APIとの連携時のみ） | **注意** | \`char* p = const_cast<char*>(constStr);\` |
 | **\`reinterpret_cast\`**| メモリの生バイト列を別の型として無理やり解釈（バイナリ通信等） | **危険** | \`uintptr_t addr = reinterpret_cast<uintptr_t>(ptr);\` |
 
-> **⚠️ 現場の静的解析ルール**:
+> ** 現場の静的解析ルール**:
 > Google C++ Style Guide や Clang-Tidy（\`google-readability-casting\`）では、C言語スタイルの丸カッコキャスト \`(Type)val\` は**エラー対象**として検知されます。C++コードでは必ず上記4つの明示キャストを使いましょう！
       `
     }

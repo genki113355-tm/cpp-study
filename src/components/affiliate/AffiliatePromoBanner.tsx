@@ -154,7 +154,7 @@ export const AffiliatePromoBanner: React.FC<AffiliatePromoBannerProps> = ({
               }`}
             >
               <GraduationCap className="w-4 h-4 shrink-0" />
-              <span>🎓 耳読・資格・学習 ({AFFILIATE_GROUPS.school.banners.length})</span>
+              <span>耳読・資格・学習 ({AFFILIATE_GROUPS.school.banners.length})</span>
             </button>
 
             <button
@@ -167,7 +167,7 @@ export const AffiliatePromoBanner: React.FC<AffiliatePromoBannerProps> = ({
               }`}
             >
               <Briefcase className="w-4 h-4 shrink-0" />
-              <span>💼 C++・ITキャリア相談 ({AFFILIATE_GROUPS.career.banners.length})</span>
+              <span>C++・ITキャリア相談 ({AFFILIATE_GROUPS.career.banners.length})</span>
             </button>
 
             <button

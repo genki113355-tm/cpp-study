@@ -46,7 +46,7 @@ export const chapterL16: Chapter = {
       paradigmComparison: {
         title: '無数のbool変数 vs 1整数のビットフラグ（Bitmask）',
         cApproach: {
-          title: '❌ 大量のboolフラグによる状態管理（メモリ浪費・複合判定地獄）',
+          title: '大量のboolフラグによる状態管理（メモリ浪費・複合判定地獄）',
           code: `struct CharacterStatus {
     bool isPoison;
     bool isFrozen;
@@ -66,7 +66,7 @@ export const chapterL16: Chapter = {
           ]
         },
         cppApproach: {
-          title: '⭕ ビット演算によるフラグ集約（uint32_t で32種の状態をO(1)一括判定）',
+          title: '✓ ビット演算によるフラグ集約（uint32_t で32種の状態をO(1)一括判定）',
           code: `// 1ビットごとに意味を割り当て（1 << 0, 1 << 1, ...）
 enum StatusFlag {
     STATUS_POISON     = 1 << 0, // 0b00000001 (1)

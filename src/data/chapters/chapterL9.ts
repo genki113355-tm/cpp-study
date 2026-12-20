@@ -243,10 +243,10 @@ ShootingEnemy* pShoot = pBoss;    // 0x1018 (コンパイラが裏で +0x18 加�
         {
           stepNumber: 3,
           title: '生 reinterpret_cast や void* の即死トラップ',
-          codeSnippet: `// ❌ 危険：void* を挟むとオフセット調整が消滅！
+          codeSnippet: `// 危険：void* を挟むとオフセット調整が消滅！
 void* raw = pBoss; // 0x1000
 ShootingEnemy* pBroken = (ShootingEnemy*)raw; // 0x1000 のまま！(0x1018であるべき)
-pBroken->fireBullet(); // 💥 メモリの壊れた位置を読んで即死クラッシュ！`,
+pBroken->fireBullet(); // メモリの壊れた位置を読んで即死クラッシュ！`,
           description: '多重継承されたポインタを一度 `void*` に逃がしてからキャストすると、コンパイラはオフセット調整を行えなくなります。結果として全く無関係なメモリ領域を読み書きし、即座にセグフォやデータ破壊を起こします。',
           impact: 'C言語流のポインタキャストがC++で厳禁とされる最大の物理的理由です。',
           designIntent: 'static_cast や dynamic_cast だけが正しいオフセット補正を行えます。'
@@ -284,7 +284,7 @@ int main() {
 
     CompositeDevice* pDev = &dev;
     DeviceA* pA = pDev;
-    DeviceB* pB = pDev; // 👈 ここでアドレスがズレる！
+    DeviceB* pB = pDev; // ここでアドレスがズレる！
 
     std::cout << "=== 多重継承におけるポインタアドレスの実験 ===\\n";
     std::cout << "pDev (CompositeDevice*) : " << pDev << "\\n";

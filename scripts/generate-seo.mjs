@@ -26,21 +26,21 @@ const footerNavHtml = `
   <footer style="margin-top: 40px; padding: 24px 20px; border-top: 1px solid #1e293b; background: #070b14; text-align: center; font-size: 13px; color: #94a3b8;">
     <nav aria-label="フッター主要ナビゲーション" style="margin-bottom: 20px;">
       <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 16px; justify-content: center;">
-        <li><a href="/cpp/" style="color: #38bdf8; text-decoration: underline;">🏠 ホーム (TOP)</a></li>
+        <li><a href="/cpp/" style="color: #38bdf8; text-decoration: underline;">ホーム (TOP)</a></li>
         <li><a href="/cpp/about/" style="color: #38bdf8; text-decoration: underline;">当サイトについて (About)</a></li>
         <li><a href="/cpp/privacy/" style="color: #38bdf8; text-decoration: underline;">プライバシーポリシー ＆ 免責事項</a></li>
         <li><a href="/cpp/contact/" style="color: #38bdf8; text-decoration: underline;">お問い合わせ窓口</a></li>
         <li><a href="/cpp/sitemap/" style="color: #38bdf8; text-decoration: underline;">サイトマップ</a></li>
-        <li><a href="https://youtu.be/wCk7bgxBAis" target="_blank" rel="noopener noreferrer" style="color: #fb7185; text-decoration: underline;">🎬 モダンC++解説動画（YouTube）↗</a></li>
+        <li><a href="https://youtu.be/wCk7bgxBAis" target="_blank" rel="noopener noreferrer" style="color: #fb7185; text-decoration: underline;">モダンC++解説動画（YouTube）↗</a></li>
       </ul>
     </nav>
     <nav aria-label="姉妹メディア公式相互リンク" style="margin-bottom: 20px;">
-      <div style="font-weight: bold; color: #cbd5e1; margin-bottom: 8px;">🔗 公式姉妹メディア（相互リンク）</div>
+      <div style="font-weight: bold; color: #cbd5e1; margin-bottom: 8px;">公式姉妹メディア（相互リンク）</div>
       <ul style="list-style: none; padding: 0; margin: 0; display: flex; flex-wrap: wrap; gap: 14px; justify-content: center; font-size: 12px;">
-        <li><a href="https://shirokuma-tech.jp/auto/" target="_blank" rel="noopener" style="color: #38bdf8; text-decoration: none;">⚡ シロクマC++自動化ラボ ↗</a></li>
-        <li><a href="https://shirokuma-tech.jp/qt/" target="_blank" rel="noopener" style="color: #34d399; text-decoration: none;">🖥️ シロクマQt×C++ラボ ↗</a></li>
-        <li><a href="https://shirokuma-tech.jp/sonarsim/" target="_blank" rel="noopener" style="color: #22d3ee; text-decoration: none;">🎬 SonarSim 動画講座 ↗</a></li>
-        <li><a href="https://shirokuma-tech.jp/sonar/" target="_blank" rel="noopener" style="color: #60a5fa; text-decoration: none;">🌊 水中音響・ソナー技術入門 ↗</a></li>
+        <li><a href="https://shirokuma-tech.jp/auto/" target="_blank" rel="noopener" style="color: #38bdf8; text-decoration: none;">シロクマC++自動化ラボ ↗</a></li>
+        <li><a href="https://shirokuma-tech.jp/qt/" target="_blank" rel="noopener" style="color: #34d399; text-decoration: none;">シロクマQt×C++ラボ ↗</a></li>
+        <li><a href="https://shirokuma-tech.jp/sonarsim/" target="_blank" rel="noopener" style="color: #22d3ee; text-decoration: none;">SonarSim 動画講座 ↗</a></li>
+        <li><a href="https://shirokuma-tech.jp/sonar/" target="_blank" rel="noopener" style="color: #60a5fa; text-decoration: none;">水中音響・ソナー技術入門 ↗</a></li>
       </ul>
     </nav>
     <div style="font-size: 12px; color: #64748b;">
@@ -238,7 +238,7 @@ async function generateSEO() {
             <div style="margin: 20px 0; display: flex; flex-direction: column; gap: 12px;">
               ${sec.dialogueBefore.map(d => {
                 const isShirokuma = d.speaker === 'shirokuma';
-                const speakerName = isShirokuma ? '🐻‍❄️ シロクマ先生' : '🐧 ペンギン先輩';
+                const speakerName = isShirokuma ? 'シロクマ先生' : 'ペンギン先輩';
                 const borderColor = isShirokuma ? '#0284c7' : '#059669';
                 const bgColor = isShirokuma ? '#0c1b33' : '#06281e';
                 return `
@@ -257,7 +257,7 @@ async function generateSEO() {
           codeFilesHtml = sec.codeFiles.map(cf => `
             <div style="margin: 20px 0; border-radius: 10px; overflow: hidden; border: 1px solid #334155; background: #030712;">
               <div style="padding: 8px 16px; background: #0f172a; border-bottom: 1px solid #1e293b; color: #94a3b8; font-family: monospace; font-size: 12px; font-weight: bold;">
-                📄 ${escapeHtml(cf.filename)}
+                ${escapeHtml(cf.filename)}
               </div>
               <pre style="margin: 0; padding: 16px; overflow-x: auto; font-family: 'Fira Code', monospace; font-size: 13px; line-height: 1.5; color: #f8fafc;"><code>${escapeHtml(cf.code)}</code></pre>
             </div>
@@ -268,7 +268,7 @@ async function generateSEO() {
         if (sec.takeaways && sec.takeaways.length > 0) {
           takeawaysHtml = `
             <div style="margin: 20px 0; padding: 16px; background: #1e1b4b; border: 1px solid #4338ca; border-radius: 10px;">
-              <div style="font-weight: bold; color: #a5b4fc; font-size: 14px; margin-bottom: 8px;">💡 このセクションの重要ポイント</div>
+              <div style="font-weight: bold; color: #a5b4fc; font-size: 14px; margin-bottom: 8px;">このセクションの重要ポイント</div>
               <ul style="margin: 0; padding-left: 20px; font-size: 13px; color: #e0e7ff; line-height: 1.6;">
                 ${sec.takeaways.map(t => `<li><strong>${escapeHtml(t.title)}</strong>: ${escapeHtml(t.description)}</li>`).join('')}
               </ul>
@@ -293,7 +293,7 @@ async function generateSEO() {
     if (article.quiz && article.quiz.length > 0) {
       quizHtml = `
         <section style="margin: 40px 0; padding: 24px; background: #0f172a; border: 1px solid #1e293b; border-radius: 16px;">
-          <h2 style="font-size: 20px; color: #fbbf24; margin-top: 0; margin-bottom: 16px;">📝 理解度チェッククイズ</h2>
+          <h2 style="font-size: 20px; color: #fbbf24; margin-top: 0; margin-bottom: 16px;">理解度チェッククイズ</h2>
           ${article.quiz.map((q, qIdx) => `
             <div style="margin-bottom: 24px; padding-bottom: 16px; border-bottom: 1px dashed #334155;">
               <div style="font-weight: bold; color: #f8fafc; font-size: 15px; margin-bottom: 10px;">Q${qIdx + 1}. ${escapeHtml(q.question)}</div>
@@ -316,7 +316,7 @@ async function generateSEO() {
     const initialContent = `
       <div style="max-width: 900px; margin: 40px auto; padding: 20px; font-family: sans-serif; line-height: 1.6; color: #e2e8f0; background: #0b1322; border-radius: 16px; border: 1px solid #1e293b;">
         <nav style="margin-bottom: 20px; font-size: 14px;">
-          <a href="/cpp/" style="color: #38bdf8; text-decoration: none;">🏠 TOP</a> / <span>${escapeHtml(article.badge)}</span>
+          <a href="/cpp/" style="color: #38bdf8; text-decoration: none;">TOP</a> / <span>${escapeHtml(article.badge)}</span>
         </nav>
         <h1 style="font-size: 28px; margin-bottom: 12px; color: #ffffff;">${escapeHtml(article.title)}</h1>
         <p style="font-size: 18px; color: #38bdf8; margin-bottom: 20px;"><strong>${escapeHtml(article.subtitle)}</strong></p>
@@ -329,7 +329,7 @@ async function generateSEO() {
         ${navLinksHtml}
 
         <div style="background: #040810; padding: 20px; border-radius: 12px; border: 1px solid #0ea5e9; margin-top: 40px;">
-          <h2 style="font-size: 20px; color: #38bdf8; margin-top: 0;">🐻‍❄️ シロクマC++ラボ インタラクティブ学習システム</h2>
+          <h2 style="font-size: 20px; color: #38bdf8; margin-top: 0;">シロクマC++ラボ インタラクティブ学習システム</h2>
           <p style="color: #cbd5e1;">ブラウザでJavaScriptを有効にすると、ブラウザ内インベーダーゲームエミュレータ、メモリマップ可視化、UMLクラス図、対話型解説、理解度クイズが起動します。</p>
           <p><a href="/cpp/${article.slug}/" style="display: inline-block; padding: 10px 20px; background: #0284c7; color: white; border-radius: 8px; text-decoration: none; font-weight: bold;">インタラクティブ学習を開始する →</a></p>
         </div>
@@ -379,7 +379,7 @@ async function generateSEO() {
     const rootHtml = `
       <div style="max-width: 900px; margin: 40px auto; padding: 30px; font-family: sans-serif; line-height: 1.7; color: #e2e8f0; background: #0b1322; border-radius: 16px; border: 1px solid #1e293b;">
         <nav style="margin-bottom: 20px; font-size: 14px;">
-          <a href="/cpp/" style="color: #38bdf8; text-decoration: none;">🏠 TOP</a> / <span>プライバシーポリシー ＆ 免責事項</span>
+          <a href="/cpp/" style="color: #38bdf8; text-decoration: none;">TOP</a> / <span>プライバシーポリシー ＆ 免責事項</span>
         </nav>
         <h1 style="font-size: 28px; color: #ffffff; margin-bottom: 8px;">プライバシーポリシー ＆ 免責事項</h1>
         <p style="color: #94a3b8; font-size: 14px; margin-bottom: 30px;">制定日: 2026年9月19日 / 最終改定日: 2026年12月18日 / 運営者: シロクマ技術開発室（シロクマC++ラボ 技術編集部）</p>
@@ -439,18 +439,18 @@ async function generateSEO() {
     const rootHtml = `
       <div style="max-width: 900px; margin: 40px auto; padding: 30px; font-family: sans-serif; line-height: 1.7; color: #e2e8f0; background: #0b1322; border-radius: 16px; border: 1px solid #1e293b;">
         <nav style="margin-bottom: 20px; font-size: 14px;">
-          <a href="/cpp/" style="color: #38bdf8; text-decoration: none;">🏠 TOP</a> / <span>当サイトについて (About)</span>
+          <a href="/cpp/" style="color: #38bdf8; text-decoration: none;">TOP</a> / <span>当サイトについて (About)</span>
         </nav>
         <h1 style="font-size: 28px; color: #ffffff; margin-bottom: 8px;">シロクマC++ラボについて</h1>
         <p style="color: #38bdf8; font-size: 16px; margin-bottom: 24px;">〜ゲーム開発の実践を通じて学ぶオブジェクト指向設計 レガシー生ポインタからモダンC++17/20・ECS・TDDまで〜</p>
 
         <section style="margin-bottom: 30px; padding: 20px; background: #0f172a; border-radius: 12px; border: 1px solid #1e293b;">
-          <h2 style="font-size: 20px; color: #38bdf8; margin-top: 0;">🎯 ミッションと理念</h2>
+          <h2 style="font-size: 20px; color: #38bdf8; margin-top: 0;">ミッションと理念</h2>
           <p>単なる文法暗記ではなく、<strong>「1本のインベーダー風シューティングゲーム（RETRO SPACE SHOOTER）」を10段階でリファクタリングしながら進化させていく実践カリキュラム</strong>を通じて、オブジェクト指向の神髄とモダンC++設計を体系的にマスターできる学習プラットフォームです。</p>
         </section>
 
         <section style="margin-bottom: 30px; padding: 20px; background: #0f172a; border-radius: 12px; border: 1px solid #1e293b;">
-          <h2 style="font-size: 20px; color: #38bdf8; margin-top: 0;">🛡️ 運営体制・技術監修体制（E-E-A-T）</h2>
+          <h2 style="font-size: 20px; color: #38bdf8; margin-top: 0;">運営体制・技術監修体制（E-E-A-T）</h2>
           <p>組込み制御ソフトウェア・リアルタイム通信システムの実務開発に従事する現役C++エンジニア陣が企画・執筆・技術監修を担当。「生ポインタ撲滅・RAIIリソース管理・ゼロオーバーヘッド原則」を体系化しています。</p>
           <div style="margin-top: 16px; padding: 16px; background: #030712; border-radius: 8px; border: 1px solid #334155; font-size: 13px;">
             <p><strong>運営組織:</strong> シロクマC++ラボ 技術編集部</p>
@@ -484,13 +484,13 @@ async function generateSEO() {
     const rootHtml = `
       <div style="max-width: 900px; margin: 40px auto; padding: 30px; font-family: sans-serif; line-height: 1.7; color: #e2e8f0; background: #0b1322; border-radius: 16px; border: 1px solid #1e293b;">
         <nav style="margin-bottom: 20px; font-size: 14px;">
-          <a href="/cpp/" style="color: #38bdf8; text-decoration: none;">🏠 TOP</a> / <span>お問い合わせ窓口</span>
+          <a href="/cpp/" style="color: #38bdf8; text-decoration: none;">TOP</a> / <span>お問い合わせ窓口</span>
         </nav>
         <h1 style="font-size: 28px; color: #ffffff; margin-bottom: 8px;">お問い合わせ窓口</h1>
         <p style="color: #94a3b8; font-size: 15px; margin-bottom: 30px;">シロクマC++ラボに関するご質問、教材コードの誤植報告、改善要望、技術提携のお問い合わせはこちらから受け付けております。</p>
 
         <section style="margin-bottom: 30px; padding: 20px; background: #0f172a; border-radius: 12px; border: 1px solid #1e293b;">
-          <h2 style="font-size: 20px; color: #38bdf8; margin-top: 0;">📬 お問い合わせ方法</h2>
+          <h2 style="font-size: 20px; color: #38bdf8; margin-top: 0;">お問い合わせ方法</h2>
           <p>コードの不具合や改善提案は、GitHub Issue にて公開受付しております：</p>
           <p><a href="https://github.com/genki113355-tm/cpp-study/issues" target="_blank" rel="noopener noreferrer" style="color: #38bdf8; font-weight: bold; text-decoration: underline;">GitHub リポジトリ / Issue 報告 ↗</a></p>
           <p style="margin-top: 16px;">ブラウザでJavaScriptを有効にすると、専用のWebお問い合わせフォームから直接メッセージを送信いただけます。</p>
@@ -550,13 +550,13 @@ async function generateSEO() {
     const rootHtml = `
       <div style="max-width: 900px; margin: 40px auto; padding: 30px; font-family: sans-serif; line-height: 1.7; color: #e2e8f0; background: #0b1322; border-radius: 16px; border: 1px solid #1e293b;">
         <nav style="margin-bottom: 20px; font-size: 14px;">
-          <a href="/cpp/" style="color: #38bdf8; text-decoration: none;">🏠 TOP</a> / <span>サイトマップ (HTML Sitemap)</span>
+          <a href="/cpp/" style="color: #38bdf8; text-decoration: none;">TOP</a> / <span>サイトマップ (HTML Sitemap)</span>
         </nav>
         <h1 style="font-size: 28px; color: #ffffff; margin-bottom: 8px;">サイトマップ（全カリキュラム目録）</h1>
         <p style="color: #94a3b8; font-size: 15px; margin-bottom: 30px;">シロクマC++ラボで公開中の全52記事および固定ページ一覧です。</p>
 
         <section style="margin-bottom: 30px; padding: 20px; background: #0f172a; border-radius: 12px; border: 1px solid #1e293b;">
-          <h2 style="font-size: 18px; color: #38bdf8; margin-top: 0;">🏛️ 基本固定ページ</h2>
+          <h2 style="font-size: 18px; color: #38bdf8; margin-top: 0;">基本固定ページ</h2>
           <ul style="padding-left: 20px; margin: 0; font-size: 14px;">
             <li><a href="/cpp/" style="color: #38bdf8;">ホーム (TOP)</a></li>
             <li><a href="/cpp/about/" style="color: #38bdf8;">当サイトについて (About)</a></li>
@@ -567,28 +567,28 @@ async function generateSEO() {
         </section>
 
         <section style="margin-bottom: 30px; padding: 20px; background: #0f172a; border-radius: 12px; border: 1px solid #1e293b;">
-          <h2 style="font-size: 18px; color: #fbbf24; margin-top: 0;">🏛️ レガシーC++編（全${CLASSIC_CHAPTERS.length}章）</h2>
+          <h2 style="font-size: 18px; color: #fbbf24; margin-top: 0;">レガシーC++編（全${CLASSIC_CHAPTERS.length}章）</h2>
           <ul style="padding-left: 20px; margin: 0; font-size: 14px;">
             ${classicListHtml}
           </ul>
         </section>
 
         <section style="margin-bottom: 30px; padding: 20px; background: #0f172a; border-radius: 12px; border: 1px solid #1e293b;">
-          <h2 style="font-size: 18px; color: #38bdf8; margin-top: 0;">🚀 モダンC++編（全${MODERN_CHAPTERS.length}章）</h2>
+          <h2 style="font-size: 18px; color: #38bdf8; margin-top: 0;">モダンC++編（全${MODERN_CHAPTERS.length}章）</h2>
           <ul style="padding-left: 20px; margin: 0; font-size: 14px;">
             ${modernListHtml}
           </ul>
         </section>
 
         <section style="margin-bottom: 30px; padding: 20px; background: #0f172a; border-radius: 12px; border: 1px solid #1e293b;">
-          <h2 style="font-size: 18px; color: #c084fc; margin-top: 0;">🧭 現場コード読解編（全${READING_CHAPTERS.length}章）</h2>
+          <h2 style="font-size: 18px; color: #c084fc; margin-top: 0;">現場コード読解編（全${READING_CHAPTERS.length}章）</h2>
           <ul style="padding-left: 20px; margin: 0; font-size: 14px;">
             ${readingListHtml}
           </ul>
         </section>
 
         <section style="margin-bottom: 30px; padding: 20px; background: #0f172a; border-radius: 12px; border: 1px solid #1e293b;">
-          <h2 style="font-size: 18px; color: #34d399; margin-top: 0;">📚 特集解説・リファレンス（全${SPECIAL_GUIDES.length}編）</h2>
+          <h2 style="font-size: 18px; color: #34d399; margin-top: 0;">特集解説・リファレンス（全${SPECIAL_GUIDES.length}編）</h2>
           <ul style="padding-left: 20px; margin: 0; font-size: 14px;">
             ${guideListHtml}
           </ul>

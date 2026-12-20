@@ -46,7 +46,7 @@ export const chapterL14: Chapter = {
       paradigmComparison: {
         title: '総当たり二重ループ vs 空間分割（均等グリッド）',
         cApproach: {
-          title: '❌ 総当たり二重ループ判定（計算量 O(N^2) の破滅）',
+          title: '総当たり二重ループ判定（計算量 O(N^2) の破滅）',
           code: `// 全オブジェクトをペア総当たりで当たり判定
 void checkCollisionsNaive(const std::vector<Entity>& entities) {
     int n = entities.size();
@@ -66,7 +66,7 @@ void checkCollisionsNaive(const std::vector<Entity>& entities) {
           ]
         },
         cppApproach: {
-          title: '⭕ 空間分割（均等グリッド / Quadtree）による枝刈り（O(N)〜O(N log N)）',
+          title: '✓ 空間分割（均等グリッド / Quadtree）による枝刈り（O(N)〜O(N log N)）',
           code: `// 画面をグリッド（格子）に分割し、同一セル内の物体だけを判定
 void checkCollisionsSpatial(SpatialGrid& grid, const std::vector<Entity>& entities) {
     grid.clear();

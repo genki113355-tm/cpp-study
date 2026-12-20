@@ -46,7 +46,7 @@ export const chapterL17: Chapter = {
       paradigmComparison: {
         title: 'シングルスレッド vs ワーカースレッド非同期読込',
         cApproach: {
-          title: '❌ メインスレッド同期読み込み（画面フリーズ・スタッター発生）',
+          title: 'メインスレッド同期読み込み（画面フリーズ・スタッター発生）',
           code: `// 毎フレームの更新ループ内で重い同期読み込みを実行
 void updateGameLoop() {
     processInput();
@@ -66,7 +66,7 @@ void updateGameLoop() {
           ]
         },
         cppApproach: {
-          title: '⭕ ワーカースレッド非同期バックグラウンド読み込み',
+          title: '✓ ワーカースレッド非同期バックグラウンド読み込み',
           code: `// メインスレッドはタスクをキューに投入するだけ（所要時間0.001ms）
 void updateGameLoop() {
     processInput();

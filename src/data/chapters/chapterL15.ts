@@ -46,7 +46,7 @@ export const chapterL15: Chapter = {
       paradigmComparison: {
         title: 'ハードコード方式 vs データ駆動アーキテクチャ',
         cApproach: {
-          title: '❌ C++ソースコードに敵配置や数値を直接記述（ハードコード）',
+          title: 'C++ソースコードに敵配置や数値を直接記述（ハードコード）',
           code: `// C++コード内に敵の配置やパラメータが直接埋め込まれている
 void initStage1() {
     enemies.push_back(new Invader(100, 50, 30)); // 座標(100, 50), HP30
@@ -61,7 +61,7 @@ void initStage1() {
           ]
         },
         cppApproach: {
-          title: '⭕ データ駆動設計（外部ファイル定義 ＋ 動的ファクトリ生成）',
+          title: '✓ データ駆動設計（外部ファイル定義 ＋ 動的ファクトリ生成）',
           code: `// stage1.txt （外部テキストファイル）
 // TYPE,   X,   Y,  HP
 // ENEMY, 100,  50, 30

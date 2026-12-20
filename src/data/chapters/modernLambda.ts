@@ -46,10 +46,10 @@ export const chapterModernLambda: Chapter = {
       paradigmComparison: {
         title: 'C言語/C++03 関数ポインタ vs C++11/14 ラムダ式',
         cApproach: {
-          title: '❌ レガシー関数ポインタ ＋ void* ユーザーデータ渡し（型安全性の喪失）',
+          title: 'レガシー関数ポインタ ＋ void* ユーザーデータ渡し（型安全性の喪失）',
           code: `// コールバック関数をクラス外にわざわざ定義
 bool isLowHpEnemy(const Enemy* e, void* userData) {
-    int threshold = *reinterpret_cast<int*>(userData); // ⚠️ 危険なキャスト！
+    int threshold = *reinterpret_cast<int*>(userData); // 危険なキャスト！
     return e->hp <= threshold;
 }
 
@@ -63,7 +63,7 @@ findEnemy(enemies, isLowHpEnemy, &threshold); // 記述が遠く離れて散乱�
           ]
         },
         cppApproach: {
-          title: '⭕ C++11 ラムダ式（その場でインライン記述 ＆ 型安全なキャプチャ）',
+          title: '✓ C++11 ラムダ式（その場でインライン記述 ＆ 型安全なキャプチャ）',
           code: `int threshold = 30;
 
 // その場に直接記述！周囲の threshold も安全にキャプチャ！

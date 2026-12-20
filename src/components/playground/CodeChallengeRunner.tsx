@@ -175,7 +175,7 @@ export const CodeChallengeRunner: React.FC<CodeChallengeRunnerProps> = ({ challe
         <div className="p-4 rounded-2xl bg-sky-50 dark:bg-cyan-950/30 border border-sky-200 dark:border-cyan-500/30 text-xs sm:text-sm text-slate-800 dark:text-cyan-200 shadow-inner">
           <div className="font-bold text-cyan-900 dark:text-cyan-300 flex items-center gap-2 mb-2 flex-wrap">
             <span className="px-2.5 py-0.5 rounded-full bg-cyan-100 text-cyan-900 border border-cyan-300 dark:bg-cyan-900/90 dark:text-cyan-200 dark:border-cyan-400/40 text-xs font-mono font-bold">
-              🔰 はじめての方へ：演習の進め方
+              はじめての方へ：演習の進め方
             </span>
             <span className="text-xs text-slate-600 dark:text-slate-400 font-normal">（3ステップでクリアできます）</span>
           </div>
@@ -212,7 +212,7 @@ export const CodeChallengeRunner: React.FC<CodeChallengeRunnerProps> = ({ challe
           </div>
 
           <div className="mt-3 pt-2.5 border-t border-slate-200 dark:border-cyan-900/50 flex items-center justify-between flex-wrap gap-2 text-xs">
-            <span className="text-slate-600 dark:text-slate-400">💡 迷ったときは「ヒント」を見るか、模範解答を直接セットして試せます：</span>
+            <span className="text-slate-600 dark:text-slate-400">迷ったときは「ヒント」を見るか、模範解答を直接セットして試せます：</span>
             <div className="flex items-center gap-2 flex-wrap">
               <button
                 type="button"
@@ -234,7 +234,7 @@ export const CodeChallengeRunner: React.FC<CodeChallengeRunnerProps> = ({ challe
                 className="text-cyan-900 dark:text-cyan-300 hover:text-cyan-950 dark:hover:text-cyan-200 hover:underline flex items-center gap-1 font-bold font-mono text-xs cursor-pointer bg-cyan-100 hover:bg-cyan-200 dark:bg-cyan-950/60 dark:hover:bg-cyan-900/60 px-2.5 py-1 rounded-lg border border-cyan-300 dark:border-cyan-500/30 transition active:scale-95 shadow-sm"
                 title="模範解答をエディタに自動入力"
               >
-                <span>🔑 模範解答コードをセット</span>
+                <span>模範解答コードをセット</span>
               </button>
             </div>
           </div>
@@ -260,7 +260,7 @@ export const CodeChallengeRunner: React.FC<CodeChallengeRunnerProps> = ({ challe
               <Compass size={16} />
             </span>
             <span className="font-bold text-slate-900 dark:text-white text-xs sm:text-sm">
-              🧭 1行ステップナビゲーター（Tab補完モード）
+              1行ステップナビゲーター（Tab補完モード）
             </span>
           </div>
 
@@ -303,7 +303,7 @@ export const CodeChallengeRunner: React.FC<CodeChallengeRunnerProps> = ({ challe
               </p>
               {currentStep.explanation && (
                 <p className="text-xs text-indigo-900 dark:text-indigo-300/90 mt-1 font-sans">
-                  💡 なぜ？: {currentStep.explanation}
+                  なぜ？: {currentStep.explanation}
                 </p>
               )}
             </div>
@@ -332,7 +332,7 @@ export const CodeChallengeRunner: React.FC<CodeChallengeRunnerProps> = ({ challe
               <CheckCircle2 size={18} className="text-emerald-600 dark:text-emerald-400 shrink-0" />
               <div>
                 <span className="text-xs sm:text-sm font-bold text-emerald-950 dark:text-emerald-200 block font-sans">
-                  🎉 全てのステップコードの補完が完了しました！
+                  全てのステップコードの補完が完了しました！
                 </span>
                 <span className="text-xs text-slate-700 dark:text-slate-300">
                   下の青い「▶ コードをテスト実行する」ボタンを押して、本物のGCCコンパイラで判定してみましょう！
@@ -436,7 +436,7 @@ export const CodeChallengeRunner: React.FC<CodeChallengeRunnerProps> = ({ challe
       {showSolution && (
         <div className="relative z-10 mt-4 p-4 rounded-2xl bg-slate-100 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 text-xs font-mono space-y-2">
           <div className="flex items-center justify-between text-slate-700 dark:text-slate-300 font-bold border-b border-slate-200 dark:border-slate-800 pb-2">
-            <span>🔑 模範解答コード:</span>
+            <span>模範解答コード:</span>
             <button
               onClick={() => {
                 setCode(challenge.solutionCode);
@@ -523,7 +523,7 @@ export const CodeChallengeRunner: React.FC<CodeChallengeRunnerProps> = ({ challe
               <div className="flex-1 min-w-0">
                 <div className="flex items-center gap-2 text-emerald-900 dark:text-emerald-400 font-bold text-base sm:text-lg font-mono">
                   <CheckCircle2 className="w-5 h-5 text-emerald-600 dark:text-emerald-400 flex-shrink-0" />
-                  <span>ミッションクリア！正解です！🎉</span>
+                  <span>ミッションクリア！正解です！</span>
                 </div>
                 <p className="text-xs sm:text-sm text-emerald-950 dark:text-emerald-200/90 mt-1 font-sans leading-relaxed font-medium">
                   {challenge.successMessage}

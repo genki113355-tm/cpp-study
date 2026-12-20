@@ -59,17 +59,17 @@ export const Avatar: React.FC<AvatarProps> = ({
     switch (emotion) {
       case 'happy':
       case 'smug':
-        return '✨';
+        return '✦';
       case 'shocked':
         return '‼';
       case 'sweating':
-        return '💦';
+        return '!';
       case 'question':
-        return '❓';
+        return '?';
       case 'teaching':
-        return '💡';
+        return '★';
       case 'thinking':
-        return '💭';
+        return '…';
       default:
         return null;
     }

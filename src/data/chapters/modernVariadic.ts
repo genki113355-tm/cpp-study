@@ -46,7 +46,7 @@ export const chapterModernVariadic: Chapter = {
       paradigmComparison: {
         title: 'C++03の大量オーバーロード vs C++11の可変引数完全転送',
         cApproach: {
-          title: '❌ C++03：引数1個用、2個用、3個用…と手作業で大量にオーバーロード',
+          title: 'C++03：引数1個用、2個用、3個用…と手作業で大量にオーバーロード',
           code: `// C++03 時代は引数の数ごとに何十個も関数を手書きしていた！
 template <typename T, typename A1>
 T* create(const A1& a1) { return new T(a1); }
@@ -64,7 +64,7 @@ T* create(const A1& a1, const A2& a2, const A3& a3) { return new T(a1, a2, a3); 
           ]
         },
         cppApproach: {
-          title: '⭕ C++11：可変引数テンプレート ＋ std::forward（たった1つの定義で全対応）',
+          title: '✓ C++11：可変引数テンプレート ＋ std::forward（たった1つの定義で全対応）',
           code: `// 任意の個数（0個〜無限）・任意の型を完全転送！
 template <typename T, typename... Args>
 std::unique_ptr<T> make_unique_custom(Args&&... args) {

@@ -20,7 +20,7 @@ export const ConceptDiagram: React.FC<ConceptDiagramProps> = ({ type }) => {
           {/* グローバル変数の山 */}
           <div className="p-5 rounded-xl bg-rose-50 dark:bg-red-950/20 border border-rose-200 dark:border-red-500/25">
             <h4 className="text-sm font-mono font-bold text-rose-800 dark:text-red-300 uppercase tracking-wider mb-3 flex items-center gap-2">
-              <span>⚠️ むき出しのグローバル変数群</span>
+              <span>むき出しのグローバル変数群</span>
             </h4>
             <div className="grid grid-cols-2 gap-2 font-mono text-xs sm:text-sm text-rose-900 dark:text-red-200">
               <div className="bg-white/90 dark:bg-red-900/30 p-2 rounded-lg border border-rose-300 dark:border-red-700/40 font-semibold">int playerX</div>
@@ -66,7 +66,7 @@ export const ConceptDiagram: React.FC<ConceptDiagramProps> = ({ type }) => {
         </div>
 
         <div className="mt-5 p-4 rounded-xl bg-rose-50 dark:bg-red-950/40 border border-rose-200 dark:border-red-500/30 text-sm text-rose-950 dark:text-red-200 leading-relaxed font-sans">
-          <strong>💥 破綻のメカニズム：</strong> 敵の種類を増やしたい、または弾を3連射にしたいだけで、main関数のすべてのブロックに手を加える必要があり、コードは一瞬で修正不可能なスパゲティと化します。
+          <strong>破綻のメカニズム：</strong> 敵の種類を増やしたい、または弾を3連射にしたいだけで、main関数のすべてのブロックに手を加える必要があり、コードは一瞬で修正不可能なスパゲティと化します。
         </div>
       </div>
     );
@@ -89,13 +89,13 @@ export const ConceptDiagram: React.FC<ConceptDiagramProps> = ({ type }) => {
             </div>
             {/* private */}
             <div className="mt-3 p-3 rounded-lg bg-rose-50 dark:bg-red-950/30 border border-rose-200 dark:border-red-500/30">
-              <span className="text-xs font-bold text-rose-700 dark:text-red-400 block mb-1">🔒 private (隠蔽)</span>
+              <span className="text-xs font-bold text-rose-700 dark:text-red-400 block mb-1">private (隠蔽)</span>
               <div className="text-sm text-slate-800 dark:text-slate-200">int m_x, m_y;</div>
               <span className="text-xs text-rose-700 dark:text-red-300/80 mt-1 block">※外部からの改ざん不可！</span>
             </div>
             {/* public */}
             <div className="mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-500/30">
-              <span className="text-xs font-bold text-emerald-800 dark:text-emerald-400 block mb-1">🔓 public (公開窓口)</span>
+              <span className="text-xs font-bold text-emerald-800 dark:text-emerald-400 block mb-1">public (公開窓口)</span>
               <div className="text-sm text-slate-800 dark:text-slate-200">moveLeft()</div>
               <div className="text-sm text-slate-800 dark:text-slate-200">moveRight()</div>
               <div className="text-sm text-slate-800 dark:text-slate-200">shoot(bullet)</div>
@@ -110,12 +110,12 @@ export const ConceptDiagram: React.FC<ConceptDiagramProps> = ({ type }) => {
               <span className="text-xs bg-purple-100 text-purple-900 dark:bg-purple-950 dark:text-purple-400 px-2 py-0.5 rounded border border-purple-300 dark:border-purple-800 font-sans">敵</span>
             </div>
             <div className="mt-3 p-3 rounded-lg bg-rose-50 dark:bg-red-950/30 border border-rose-200 dark:border-red-500/30">
-              <span className="text-xs font-bold text-rose-700 dark:text-red-400 block mb-1">🔒 private (隠蔽)</span>
+              <span className="text-xs font-bold text-rose-700 dark:text-red-400 block mb-1">private (隠蔽)</span>
               <div className="text-sm text-slate-800 dark:text-slate-200">int m_x, m_y;</div>
               <div className="text-sm text-slate-800 dark:text-slate-200">bool m_alive;</div>
             </div>
             <div className="mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-500/30">
-              <span className="text-xs font-bold text-emerald-800 dark:text-emerald-400 block mb-1">🔓 public (公開窓口)</span>
+              <span className="text-xs font-bold text-emerald-800 dark:text-emerald-400 block mb-1">public (公開窓口)</span>
               <div className="text-sm text-slate-800 dark:text-slate-200">move(dx, dy)</div>
               <div className="text-sm text-slate-800 dark:text-slate-200">destroy()</div>
               <div className="text-sm text-emerald-700 dark:text-emerald-400 font-semibold">isAlive(), getPos()</div>
@@ -129,12 +129,12 @@ export const ConceptDiagram: React.FC<ConceptDiagramProps> = ({ type }) => {
               <span className="text-xs bg-amber-100 text-amber-900 dark:bg-amber-950 dark:text-amber-400 px-2 py-0.5 rounded border border-amber-300 dark:border-amber-800 font-sans">弾</span>
             </div>
             <div className="mt-3 p-3 rounded-lg bg-rose-50 dark:bg-red-950/30 border border-rose-200 dark:border-red-500/30">
-              <span className="text-xs font-bold text-rose-700 dark:text-red-400 block mb-1">🔒 private (隠蔽)</span>
+              <span className="text-xs font-bold text-rose-700 dark:text-red-400 block mb-1">private (隠蔽)</span>
               <div className="text-sm text-slate-800 dark:text-slate-200">int m_x, m_y;</div>
               <div className="text-sm text-slate-800 dark:text-slate-200">bool m_active;</div>
             </div>
             <div className="mt-2.5 p-3 rounded-lg bg-emerald-50 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-500/30">
-              <span className="text-xs font-bold text-emerald-800 dark:text-emerald-400 block mb-1">🔓 public (公開窓口)</span>
+              <span className="text-xs font-bold text-emerald-800 dark:text-emerald-400 block mb-1">public (公開窓口)</span>
               <div className="text-sm text-slate-800 dark:text-slate-200">spawn(x, y)</div>
               <div className="text-sm text-slate-800 dark:text-slate-200">update()</div>
               <div className="text-sm text-emerald-700 dark:text-emerald-400 font-semibold">isActive(), getPos()</div>
@@ -451,7 +451,7 @@ export const ConceptDiagram: React.FC<ConceptDiagramProps> = ({ type }) => {
                   実体を所有せず、ただ「見守る」だけ。実体が生きていれば <code className="text-amber-800 dark:text-amber-300 font-mono font-bold">lock()</code> で一時的な <code className="text-emerald-800 dark:text-emerald-300 font-mono font-bold">shared_ptr</code> を安全取得。
                 </div>
                 <div className="p-2.5 rounded bg-rose-50 dark:bg-red-950/30 border border-rose-200 dark:border-red-500/30 text-rose-900 dark:text-red-300 text-xs font-sans leading-relaxed">
-                  ⚠️ 相互参照（A⇄B）で shared_ptr を使うとカウントが永遠に0にならずリーク死！weak_ptr で片側を弱く繋ぐ。
+                  相互参照（A⇄B）で shared_ptr を使うとカウントが永遠に0にならずリーク死！weak_ptr で片側を弱く繋ぐ。
                 </div>
               </div>
             </div>
@@ -598,7 +598,7 @@ export const ConceptDiagram: React.FC<ConceptDiagramProps> = ({ type }) => {
           {/* 左：継承の破綻 */}
           <div className="p-5 rounded-xl bg-rose-50 dark:bg-red-950/20 border border-rose-200 dark:border-red-500/30 space-y-3">
             <h4 className="text-sm sm:text-base font-bold text-rose-800 dark:text-red-300 flex items-center gap-2">
-              <span>⚠️ 継承（Inheritance）の限界：クラス爆発</span>
+              <span>継承（Inheritance）の限界：クラス爆発</span>
             </h4>
             <div className="space-y-2 text-sm text-rose-900 dark:text-red-200">
               <div className="p-2 bg-white/90 dark:bg-red-900/30 rounded border border-rose-300 dark:border-red-700/40 font-bold">Enemy 基底クラス</div>
@@ -608,7 +608,7 @@ export const ConceptDiagram: React.FC<ConceptDiagramProps> = ({ type }) => {
                 <div>└─ ShootingEnemy（弾幕機能）</div>
               </div>
               <div className="p-3 bg-rose-100/80 dark:bg-red-950/60 rounded border border-rose-300 dark:border-red-500/40 text-xs sm:text-sm text-rose-900 dark:text-red-300 font-sans leading-relaxed">
-                💥 「飛んで、シールドを持ち、弾幕を撃つボス敵」を作ろうとすると、多重継承でメンバが重複・衝突（菱形継承問題）し、クラス数が階乗的に爆発して設計が破綻する！
+                「飛んで、シールドを持ち、弾幕を撃つボス敵」を作ろうとすると、多重継承でメンバが重複・衝突（菱形継承問題）し、クラス数が階乗的に爆発して設計が破綻する！
               </div>
             </div>
           </div>
@@ -616,7 +616,7 @@ export const ConceptDiagram: React.FC<ConceptDiagramProps> = ({ type }) => {
           {/* 右：コンポーネント合成（ECS） */}
           <div className="p-5 rounded-xl bg-emerald-50 dark:bg-emerald-950/20 border border-emerald-200 dark:border-emerald-500/40 space-y-3">
             <h4 className="text-sm sm:text-base font-bold text-emerald-800 dark:text-emerald-300 flex items-center gap-2">
-              <span>✨ 合成（Composition）：パーツ着脱による無限の表現力</span>
+              <span>合成（Composition）：パーツ着脱による無限の表現力</span>
             </h4>
             <div className="space-y-2 text-sm">
               <div className="p-2 bg-white/90 dark:bg-emerald-900/30 rounded border border-emerald-300 dark:border-emerald-700/40 text-emerald-900 dark:text-emerald-200 font-bold">
@@ -637,7 +637,7 @@ export const ConceptDiagram: React.FC<ConceptDiagramProps> = ({ type }) => {
                 </div>
               </div>
               <div className="p-3 bg-emerald-100/80 dark:bg-emerald-950/60 rounded border border-emerald-300 dark:border-emerald-500/40 text-xs sm:text-sm text-emerald-950 dark:text-emerald-200 font-sans leading-relaxed">
-                ✅ クラスを1つも増やさず、部品（Component）をブロックのように組み合わせるだけで、どんな新しい敵・プレイヤーも即座に誕生する！
+                クラスを1つも増やさず、部品（Component）をブロックのように組み合わせるだけで、どんな新しい敵・プレイヤーも即座に誕生する！
               </div>
             </div>
           </div>

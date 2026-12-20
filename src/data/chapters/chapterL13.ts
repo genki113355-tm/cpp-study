@@ -46,7 +46,7 @@ export const chapterL13: Chapter = {
       paradigmComparison: {
         title: '素朴なエンティティ内リソース保持 vs Flyweight リソースマネージャー',
         cApproach: {
-          title: '❌ 個々のエンティティが独自に画像データを保持（メモリ爆発・二重解放）',
+          title: '個々のエンティティが独自に画像データを保持（メモリ爆発・二重解放）',
           code: `// 個々の敵がそれぞれ独自にテクスチャメモリを所有してしまう
 class BadEnemy {
     Texture* texture; // 毎回 new Texture("invader.png") (数MB)
@@ -55,7 +55,7 @@ public:
         texture = new Texture("assets/invader.png"); // 毎回ディスク読込！
     }
     ~BadEnemy() {
-        delete texture; // ⚠️ 共有ポインタを渡されていたら二重解放で即死！
+        delete texture; // 共有ポインタを渡されていたら二重解放で即死！
     }
 };`,
           drawbacks: [
@@ -65,7 +65,7 @@ public:
           ]
         },
         cppApproach: {
-          title: '⭕ Flyweightキャッシュ ＋ 一元化ResourceManager（共有と軽量化）',
+          title: '✓ Flyweightキャッシュ ＋ 一元化ResourceManager（共有と軽量化）',
           code: `// リソースはマネージャーが1個だけキャッシュし、敵は軽量な参照のみを保持
 class GoodEnemy {
     ResourceHandle textureHandle; // たった4〜8バイトのID！

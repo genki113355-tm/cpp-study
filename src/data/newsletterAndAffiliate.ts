@@ -54,8 +54,8 @@ export const CPP_RECOMMENDED_PRODUCTS: BookItem[] = [
     author: 'Scott Meyers 著',
     publisher: 'オライリー・ジャパン',
     category: 'C++設計バイブル',
-    tag: '👑 全世界C++プログラマー必読の金字塔',
-    icon: '📘',
+    tag: '全世界C++プログラマー必読の金字塔',
+    icon: '',
     isbnOrKeyword: 'Effective Modern C++ Scott Meyers',
     priceHint: '定価 ¥4,620',
     description:
@@ -68,8 +68,8 @@ export const CPP_RECOMMENDED_PRODUCTS: BookItem[] = [
     author: 'Robert Nystrom 著',
     publisher: 'ボーンデジタル',
     category: 'ゲーム設計パターン',
-    tag: '🎮 ゲームループからECSまで動く設計論',
-    icon: '📕',
+    tag: 'ゲームループからECSまで動く設計論',
+    icon: '',
     isbnOrKeyword: 'Game Programming Patterns ソフトウェア開発の問題解決メニュー',
     priceHint: '定番設計書籍（Amazon・楽天）',
     description:
@@ -83,7 +83,7 @@ export const CPP_RECOMMENDED_PRODUCTS: BookItem[] = [
     publisher: 'オライリー・ジャパン',
     category: 'モダンC++入門',
     tag: 'スマートポインタ・ムーブ・型推論の実践42項目',
-    icon: '📙',
+    icon: '',
     isbnOrKeyword: 'Effective Modern C++ Scott Meyers',
     priceHint: '定番リファレンス（Amazon・楽天）',
     description:
@@ -144,7 +144,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BGAV1+584ZXU+5TB0+5Z6WY',
     officialAnchorText: 'Audibleプレミアムプラン 30日間無料体験',
     trackingPixelUrl: 'https://www12.a8.net/0.gif?a8mat=4BGAV1+584ZXU+5TB0+5Z6WY',
-    icon: '🎧',
+    icon: '',
     recommendPoint: 'コードに向き合う以外の時間も学習時間に変えられる、最も続けやすいサブスクじゃ！'
   },
   {
@@ -172,7 +172,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BGNCK+H9LBM+5UK0+5YJRM',
     officialAnchorText: 'IT業界特化！未経験に徹底的に寄り添う伴走型転職支援サービス【キャリアカンパニー】',
     trackingPixelUrl: 'https://www12.a8.net/0.gif?a8mat=4BGNCK+H9LBM+5UK0+5YJRM',
-    icon: '💼',
+    icon: '',
     recommendPoint: '独学のゴールが見えにくいときこそ、採用現場が求めるレベル感をプロに聞いてみるのが近道じゃ。'
   },
   {
@@ -186,7 +186,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     linkUrl: A8_RAKUTEN_TOP_URL,
     officialAnchorText: '楽天市場で技術書・機材を探す ↗',
     trackingPixelUrl: A8_RAKUTEN_TOP_PIXEL,
-    icon: '🛒',
+    icon: '',
     recommendPoint: '技術書は定価が高いので、楽天ブックスの買い回りマラソンを活用するのが最安じゃ！'
   }
 ];

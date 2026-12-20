@@ -46,11 +46,11 @@ export const chapterModernThreading: Chapter = {
       paradigmComparison: {
         title: 'OS依存スレッド（pthread） vs C++11 std::thread',
         cApproach: {
-          title: '❌ POSIX pthread / Win32 API（関数ポインタ・void*・OS依存）',
+          title: 'POSIX pthread / Win32 API（関数ポインタ・void*・OS依存）',
           code: `#include <pthread.h>
 
 void* loadAssetThread(void* arg) {
-    char* path = (char*)arg; // ⚠️ void* キャスト
+    char* path = (char*)arg; // void* キャスト
     // 読込処理...
     return NULL;
 }
@@ -66,7 +66,7 @@ pthread_join(thread, NULL);`,
           ]
         },
         cppApproach: {
-          title: '⭕ C++11 std::thread ＋ ラムダ式（型安全・クロスプラットフォーム）',
+          title: '✓ C++11 std::thread ＋ ラムダ式（型安全・クロスプラットフォーム）',
           code: `#include <thread>
 #include <string>
 
