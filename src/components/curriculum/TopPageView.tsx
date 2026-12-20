@@ -1224,7 +1224,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
         )}
       </section>
 
-      {/* 5. 学習サポート（メルマガ＆推奨書籍） ＆ コンパクトPR */}
+      {/* 5. 学習サポート（推奨書籍） ＆ コンパクトPR */}
       <div className="space-y-4">
         <NewsletterSection />
         <AffiliatePromoBanner defaultCategory="school" limit={2} showTabs={true} defaultExpanded={false} />

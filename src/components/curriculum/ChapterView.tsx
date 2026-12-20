@@ -43,6 +43,7 @@ import { getChapterEvolution } from '../../data/chapterEvolution';
 import { getChapterMeta } from '../../data/chapterMetadata';
 import { StepByStepLab } from './StepByStepLab';
 import { getLabScenario } from '../../data/stepByStepLabs';
+import { getChapterVideo } from '../../data/chapterVideos';
 export type ChapterTab = 'game' | 'learn' | 'practice' | 'quiz' | 'all';
 
 interface ParsedChapterHeading {
@@ -129,7 +130,15 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
   const [codeHighlight, setCodeHighlight] = useState<CodeHighlightTarget | undefined>();
   const [isGameModalOpen, setIsGameModalOpen] = useState<boolean>(false);
   const [showInlineGame, setShowInlineGame] = useState<boolean>(false);
+  const [showInlineVideo, setShowInlineVideo] = useState<boolean>(false);
   const [showToc, setShowToc] = useState<boolean>(false);
+  useEffect(() => {
+    setShowInlineVideo(false);
+  }, [chapter.slug]);
+  const chapterVideo = useMemo(
+    () => getChapterVideo(chapter.slug, chapter.courseTrack),
+    [chapter.slug, chapter.courseTrack]
+  );
   // コーストラック・章コード
   const isClassic = chapter.courseTrack === 'classic';
   const isReading = chapter.courseTrack === 'reading';
@@ -897,6 +906,99 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
       {/* 📖 本文解説・公式設計書・ソースコード（activeTab: 'all' または 'learn'） */}
       {(activeTab === 'all' || activeTab === 'learn') && (
         <>
+          {/* ⚡ 30秒要点まとめ ＆ 関連YouTube動画（遅延読込サムネイル） */}
+          <section
+            aria-label="この章の30秒要約と解説動画"
+            className="rounded-2xl border border-cyan-200 dark:border-cyan-500/30 bg-gradient-to-br from-sky-50/90 via-white to-cyan-50/60 dark:from-slate-900/90 dark:via-[#0b1324] dark:to-slate-950 p-4 sm:p-5 shadow-sm"
+          >
+            <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
+              <div className="lg:col-span-7 space-y-2.5">
+                <div className="flex flex-wrap items-center gap-2">
+                  <span className="px-2.5 py-0.5 rounded-full text-xs font-mono font-bold bg-cyan-100 text-cyan-800 border border-cyan-300 dark:bg-cyan-950 dark:text-cyan-300 dark:border-cyan-500/40">
+                    ⚡ 30秒で掴む要点
+                  </span>
+                  <span className="text-xs font-mono text-slate-500 dark:text-slate-400">
+                    {code} • 全{chapter.sections.length}セクション
+                  </span>
+                </div>
+                <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white leading-snug">
+                  {chapter.subtitle || chapter.title}
+                </h3>
+                <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed">
+                  {chapter.description}
+                </p>
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  {hasPractice && (
+                    <button
+                      type="button"
+                      onClick={() => switchTab('practice')}
+                      className="px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold transition cursor-pointer"
+                    >
+                      🧪 実践演習へ
+                    </button>
+                  )}
+                  <button
+                    type="button"
+                    onClick={() => switchTab('quiz')}
+                    className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 text-xs font-bold transition cursor-pointer"
+                  >
+                    {hasQuiz ? '🎯 クイズで確認' : '🏁 到達目標へ'}
+                  </button>
+                </div>
+              </div>
+
+              <div className="lg:col-span-5 rounded-xl bg-slate-900 border border-slate-700/80 p-3 text-white space-y-2">
+                <div className="flex items-center justify-between gap-2 text-xs">
+                  <span className="font-mono font-bold text-cyan-300">{chapterVideo.badge}</span>
+                  <a
+                    href={`https://youtu.be/${chapterVideo.id}`}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-slate-300 hover:text-white underline shrink-0"
+                  >
+                    YouTube ↗
+                  </a>
+                </div>
+                {showInlineVideo ? (
+                  <div className={chapterVideo.isShort ? 'mx-auto max-w-[240px] aspect-[9/16]' : 'aspect-video w-full'}>
+                    <iframe
+                      className="w-full h-full rounded-lg border-0"
+                      src={`https://www.youtube.com/embed/${chapterVideo.id}?autoplay=1`}
+                      title={chapterVideo.title}
+                      allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+                      allowFullScreen
+                    />
+                  </div>
+                ) : (
+                  <button
+                    type="button"
+                    onClick={() => setShowInlineVideo(true)}
+                    className="group relative w-full aspect-video rounded-lg overflow-hidden bg-slate-950 border border-slate-700 block cursor-pointer"
+                    aria-label={`${chapterVideo.title} をページ内で再生`}
+                  >
+                    <img
+                      src={`https://i.ytimg.com/vi/${chapterVideo.id}/hqdefault.jpg`}
+                      alt={chapterVideo.title}
+                      loading="lazy"
+                      className="w-full h-full object-cover opacity-85 group-hover:opacity-100 group-hover:scale-105 transition-all"
+                    />
+                    <span className="absolute inset-0 flex items-center justify-center bg-black/25 group-hover:bg-black/10 transition-colors">
+                      <span className="px-3.5 py-1.5 rounded-full bg-rose-600 text-white text-xs font-black shadow-lg">
+                        ▶ ページ内で動画を再生
+                      </span>
+                    </span>
+                  </button>
+                )}
+                <p className="text-xs text-slate-300 line-clamp-2 leading-snug">{chapterVideo.title}</p>
+                {chapterVideo.upcomingShort && (
+                  <p className="text-[11px] font-mono text-amber-300 bg-amber-950/50 border border-amber-500/30 rounded-lg px-2 py-1">
+                    ⏳ 連動予定：{chapterVideo.upcomingShort.label}
+                  </p>
+                )}
+              </div>
+            </div>
+          </section>
+
           {/* 📐 この章のプログラムに対応する公式UML設計書 */}
           {chapter.umlDiagram && (
             <section>
