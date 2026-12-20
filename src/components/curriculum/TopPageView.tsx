@@ -217,42 +217,46 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
   return (
     <div className="w-full max-w-6xl mx-auto py-5 sm:py-8 px-2 sm:px-4 space-y-8 sm:space-y-10">
       {/* 1. ヒーローセクション（シンプル＆余白のあるファーストビュー） */}
-      <section className="relative rounded-3xl border border-cyan-500/30 bg-gradient-to-b from-white/95 via-sky-50/70 to-white/90 dark:bg-gradient-to-b dark:from-slate-900/90 dark:via-[#070b14] dark:to-[#040810] p-6 sm:p-10 shadow-xl overflow-hidden">
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+      <section className="relative rounded-2xl sm:rounded-3xl border border-cyan-500/30 bg-gradient-to-b from-white/95 via-sky-50/70 to-white/90 dark:bg-gradient-to-b dark:from-slate-900/90 dark:via-[#070b14] dark:to-[#040810] p-4 sm:p-8 lg:p-10 shadow-xl overflow-hidden">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 items-center">
           {/* 左側：キャッチコピー・解説・CTA */}
-          <div className="lg:col-span-7 space-y-5">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-cyan-100 dark:bg-cyan-950/80 border border-cyan-400/50 text-cyan-900 dark:text-cyan-300 font-mono text-xs sm:text-sm font-semibold">
-              <Sparkles className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
-              <span>ゲーム開発で学ぶ C++ オブジェクト指向＆実践設計メディア</span>
+          <div className="lg:col-span-7 space-y-3.5 sm:space-y-5">
+            <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-cyan-100 dark:bg-cyan-950/80 border border-cyan-400/50 text-cyan-900 dark:text-cyan-300 font-mono text-xs sm:text-sm font-semibold">
+              <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cyan-600 dark:text-cyan-400 shrink-0" />
+              <span>ゲーム開発で学ぶ C++ 設計メディア</span>
             </div>
 
-            <h1 className="text-3xl sm:text-5xl font-black tracking-tight text-slate-900 dark:text-white font-sans leading-tight flex items-center gap-4 flex-wrap">
-              <span className="w-14 h-14 sm:w-16 sm:h-16 rounded-full border-2 border-cyan-500 bg-white dark:bg-slate-900 shadow-md shrink-0 inline-flex items-center justify-center overflow-hidden">
+            <h1 className="text-2xl sm:text-5xl font-black tracking-tight text-slate-900 dark:text-white font-sans leading-tight flex items-center gap-3 sm:gap-4 flex-wrap">
+              <span className="w-11 h-11 sm:w-16 sm:h-16 rounded-full border-2 border-cyan-500 bg-white dark:bg-slate-900 shadow-md shrink-0 inline-flex items-center justify-center overflow-hidden">
                 <img
-                  src={getAssetUrl('/images/characters/shirokuma_sensei.png')}
+                  src={getAssetUrl('/images/characters/shirokuma_sensei.webp')}
                   alt="シロクマ先生"
+                  width={64}
+                  height={64}
+                  loading="eager"
+                  decoding="sync"
                   className="w-full h-full object-cover"
                 />
               </span>
               <span>シロクマC++ラボ</span>
             </h1>
 
-            <p className="text-lg sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-700 via-cyan-700 to-emerald-700 dark:from-amber-300 dark:via-cyan-300 dark:to-emerald-300 leading-snug">
+            <p className="text-base sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-700 via-cyan-700 to-emerald-700 dark:from-amber-300 dark:via-cyan-300 dark:to-emerald-300 leading-snug">
               動くだけのコードから、現場で生き抜く「一生モノの設計力」へ。
             </p>
 
-            <p className="text-base sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed font-sans">
-              ブラウザで遊べるインベーダー風ゲームを題材に、500行のスパゲティコード（C言語）からクラス化、動的メモリ、vtable、RAII、ECS、最新C++20まで、「なぜその設計が必要か」を体感しながら習得できます。
+            <p className="text-sm sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed font-sans">
+              ブラウザで遊べるシューティングゲームを題材に、500行のC言語スパゲティからクラス化・RAII・ECS・最新C++20まで、「なぜその設計が必要か」を体感習得します。
             </p>
 
             {/* CTAボタン */}
-            <div className="pt-2 flex flex-col sm:flex-row gap-3.5">
+            <div className="pt-1 sm:pt-2 flex flex-col sm:flex-row gap-2.5 sm:gap-3.5">
               <button
                 type="button"
                 onClick={() => onSelectChapter(ALL_CHAPTERS[0].slug)}
-                className="flex-1 py-4 px-6 rounded-2xl bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 hover:from-cyan-300 hover:via-sky-300 hover:to-blue-400 text-slate-950 font-black font-mono text-base transition-all shadow-lg shadow-cyan-500/30 flex items-center justify-center gap-2.5 active:scale-95 cursor-pointer border border-cyan-200/50"
+                className="flex-1 py-3.5 sm:py-4 px-5 sm:px-6 rounded-2xl bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 hover:from-cyan-300 hover:via-sky-300 hover:to-blue-400 text-slate-950 font-black font-mono text-sm sm:text-base transition-all shadow-lg shadow-cyan-500/30 flex items-center justify-center gap-2.5 active:scale-95 cursor-pointer border border-cyan-200/50"
               >
-                <Play className="w-5 h-5 fill-slate-950" />
+                <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-slate-950" />
                 <span>第1章から学ぶ（無料）</span>
               </button>
 
@@ -260,7 +264,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                 <button
                   type="button"
                   onClick={onOpenMilestoneModal}
-                  className="flex-1 py-4 px-6 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-black font-mono text-base transition shadow-lg flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
+                  className="flex-1 py-3.5 sm:py-4 px-5 sm:px-6 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-black font-mono text-sm sm:text-base transition shadow-lg flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
                 >
                   <Trophy className="w-5 h-5 text-slate-950" />
                   <span>修了証を確認する</span>
@@ -269,7 +273,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onSelectChapter(nextUncompletedChapter.slug)}
-                  className="flex-1 py-4 px-6 rounded-2xl bg-white hover:bg-sky-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-cyan-800 dark:text-cyan-300 border-2 border-sky-300 dark:border-cyan-500/40 font-bold font-mono text-base transition shadow-md flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
+                  className="flex-1 py-3.5 sm:py-4 px-5 sm:px-6 rounded-2xl bg-white hover:bg-sky-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-cyan-800 dark:text-cyan-300 border-2 border-sky-300 dark:border-cyan-500/40 font-bold font-mono text-sm sm:text-base transition shadow-md flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
                 >
                   <Play className="w-4 h-4 fill-current" />
                   <span>続きから学ぶ</span>
@@ -278,9 +282,9 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenGameModal ? onOpenGameModal('v2_classes', 'L2', 'クラス化とファイル分割') : onSelectChapter('chapter-classic-2-classes-and-files')}
-                  className="flex-1 py-4 px-6 rounded-2xl bg-white hover:bg-sky-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-cyan-300 border-2 border-slate-300 dark:border-cyan-500/40 font-bold font-mono text-base transition shadow-sm flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
+                  className="flex-1 py-3.5 sm:py-4 px-5 sm:px-6 rounded-2xl bg-white hover:bg-sky-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-cyan-300 border-2 border-slate-300 dark:border-cyan-500/40 font-bold font-mono text-sm sm:text-base transition shadow-sm flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
                 >
-                  <Gamepad2 className="w-5 h-5 text-cyan-600 dark:text-cyan-400" />
+                  <Gamepad2 className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-600 dark:text-cyan-400" />
                   <span>まずゲームで遊ぶ</span>
                 </button>
               )}
@@ -317,14 +321,21 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
               className="w-full max-w-md lg:max-w-none rounded-3xl border-2 border-cyan-400 shadow-xl overflow-hidden relative group bg-white dark:bg-slate-950/90 cursor-pointer"
               title="クリックしてゲームエミュレータを起動！"
             >
-              <div className="aspect-[4/3] w-full overflow-hidden bg-sky-50 dark:bg-slate-950 relative flex items-center justify-center">
+              <div className="aspect-[16/10] sm:aspect-[4/3] w-full overflow-hidden bg-slate-900 relative flex items-center justify-center">
                 <img
-                  src={getAssetUrl('/images/shirokuma_chibi_game_lab.jpg')}
+                  src={getAssetUrl('/images/shirokuma_chibi_game_lab.webp')}
                   alt="シロクマ先生とペンギン生徒がレトロゲーム開発に熱中するC++ラボ"
+                  width={900}
+                  height={675}
+                  loading="eager"
+                  decoding="sync"
+                  fetchPriority="high"
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500 relative z-10"
                   onError={(e) => {
                     const target = e.currentTarget;
-                    if (!target.src.includes('characters_mission')) {
+                    if (target.src.endsWith('.webp')) {
+                      target.src = getAssetUrl('/images/shirokuma_chibi_game_lab.jpg');
+                    } else if (!target.src.includes('characters_mission')) {
                       target.src = getAssetUrl('/images/characters_mission.jpg');
                     } else {
                       target.style.display = 'none';

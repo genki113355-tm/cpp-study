@@ -77,8 +77,10 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="flex items-center gap-1.5 sm:gap-2.5 cursor-pointer select-none flex-shrink-0 min-w-0" onClick={() => onSelectChapter('top')}>
             <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-full border-2 border-cyan-500 overflow-hidden bg-white shadow-md flex-shrink-0">
               <img
-                src={getAssetUrl('/images/polar-bear-guide-pointing.png')}
+                src={getAssetUrl('/images/polar-bear-guide-pointing.webp')}
                 alt="シロクマ先生"
+                width={40}
+                height={40}
                 className="w-full h-full object-cover"
               />
             </div>
@@ -293,7 +295,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <button
             onClick={onOpenSourceModal}
-            className="flex items-center justify-center gap-1.5 p-2 min-w-[36px] min-h-[36px] sm:min-w-[40px] sm:min-h-[40px] sm:px-3 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 dark:hover:text-white dark:border-slate-700 text-xs sm:text-sm font-mono font-bold transition active:scale-95 shadow-sm cursor-pointer whitespace-nowrap"
+            className="hidden sm:flex items-center justify-center gap-1.5 px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 dark:hover:text-white dark:border-slate-700 text-xs sm:text-sm font-mono font-bold transition active:scale-95 shadow-sm cursor-pointer whitespace-nowrap"
             title="C++実機ソースコードをダウンロード"
             aria-label="C++実機ソースコードをダウンロード"
           >

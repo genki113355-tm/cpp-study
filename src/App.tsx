@@ -12,10 +12,9 @@ import { ThemeProvider } from './context/ThemeContext';
 // カリキュラムに実在する有効な章ID一覧（不整合防御用）
 const VALID_CHAPTER_IDS = ALL_CHAPTERS.map((c) => c.id);
 
-// コード分割（Code Splitting）による初期読み込みの超軽量化
-const TopPageView = React.lazy(() => 
-  import('./components/curriculum/TopPageView').then((m) => ({ default: m.TopPageView }))
-);
+import { TopPageView } from './components/curriculum/TopPageView';
+
+// コード分割（Code Splitting）による初期読み込みの軽量化（トップ初期描画遅延・白枠防止）
 const ChapterView = React.lazy(() => 
   import('./components/curriculum/ChapterView').then((m) => ({ default: m.ChapterView }))
 );

@@ -13,7 +13,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
           <div className="flex items-center justify-center gap-2 text-slate-800 dark:text-slate-300 font-semibold flex-wrap">
             <span className="inline-flex items-center gap-2">
               <img
-                src={getAssetUrl('/images/polar-bear-guide-pointing.png')}
+                src={getAssetUrl('/images/polar-bear-guide-pointing.webp')}
                 alt="シロクマ先生"
                 className="w-5 h-5 rounded-full border border-cyan-400/60 object-cover inline-block shadow-sm"
               />
@@ -35,7 +35,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               <div className="flex items-center gap-3.5">
                 <div className="flex items-center -space-x-2 bg-white/90 dark:bg-slate-900/90 p-1.5 rounded-2xl border border-cyan-300 dark:border-cyan-500/40 shadow-inner flex-shrink-0">
                   <img
-                    src={getAssetUrl('/images/characters/shirokuma_sensei.png')}
+                    src={getAssetUrl('/images/characters/shirokuma_sensei.webp')}
                     alt="シロクマ先生"
                     className="w-8 h-8 rounded-full object-cover border border-cyan-400 shadow-sm"
                   />
