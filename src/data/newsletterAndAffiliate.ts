@@ -157,7 +157,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     priceNote: '国内高速NVMe・SSH即接続',
     linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BIV7T+3F8R02+CO4+25FF82',
     officialAnchorText: 'VPSでいろいろ試すなら『XServer VPS』',
-    trackingPixelUrl: 'https://www15.a8.net/0.gif?a8mat=4BIV7T+3F8R02+CO4+25FF82',
+    trackingPixelUrl: 'https://www11.a8.net/0.gif?a8mat=4BIV7T+3F8R02+CO4+25FF82',
     icon: '🖥️',
     recommendPoint: 'ローカル環境を汚さずに Linux 実機テストや常駐プロセスを動かせるのは便利すぎるぞ！'
   },
