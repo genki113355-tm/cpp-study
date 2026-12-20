@@ -67,6 +67,31 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
             {/* 5つの姉妹ラボカード */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+              {/* 0. C++・CMake 技術コラム */}
+              <a
+                href="https://shirokuma-tech.jp/column/cpp-undefined-reference-cmake/"
+                className="group flex items-center justify-between gap-3 p-3 rounded-2xl bg-emerald-50/70 dark:bg-emerald-950/30 hover:bg-emerald-100/70 dark:hover:bg-emerald-900/40 border border-emerald-300/70 dark:border-emerald-600/40 transition-all shadow-sm text-left"
+              >
+                <div className="flex items-center gap-2.5 min-w-0 flex-1">
+                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-emerald-600 to-teal-500 flex items-center justify-center text-white text-lg flex-shrink-0 shadow-md">
+                    📝
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-center gap-1 mb-0.5">
+                      <span className="text-xs uppercase font-mono px-1.5 py-0.5 rounded bg-emerald-100 dark:bg-emerald-950 text-emerald-800 dark:text-emerald-300 border border-emerald-300 dark:border-emerald-500/30 font-bold flex-shrink-0">
+                        COLUMN
+                      </span>
+                    </div>
+                    <span className="font-bold text-slate-800 dark:text-slate-200 group-hover:text-emerald-700 dark:group-hover:text-emerald-300 transition text-xs font-sans block">
+                      C++ 実務・エラー解決コラム
+                    </span>
+                    <p className="text-xs text-slate-600 dark:text-slate-400 font-sans mt-0.5 truncate">
+                      undefined reference・モダンCMake・文字化け
+                    </p>
+                  </div>
+                </div>
+              </a>
+
               {/* 1. シロクマC++自動化ラボ */}
               <a
                 href="https://shirokuma-tech.jp/auto/"
