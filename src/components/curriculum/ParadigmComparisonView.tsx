@@ -40,7 +40,7 @@ export const ParadigmComparisonView: React.FC<ParadigmComparisonViewProps> = ({ 
 
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
         {/* 左側：C言語のアプローチ（アンチパターン） */}
-        <div className="p-6 rounded-2xl bg-rose-50/40 dark:bg-slate-950/85 border-2 border-rose-300 dark:border-rose-500/40 flex flex-col justify-between shadow-lg shadow-rose-950/5 relative overflow-hidden">
+        <div className="min-w-0 max-w-full p-5 sm:p-6 rounded-2xl bg-rose-50/40 dark:bg-slate-950/85 border-2 border-rose-300 dark:border-rose-500/40 flex flex-col justify-between shadow-lg shadow-rose-950/5 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-32 h-32 bg-rose-500/5 rounded-full blur-2xl pointer-events-none" />
           <div className="relative z-10">
             <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
@@ -78,8 +78,8 @@ export const ParadigmComparisonView: React.FC<ParadigmComparisonViewProps> = ({ 
             </div>
 
             {/* コードブロック */}
-            <div className="relative group my-3">
-              <pre className="p-4 rounded-xl bg-white dark:bg-slate-900/90 text-sm sm:text-base font-mono text-slate-900 dark:text-rose-100 overflow-x-auto border border-rose-200 dark:border-rose-900/50 leading-relaxed shadow-sm">
+            <div className="relative group my-3 min-w-0 max-w-full">
+              <pre className="w-full max-w-full p-4 rounded-xl bg-white dark:bg-slate-900/90 text-sm sm:text-base font-mono text-slate-900 dark:text-rose-100 overflow-x-auto border border-rose-200 dark:border-rose-900/50 leading-relaxed shadow-sm">
                 <code>{data.cApproach.code}</code>
               </pre>
             </div>
@@ -98,7 +98,7 @@ export const ParadigmComparisonView: React.FC<ParadigmComparisonViewProps> = ({ 
         </div>
 
         {/* 右側：C++のアプローチ（推奨設計） */}
-        <div className="p-6 rounded-2xl bg-cyan-50/40 dark:bg-slate-950/85 border-2 border-cyan-300 dark:border-cyan-500/50 flex flex-col justify-between shadow-lg shadow-cyan-950/5 relative overflow-hidden">
+        <div className="min-w-0 max-w-full p-5 sm:p-6 rounded-2xl bg-cyan-50/40 dark:bg-slate-950/85 border-2 border-cyan-300 dark:border-cyan-500/50 flex flex-col justify-between shadow-lg shadow-cyan-950/5 relative overflow-hidden">
           <div className="absolute top-0 right-0 w-32 h-32 bg-cyan-500/5 rounded-full blur-2xl pointer-events-none" />
           <div className="relative z-10">
             <div className="flex items-center justify-between mb-3 flex-wrap gap-2">
@@ -136,8 +136,8 @@ export const ParadigmComparisonView: React.FC<ParadigmComparisonViewProps> = ({ 
             </div>
 
             {/* コードブロック */}
-            <div className="relative group my-3">
-              <pre className="p-4 rounded-xl bg-white dark:bg-slate-900/90 text-sm sm:text-base font-mono text-slate-900 dark:text-cyan-200 overflow-x-auto border border-cyan-200 dark:border-cyan-500/35 leading-relaxed shadow-sm">
+            <div className="relative group my-3 min-w-0 max-w-full">
+              <pre className="w-full max-w-full p-4 rounded-xl bg-white dark:bg-slate-900/90 text-sm sm:text-base font-mono text-slate-900 dark:text-cyan-200 overflow-x-auto border border-cyan-200 dark:border-cyan-500/35 leading-relaxed shadow-sm">
                 <code>{data.cppApproach.code}</code>
               </pre>
             </div>

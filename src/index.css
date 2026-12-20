@@ -5,6 +5,13 @@
 @layer base {
   html {
     scroll-behavior: auto !important;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+  body, #root {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
   }
   body {
     @apply bg-[#f8fafc] text-slate-800 dark:bg-[#080d1a] dark:text-slate-100 antialiased;

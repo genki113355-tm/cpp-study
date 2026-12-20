@@ -75,7 +75,7 @@ export const UmlDiagramViewer: React.FC<UmlDiagramViewerProps> = ({
   return (
     <div className="my-8 rounded-3xl bg-white/95 dark:bg-slate-950/90 border border-cyan-500/40 shadow-2xl overflow-hidden backdrop-blur-md">
       {/* 設計書ヘッダー */}
-      <div className="p-5 sm:p-6 bg-gradient-to-r from-sky-100/90 via-sky-50 to-blue-50/80 dark:from-slate-900 dark:via-slate-900/90 dark:to-slate-950 border-b border-sky-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+      <div className="p-4 sm:p-6 bg-gradient-to-r from-sky-100/90 via-sky-50 to-blue-50/80 dark:from-slate-900 dark:via-slate-900/90 dark:to-slate-950 border-b border-sky-100 dark:border-slate-800 flex flex-col sm:flex-row sm:items-center justify-between gap-4 min-w-0">
         <div>
           <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-100 text-cyan-900 border border-cyan-300 dark:bg-cyan-950 dark:text-cyan-300 dark:border-cyan-500/30 text-xs font-mono font-bold mb-2">
             <Layers className="w-3.5 h-3.5 text-cyan-400" />
@@ -105,10 +105,10 @@ export const UmlDiagramViewer: React.FC<UmlDiagramViewerProps> = ({
       </div>
 
       {/* メインダイアグラム表示エリア */}
-      <div className="p-6 sm:p-8 space-y-8">
+      <div className="p-4 sm:p-8 space-y-8 min-w-0 max-w-full">
         {/* ① クラス図モード：SVG幾何パス＋HTMLコンパートメント */}
         {data.diagramType === "class" && data.classes && (
-          <div className="space-y-6">
+          <div className="space-y-6 min-w-0 max-w-full">
             <div className="flex items-center justify-between text-xs text-cyan-900 bg-cyan-50 border border-cyan-200 dark:text-cyan-300 dark:bg-cyan-950/40 dark:border-cyan-500/30 px-3.5 py-2.5 rounded-xl">
               <span className="flex items-center gap-2">
                 <Sparkles className="w-4 h-4 text-cyan-400 animate-pulse" />
@@ -150,9 +150,9 @@ export const UmlDiagramViewer: React.FC<UmlDiagramViewerProps> = ({
                     return (
                       <div
                         key={rIdx}
-                        className="p-3.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-2"
+                        className="min-w-0 max-w-full p-3.5 rounded-xl bg-white dark:bg-slate-950 border border-slate-200 dark:border-slate-800 shadow-sm flex flex-col justify-between gap-2 overflow-hidden"
                       >
-                        <div className="flex items-center justify-between gap-2 font-mono text-xs">
+                        <div className="flex flex-wrap items-center justify-between gap-1.5 font-mono text-xs">
                           <span className="font-bold text-slate-800 dark:text-white bg-slate-100 dark:bg-slate-800 px-2 py-0.5 rounded border border-slate-200 dark:border-slate-700">
                             {rel.from}
                           </span>
@@ -168,7 +168,7 @@ export const UmlDiagramViewer: React.FC<UmlDiagramViewerProps> = ({
                           {rel.label && <span className="text-slate-600 dark:text-slate-400">({rel.label})</span>}
                         </div>
                         {rel.cppMapping && (
-                          <div className="mt-1 p-2 rounded bg-emerald-50 dark:bg-slate-900 border border-emerald-200 dark:border-slate-800 text-xs font-mono text-emerald-800 dark:text-emerald-400">
+                          <div className="mt-1 p-2 rounded bg-emerald-50 dark:bg-slate-900 border border-emerald-200 dark:border-slate-800 text-xs font-mono text-emerald-800 dark:text-emerald-400 overflow-x-auto max-w-full break-words">
                             <code>{rel.cppMapping}</code>
                           </div>
                         )}

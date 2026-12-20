@@ -228,7 +228,7 @@ const AppContent: React.FC = () => {
   };
 
   return (
-    <div className="min-h-screen bg-[#f8fafc] dark:bg-[#080d1a] text-slate-900 dark:text-slate-100 flex flex-col font-sans overflow-x-clip relative transition-colors duration-300">
+    <div className="min-h-screen w-full max-w-full min-w-0 bg-[#f8fafc] dark:bg-[#080d1a] text-slate-900 dark:text-slate-100 flex flex-col font-sans overflow-x-clip relative transition-colors duration-300">
       {/* 🏔️ ほんのり薄い氷山＆オーロラ背景ビジュアル（ライト/ダーク両対応） */}
       <ArcticBackground />
 
@@ -256,8 +256,8 @@ const AppContent: React.FC = () => {
           hideOnDesktop={isTopOrStatic}
         />
 
-        <div className="flex-1 min-w-0 flex flex-col xl:flex-row items-stretch">
-          <main className="flex-1 min-w-0 pb-12 xl:pb-20 px-4 sm:px-8 lg:px-10 xl:px-8 overflow-x-hidden">
+        <div className="flex-1 w-full max-w-full min-w-0 flex flex-col xl:flex-row items-stretch">
+          <main className="flex-1 w-full max-w-full min-w-0 pb-12 xl:pb-20 px-4 sm:px-8 lg:px-10 xl:px-8 overflow-x-hidden">
             <React.Suspense fallback={<PageLoadingFallback />}>
               {currentSlug === 'top' ? (
                 <TopPageView

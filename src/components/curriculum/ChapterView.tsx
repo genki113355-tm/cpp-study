@@ -413,7 +413,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
         />
       </div>
 
-      <div className="w-full max-w-5xl mx-auto py-6 sm:py-8 space-y-10 sm:space-y-12">
+      <div className="w-full max-w-5xl min-w-0 mx-auto py-6 sm:py-8 space-y-10 sm:space-y-12 overflow-x-clip">
       {/* 章ヘッダーバナー（タイトル・学習メタデータ・到達目標・解説） */}
       <div className={`relative rounded-3xl bg-gradient-to-br from-white via-slate-50 to-slate-100 dark:from-slate-900 dark:via-[#0c121e] dark:to-slate-950 p-5 sm:p-8 md:p-10 border border-slate-200 dark:border-slate-800 shadow-md dark:shadow-2xl overflow-hidden`}>
         {/* 背景の淡いグロー */}
@@ -903,14 +903,12 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
         );
       })()}
 
-      {/* 📖 本文解説・公式設計書・ソースコード（activeTab: 'all' または 'learn'） */}
-      {(activeTab === 'all' || activeTab === 'learn') && (
-        <>
-          {/* ⚡ 30秒要点まとめ ＆ 関連YouTube動画（遅延読込サムネイル） */}
-          <section
-            aria-label="この章の30秒要約と解説動画"
-            className="rounded-2xl border border-cyan-200 dark:border-cyan-500/30 bg-gradient-to-br from-sky-50/90 via-white to-cyan-50/60 dark:from-slate-900/90 dark:via-[#0b1324] dark:to-slate-950 p-4 sm:p-5 shadow-sm"
-          >
+      {/* ⚡ 30秒要点まとめ ＆ 関連YouTube動画（初期タブ含む全学習導線で表示） */}
+      {(activeTab === 'all' || activeTab === 'learn' || activeTab === 'game') && (
+        <section
+          aria-label="この章の30秒要約と解説動画"
+          className="rounded-2xl border border-cyan-200 dark:border-cyan-500/30 bg-gradient-to-br from-sky-50/90 via-white to-cyan-50/60 dark:from-slate-900/90 dark:via-[#0b1324] dark:to-slate-950 p-4 sm:p-5 shadow-sm min-w-0 max-w-full"
+        >
             <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 items-center">
               <div className="lg:col-span-7 space-y-2.5">
                 <div className="flex flex-wrap items-center gap-2">
@@ -932,7 +930,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                     <button
                       type="button"
                       onClick={() => switchTab('practice')}
-                      className="px-3 py-1.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs font-bold transition cursor-pointer"
+                      className="inline-flex items-center px-3.5 py-2.5 min-h-[40px] rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs sm:text-sm font-bold transition cursor-pointer"
                     >
                       🧪 実践演習へ
                     </button>
@@ -940,7 +938,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                   <button
                     type="button"
                     onClick={() => switchTab('quiz')}
-                    className="px-3 py-1.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 text-xs font-bold transition cursor-pointer"
+                    className="inline-flex items-center px-3.5 py-2.5 min-h-[40px] rounded-xl bg-white dark:bg-slate-800 hover:bg-slate-100 dark:hover:bg-slate-700 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 text-xs sm:text-sm font-bold transition cursor-pointer"
                   >
                     {hasQuiz ? '🎯 クイズで確認' : '🏁 到達目標へ'}
                   </button>
@@ -954,7 +952,7 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                     href={`https://youtu.be/${chapterVideo.id}`}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className="text-slate-300 hover:text-white underline shrink-0"
+                    className="inline-flex items-center px-2.5 py-1.5 min-h-[36px] text-slate-300 hover:text-white underline shrink-0"
                   >
                     YouTube ↗
                   </a>
@@ -997,8 +995,12 @@ export const ChapterView: React.FC<ChapterViewProps> = ({
                 )}
               </div>
             </div>
-          </section>
+        </section>
+      )}
 
+      {/* 📖 本文解説・公式設計書・ソースコード（activeTab: 'all' または 'learn'） */}
+      {(activeTab === 'all' || activeTab === 'learn') && (
+        <>
           {/* 📐 この章のプログラムに対応する公式UML設計書 */}
           {chapter.umlDiagram && (
             <section>

@@ -67,15 +67,15 @@ export const Navbar: React.FC<NavbarProps> = ({
         <div className="flex items-center gap-1.5 sm:gap-3 flex-shrink-0 min-w-0">
           <button
             onClick={onToggleSidebar}
-            className={`${showSidebarToggleAlways ? '' : 'md:hidden '}p-1.5 sm:p-2 rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer shrink-0`}
+            className={`${showSidebarToggleAlways ? '' : 'md:hidden '}p-2 min-w-[36px] min-h-[36px] sm:min-w-[40px] sm:min-h-[40px] flex items-center justify-center rounded-xl text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white hover:bg-slate-100 dark:hover:bg-slate-800 transition cursor-pointer shrink-0`}
             aria-label="メニューを開く"
             title="カリキュラム目次を開く"
           >
             <Menu className="w-5 h-5 sm:w-6 sm:h-6" />
           </button>
 
-          <div className="flex items-center gap-1.5 sm:gap-2.5 cursor-pointer select-none flex-shrink-0" onClick={() => onSelectChapter('top')}>
-            <div className="w-8 h-8 sm:w-10 sm:h-10 rounded-full border-2 border-cyan-500 overflow-hidden bg-white shadow-md flex-shrink-0">
+          <div className="flex items-center gap-1.5 sm:gap-2.5 cursor-pointer select-none flex-shrink-0 min-w-0" onClick={() => onSelectChapter('top')}>
+            <div className="w-7 h-7 sm:w-10 sm:h-10 rounded-full border-2 border-cyan-500 overflow-hidden bg-white shadow-md flex-shrink-0">
               <img
                 src={getAssetUrl('/images/polar-bear-guide-pointing.png')}
                 alt="シロクマ先生"
@@ -234,7 +234,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* ☀️/🌙 ライト・ダークテーマ切り替えボタン */}
           <button
             onClick={toggleTheme}
-            className="p-1.5 sm:p-2 rounded-xl border transition-all active:scale-95 cursor-pointer flex items-center justify-center bg-slate-100 hover:bg-slate-200 border-slate-300 text-amber-600 dark:bg-slate-900 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-amber-400 shadow-sm"
+            className="p-2 min-w-[36px] min-h-[36px] sm:min-w-[40px] sm:min-h-[40px] rounded-xl border transition-all active:scale-95 cursor-pointer flex items-center justify-center bg-slate-100 hover:bg-slate-200 border-slate-300 text-amber-600 dark:bg-slate-900 dark:hover:bg-slate-800 dark:border-slate-700 dark:text-amber-400 shadow-sm"
             title={theme === 'dark' ? 'ライトモードに切り替え（白基調ですっきり読む）' : 'ダークモードに切り替え（黒基調のIDEスタイル）'}
             aria-label={theme === 'dark' ? 'ライトモードに切り替え' : 'ダークモードに切り替え'}
           >
@@ -248,7 +248,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {/* グローバル音量・ミュートボタン */}
           <button
             onClick={handleToggleMute}
-            className={`p-1.5 sm:p-2 rounded-xl border transition-all active:scale-95 cursor-pointer flex items-center justify-center ${
+            className={`p-2 min-w-[36px] min-h-[36px] sm:min-w-[40px] sm:min-h-[40px] rounded-xl border transition-all active:scale-95 cursor-pointer flex items-center justify-center ${
               isMuted
                 ? 'bg-slate-100 hover:bg-slate-200 border-slate-300 text-slate-500 dark:bg-slate-900 dark:border-slate-700 dark:text-slate-400 dark:hover:text-slate-200 dark:hover:border-slate-600'
                 : 'bg-cyan-100 border-cyan-400 text-cyan-800 dark:bg-cyan-950/80 dark:border-cyan-500/50 dark:text-cyan-300 shadow-sm'
@@ -267,7 +267,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {onOpenGameModal && (
             <button
               onClick={onOpenGameModal}
-              className="flex items-center gap-1.5 p-1.5 sm:px-3 sm:py-2 rounded-xl bg-gradient-to-r from-emerald-500/15 via-teal-500/15 to-cyan-500/15 hover:from-emerald-500/25 hover:via-teal-500/25 hover:to-cyan-500/25 text-emerald-800 dark:text-emerald-300 border border-emerald-500/40 dark:border-emerald-500/50 text-xs sm:text-sm font-mono font-bold transition shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
+              className="flex items-center justify-center gap-1.5 p-2 min-w-[36px] min-h-[36px] sm:min-w-[40px] sm:min-h-[40px] sm:px-3 sm:py-2 rounded-xl bg-gradient-to-r from-emerald-500/15 via-teal-500/15 to-cyan-500/15 hover:from-emerald-500/25 hover:via-teal-500/25 hover:to-cyan-500/25 text-emerald-800 dark:text-emerald-300 border border-emerald-500/40 dark:border-emerald-500/50 text-xs sm:text-sm font-mono font-bold transition shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
               title="ブラウザでインベーダー風ゲーム（Webエミュレータ）を起動して遊ぶ"
               aria-label="ゲームを起動"
             >
@@ -281,7 +281,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           {onOpenPlaygroundModal && (
             <button
               onClick={onOpenPlaygroundModal}
-              className="flex items-center gap-1.5 p-1.5 sm:px-3 sm:py-2 rounded-xl bg-gradient-to-r from-cyan-500/15 to-blue-500/15 hover:from-cyan-500/25 hover:to-blue-500/25 text-cyan-800 dark:text-cyan-300 border border-cyan-500/40 text-xs sm:text-sm font-mono font-bold transition shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
+              className="flex items-center justify-center gap-1.5 p-2 min-w-[36px] min-h-[36px] sm:min-w-[40px] sm:min-h-[40px] sm:px-3 sm:py-2 rounded-xl bg-gradient-to-r from-cyan-500/15 to-blue-500/15 hover:from-cyan-500/25 hover:to-blue-500/25 text-cyan-800 dark:text-cyan-300 border border-cyan-500/40 text-xs sm:text-sm font-mono font-bold transition shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
               title="ブラウザでC++コードを書いて即時実行する"
               aria-label="コード実行ラボを開く"
             >
@@ -293,7 +293,7 @@ export const Navbar: React.FC<NavbarProps> = ({
 
           <button
             onClick={onOpenSourceModal}
-            className="flex items-center gap-1.5 p-1.5 sm:px-3 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 dark:hover:text-white dark:border-slate-700 text-xs sm:text-sm font-mono font-bold transition active:scale-95 shadow-sm cursor-pointer whitespace-nowrap"
+            className="flex items-center justify-center gap-1.5 p-2 min-w-[36px] min-h-[36px] sm:min-w-[40px] sm:min-h-[40px] sm:px-3 sm:py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-800 border border-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 dark:hover:text-white dark:border-slate-700 text-xs sm:text-sm font-mono font-bold transition active:scale-95 shadow-sm cursor-pointer whitespace-nowrap"
             title="C++実機ソースコードをダウンロード"
             aria-label="C++実機ソースコードをダウンロード"
           >
