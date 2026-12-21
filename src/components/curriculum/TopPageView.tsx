@@ -670,7 +670,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
 
             <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <a
-                href="/chapter-classic-1-spaghetti-code"
+                href="/cpp/chapter-classic-1-spaghetti-code/"
                 onClick={(e) => { e.preventDefault(); onSelectChapter('chapter-classic-1-spaghetti-code'); }}
                 className="flex-1 py-3.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold font-mono text-sm text-center transition flex items-center justify-center gap-2 shadow-md cursor-pointer no-underline"
               >
@@ -718,7 +718,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
 
             <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <a
-                href="/chapter-modern-1-smart-pointers-raii"
+                href="/cpp/chapter-modern-1-smart-pointers-raii/"
                 onClick={(e) => { e.preventDefault(); onSelectChapter('chapter-modern-1-smart-pointers-raii'); }}
                 className="flex-1 py-3.5 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold font-mono text-sm text-center transition flex items-center justify-center gap-2 shadow-md cursor-pointer no-underline"
               >
@@ -766,7 +766,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
 
             <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <a
-                href="/reading-step-1"
+                href="/cpp/reading-step-1/"
                 onClick={(e) => { e.preventDefault(); onSelectChapter('reading-step-1'); }}
                 className="flex-1 py-3.5 px-4 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-bold font-mono text-sm text-center transition flex items-center justify-center gap-2 shadow-md cursor-pointer no-underline"
               >
@@ -814,7 +814,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
 
             <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
               <a
-                href="/guide-cpp-syntax-reference"
+                href="/cpp/guide-cpp-syntax-reference/"
                 onClick={(e) => { e.preventDefault(); onSelectChapter('guide-cpp-syntax-reference'); }}
                 className="flex-1 py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold font-mono text-sm text-center transition flex items-center justify-center gap-2 shadow-md cursor-pointer no-underline"
               >

@@ -261,7 +261,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             <ul className="flex items-center justify-center gap-x-6 gap-y-2 text-xs font-sans flex-wrap list-none p-0 m-0">
               <li>
                 <a
-                  href="/cpp/about"
+                  href="/cpp/about/"
                   onClick={(e) => {
                     if (onNavigate) {
                       e.preventDefault();
@@ -276,7 +276,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <a
-                  href="/cpp/privacy"
+                  href="/cpp/privacy/"
                   onClick={(e) => {
                     if (onNavigate) {
                       e.preventDefault();
@@ -291,7 +291,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <a
-                  href="/cpp/contact"
+                  href="/cpp/contact/"
                   onClick={(e) => {
                     if (onNavigate) {
                       e.preventDefault();
@@ -306,7 +306,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               </li>
               <li>
                 <a
-                  href="/cpp/sitemap"
+                  href="/cpp/sitemap/"
                   onClick={(e) => {
                     if (onNavigate) {
                       e.preventDefault();

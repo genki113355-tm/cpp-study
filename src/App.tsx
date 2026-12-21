@@ -120,27 +120,27 @@ const AppContent: React.FC = () => {
     // 旧スラグからの自動補正
     if (path && SLUG_REDIRECT_MAP[path]) {
       const canonicalSlug = SLUG_REDIRECT_MAP[path];
-      window.history.replaceState(null, '', `${prefix}/${canonicalSlug}`);
+      window.history.replaceState(null, '', `${prefix}/${canonicalSlug}/`);
       setCurrentSlug(canonicalSlug);
       return;
     }
 
     if (hash) {
       if (STATIC_PAGE_SLUGS.includes(hash as any)) {
-        window.history.replaceState(null, '', `${prefix}/${hash}`);
+        window.history.replaceState(null, '', `${prefix}/${hash}/`);
         setCurrentSlug(hash);
         return;
       }
       const resolvedSlug = SLUG_REDIRECT_MAP[hash] || hash;
       if (getChapterBySlug(resolvedSlug)) {
-        window.history.replaceState(null, '', `${prefix}/${resolvedSlug}`);
+        window.history.replaceState(null, '', `${prefix}/${resolvedSlug}/`);
         setCurrentSlug(resolvedSlug);
         return;
       }
     }
 
     if (currentSlug === 'top' && window.location.hash) {
-      window.history.replaceState(null, '', prefix || '/');
+      window.history.replaceState(null, '', prefix ? `${prefix}/` : '/');
     }
   }, []);
 
@@ -213,13 +213,13 @@ const AppContent: React.FC = () => {
   const currentChapterId = currentSlug === 'top' ? 0 : activeChapter.id;
   const isTopOrStatic = currentSlug === 'top' || STATIC_PAGE_SLUGS.includes(currentSlug as any);
 
-  // 章選択時のクリーンURL遷移（HTML5 pushState、/cpp/ サブディレクトリを自動考慮、旧スラグは即座に正規化）
+  // 章選択時のクリーンURL遷移（HTML5 pushState、/cpp/ サブディレクトリ＋末尾スラッシュ統一、旧スラグは即座に正規化）
   const handleSelectChapter = (slug: string) => {
     const canonicalSlug = SLUG_REDIRECT_MAP[slug] || slug;
     setCurrentSlug(canonicalSlug);
     const isSub = window.location.pathname.startsWith('/cpp');
     const prefix = isSub ? '/cpp' : '';
-    const targetPath = canonicalSlug === 'top' ? (prefix || '/') : `${prefix}/${canonicalSlug}`;
+    const targetPath = canonicalSlug === 'top' ? (prefix ? `${prefix}/` : '/') : `${prefix}/${canonicalSlug}/`;
     if (window.location.pathname !== targetPath) {
       window.history.pushState(null, '', targetPath);
     }
