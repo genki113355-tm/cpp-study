@@ -119,7 +119,7 @@ C言語の \`#define MAX_ENEMY 100\` のようなマクロ定数は型情報が�
 // ⭕ C++98: const 定数（実行時確定でもOK）
 const int MaxPlayers = 4;
 
-// 🌟 C++11/14: constexpr（コンパイル時計算の定数・配列サイズに使える）
+// C++11/14: constexpr（コンパイル時計算の定数・配列サイズに使える）
 constexpr int ScreenWidth = 800;
 constexpr int ScreenHeight = 600;
 constexpr int TotalPixels = ScreenWidth * ScreenHeight; // コンパイル時に計算完了！
@@ -215,7 +215,7 @@ if (playerHp <= 0) {
     std::cout << "安全\\n";
 }
 
-// 🌟 C++17: 初期化付きif文（スコープをifブロック内だけに限定できて超安全！）
+// C++17: 初期化付きif文（スコープをifブロック内だけに限定できて超安全！）
 if (auto* enemy = findTarget(); enemy != nullptr) {
     enemy->takeDamage(10); // enemy はこの if ブロック内でのみ生存し、外に漏れない
 }
@@ -266,7 +266,7 @@ switch (state) {
         break;
 }
 
-// 🌟 C++17: 初期化付きswitch文
+// C++17: 初期化付きswitch文
 switch (auto status = getNetworkStatus(); status) {
     // status の有効範囲を switch 内に限定
 }
@@ -470,7 +470,7 @@ auto isHighHp = [threshold](const Enemy& e) {
     return e.hp >= threshold;
 };
 
-// 🌟 C++14: ジェネリックラムダ（引数に auto を使える！）
+// C++14: ジェネリックラムダ（引数に auto を使える！）
 auto printItem = [](const auto& item) {
     std::cout << item << "\\n";
 };
@@ -493,7 +493,7 @@ T myMax(T a, T b) {
 int maxInt = myMax<int>(10, 20);        // 型を明示指定: T = int
 double maxDbl = myMax(3.14, 2.71);      // 引数から自動型推論: T = double
 
-// 💡 これこそが、std::vector<int> や std::make_unique<Enemy>() の山括弧 <> の仕組み！
+// これこそが、std::vector<int> や std::make_unique<Enemy>() の山括弧 <> の仕組み！
 // クラスや関数に「型を外から注入する」ためのC++の根本機能です。
 \`\`\`
       `
@@ -538,7 +538,7 @@ class Player {
 // 1. private: 外部から直接書き換えさせない内部データ
 private:
     std::string name_;
-    // 🌟 C++11: メンバ内初期化（コンストラクタで書き忘れてもゴミ値が入らない！）
+    // C++11: メンバ内初期化（コンストラクタで書き忘れてもゴミ値が入らない！）
     int hp_{100};
     int maxHp_{100};
 
@@ -552,7 +552,7 @@ public:
     // デストラクタ 【C++11〜】: コンパイラ生成の標準動作であることを明示
     ~Player() = default;
 
-    // 🌟 C++11: コピー禁止の宣言（浅いコピーによる二重解放バグを完全封殺）
+    // C++11: コピー禁止の宣言（浅いコピーによる二重解放バグを完全封殺）
     Player(const Player&) = delete;
     Player& operator=(const Player&) = delete;
 
@@ -566,7 +566,7 @@ public:
     }
 };
 
-// 🌟 C++11: override 指定子（基底クラスの仮想関数を上書きしたことを明示）
+// C++11: override 指定子（基底クラスの仮想関数を上書きしたことを明示）
 class BaseEntity {
 public:
     virtual ~BaseEntity() = default;
@@ -631,7 +631,7 @@ void printLegacy(const std::string& s) {
     std::cout << s << "\\n";
 }
 
-// 🌟 現代標準: std::string_view 【C++17〜】
+// 現代標準: std::string_view 【C++17〜】
 // ポインタと長さ（16バイト程度）だけを保持し、コピーやメモリ確保が【絶対ゼロ】！
 void printModern(std::string_view sv) {
     std::cout << sv << "\\n";
@@ -685,7 +685,7 @@ class Weapon { /* ... */ };
 // ⭕ 現代標準: std::make_unique 【C++14〜】
 auto weapon = std::make_unique<Weapon>();
 
-// 💡 スコープを抜けた瞬間、デストラクタと delete が 100% 自動実行される！
+// スコープを抜けた瞬間、デストラクタと delete が 100% 自動実行される！
 
 // 所有権の移動（ムーブセマンティクス 【C++11〜】）
 // unique_ptr はコピー不可（= delete）。std::move でのみ所有権を譲渡できる

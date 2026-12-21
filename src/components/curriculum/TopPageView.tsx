@@ -282,11 +282,11 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
               ) : (
                 <button
                   type="button"
-                  onClick={() => onOpenGameModal ? onOpenGameModal('v2_classes', 'L2', 'クラス化とファイル分割') : onSelectChapter('chapter-classic-2-classes-and-files')}
+                  onClick={() => onSelectChapter('guide-cpp-syntax-reference')}
                   className="flex-1 py-3 px-5 rounded-xl bg-white hover:bg-sky-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-cyan-300 border-2 border-slate-300 dark:border-cyan-500/40 font-bold font-mono text-sm sm:text-base transition shadow-xs flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
                 >
-                  <Gamepad2 className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
-                  <span>まずゲームで遊ぶ</span>
+                  <BookOpen className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
+                  <span>逆引き文法リファレンス</span>
                 </button>
               )}
             </div>
@@ -314,7 +314,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
               </div>
             ) : (
               <div className="pt-1">
-                <span className="block text-xs font-mono font-bold text-slate-700 dark:text-slate-300 mb-1.5">目的別にすぐ飛び込む（全{ALL_CHAPTERS.length}編）：</span>
+                <span className="block text-xs font-mono font-bold text-slate-700 dark:text-slate-300 mb-1.5">目的別にすぐ飛び込む（全{ALL_CHAPTERS.length}章＋特集{SPECIAL_GUIDES.length}本）：</span>
                 <div className="flex flex-wrap gap-2 text-xs font-semibold">
                   <button
                     type="button"
@@ -1010,7 +1010,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
               <span>CURRICULUM DIRECTORY</span>
             </div>
             <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-sans">
-              カリキュラム全目次・キーワード検索（全{ALL_CHAPTERS.length}章）
+              カリキュラム全目次・キーワード検索（全{ALL_CHAPTERS.length}章＋特集{SPECIAL_GUIDES.length}本）
             </h2>
           </div>
 
@@ -1197,7 +1197,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                       return (
                         <a
                           key={`${activeTab}-${ch.id}-${ch.slug}`}
-                          href={`/${ch.slug}`}
+                          href={`/cpp/${ch.slug}/`}
                           onClick={(e) => {
                             e.preventDefault();
                             onSelectChapter(ch.slug);

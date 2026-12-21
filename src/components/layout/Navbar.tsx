@@ -101,133 +101,71 @@ export const Navbar: React.FC<NavbarProps> = ({
           </div>
         </div>
 
-        {/* 中央：章クイック切り替えボタン（デスクトップ） */}
+        {/* 中央：トラック別クイック導線（デスクトップ：横切れなし） */}
         <div
           ref={scrollContainerRef}
           onWheel={handleWheel}
-          className="hidden xl:flex items-center gap-1.5 bg-slate-100 dark:bg-slate-900/90 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 font-mono text-xs overflow-x-auto no-scrollbar min-w-0 flex-1 whitespace-nowrap select-none"
+          className="hidden xl:flex items-center gap-1.5 bg-slate-100 dark:bg-slate-900/90 p-1.5 rounded-2xl border border-slate-200 dark:border-slate-800 font-sans text-xs min-w-0 whitespace-nowrap select-none"
         >
           <button
             ref={currentChapterId === 0 ? activeItemRef : undefined}
             onClick={() => onSelectChapter('top')}
-            className={`px-2.5 py-1.5 rounded-xl transition-all flex items-center gap-1.5 flex-shrink-0 whitespace-nowrap cursor-pointer ${
+            className={`px-3 py-1.5 rounded-xl transition-all flex items-center gap-1.5 flex-shrink-0 whitespace-nowrap cursor-pointer font-bold ${
               currentChapterId === 0
-                ? 'bg-cyan-500 text-slate-950 font-bold shadow-md shadow-cyan-500/30'
-                : 'text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-slate-200 hover:bg-slate-200 dark:hover:bg-slate-800'
+                ? 'bg-cyan-500 text-slate-950 shadow-sm'
+                : 'text-slate-700 dark:text-slate-300 hover:text-slate-900 dark:hover:text-white hover:bg-slate-200 dark:hover:bg-slate-800'
             }`}
           >
             <span>TOP</span>
           </button>
 
-          {/* レガシーC++コースグループ */}
-          <div className="flex items-center gap-1 pl-1.5 border-l border-slate-300 dark:border-slate-800 flex-shrink-0">
-            <span className="text-xs text-amber-700 dark:text-amber-400/80 font-bold px-1 select-none flex-shrink-0 whitespace-nowrap">レガシー</span>
-            {CLASSIC_CHAPTERS.map((ch) => {
-              const isActive = ch.id === currentChapterId;
-              const code = (ch.courseChapterCode || `C${ch.id}`).replace(/^C/, 'L');
-              return (
-                <button
-                  key={ch.id}
-                  ref={isActive ? activeItemRef : undefined}
-                  onClick={() => onSelectChapter(ch.slug)}
-                  className={`px-2 py-1 rounded-lg transition-all flex items-center justify-center min-w-[32px] flex-shrink-0 whitespace-nowrap font-bold cursor-pointer ${
-                    isActive
-                      ? 'bg-amber-500 text-slate-950 shadow-md shadow-amber-500/30'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-amber-800 hover:bg-amber-100 dark:hover:text-amber-200 dark:hover:bg-slate-800'
-                  }`}
-                  title={ch.title}
-                >
-                  {code}
-                </button>
-              );
-            })}
-          </div>
+          <button
+            onClick={() => onSelectChapter(CLASSIC_CHAPTERS[0].slug)}
+            className={`px-3 py-1.5 rounded-xl transition-all flex-shrink-0 whitespace-nowrap font-bold cursor-pointer ${
+              CLASSIC_CHAPTERS.some((c) => c.id === currentChapterId)
+                ? 'bg-amber-500 text-slate-950 shadow-sm'
+                : 'text-slate-700 dark:text-slate-300 hover:text-amber-800 hover:bg-amber-100 dark:hover:bg-slate-800'
+            }`}
+            title="C++の基礎・設計 20章"
+          >
+            レガシー ({CLASSIC_CHAPTERS.length}章)
+          </button>
 
-          {/* モダンコースグループ */}
-          <div className="flex items-center gap-1 pl-1.5 border-l border-slate-300 dark:border-slate-800 flex-shrink-0">
-            <span className="text-xs text-cyan-700 dark:text-cyan-400/80 font-bold px-1 select-none flex-shrink-0 whitespace-nowrap">モダン</span>
-            {MODERN_CHAPTERS.map((ch) => {
-              const isActive = ch.id === currentChapterId;
-              const code = ch.courseChapterCode || `M${ch.id}`;
-              return (
-                <button
-                  key={ch.id}
-                  ref={isActive ? activeItemRef : undefined}
-                  onClick={() => onSelectChapter(ch.slug)}
-                  className={`px-2 py-1 rounded-lg transition-all flex items-center justify-center min-w-[32px] flex-shrink-0 whitespace-nowrap font-bold cursor-pointer ${
-                    isActive
-                      ? 'bg-cyan-500 text-slate-950 shadow-md shadow-cyan-500/30'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-cyan-800 hover:bg-cyan-100 dark:hover:text-cyan-200 dark:hover:bg-slate-800'
-                  }`}
-                  title={ch.title}
-                >
-                  {code}
-                </button>
-              );
-            })}
-          </div>
+          <button
+            onClick={() => onSelectChapter(MODERN_CHAPTERS[0].slug)}
+            className={`px-3 py-1.5 rounded-xl transition-all flex-shrink-0 whitespace-nowrap font-bold cursor-pointer ${
+              MODERN_CHAPTERS.some((c) => c.id === currentChapterId)
+                ? 'bg-cyan-500 text-slate-950 shadow-sm'
+                : 'text-slate-700 dark:text-slate-300 hover:text-cyan-800 hover:bg-cyan-100 dark:hover:bg-slate-800'
+            }`}
+            title="モダンC++ (C++11〜20) 14章"
+          >
+            モダンC++ ({MODERN_CHAPTERS.length}章)
+          </button>
 
-          {/* 読解演習トラックグループ */}
-          <div className="flex items-center gap-1 pl-1.5 border-l border-slate-300 dark:border-slate-800 flex-shrink-0">
-            <span className="text-xs text-purple-700 dark:text-purple-400/80 font-bold px-1 select-none flex-shrink-0 whitespace-nowrap">読解</span>
-            {READING_CHAPTERS.map((ch) => {
-              const isActive = ch.id === currentChapterId;
-              const code = ch.courseChapterCode || `R${ch.id}`;
-              return (
-                <button
-                  key={ch.id}
-                  ref={isActive ? activeItemRef : undefined}
-                  onClick={() => onSelectChapter(ch.slug)}
-                  className={`px-2 py-1 rounded-lg transition-all flex items-center justify-center min-w-[32px] flex-shrink-0 whitespace-nowrap font-bold cursor-pointer ${
-                    isActive
-                      ? 'bg-purple-500 text-slate-950 shadow-md shadow-purple-500/30'
-                      : 'text-slate-600 dark:text-slate-400 hover:text-purple-800 hover:bg-purple-100 dark:hover:text-purple-200 dark:hover:bg-slate-800'
-                  }`}
-                  title={ch.title}
-                >
-                  {code}
-                </button>
-              );
-            })}
-          </div>
+          <button
+            onClick={() => onSelectChapter(READING_CHAPTERS[0].slug)}
+            className={`px-3 py-1.5 rounded-xl transition-all flex-shrink-0 whitespace-nowrap font-bold cursor-pointer ${
+              READING_CHAPTERS.some((c) => c.id === currentChapterId)
+                ? 'bg-purple-500 text-white shadow-sm'
+                : 'text-slate-700 dark:text-slate-300 hover:text-purple-800 hover:bg-purple-100 dark:hover:bg-slate-800'
+            }`}
+            title="現場コード読解 10ステップ"
+          >
+            コード読解 ({READING_CHAPTERS.length}章)
+          </button>
 
-          {/* 特集・品質保証グループ */}
-          <div className="flex items-center gap-1 pl-1.5 border-l border-slate-300 dark:border-slate-800 flex-shrink-0">
-            <span className="text-xs text-emerald-700 dark:text-emerald-400/80 font-bold px-1 select-none flex-shrink-0 whitespace-nowrap">特集</span>
-            {SPECIAL_GUIDES.map((guide) => {
-              const isActive = guide.id === currentChapterId;
-              const isColumn = guide.category === 'column';
-              const guideShortNames: Record<string, string> = {
-                'guide-cpp-syntax-reference': '文法',
-                'guide-googletest-tdd': 'TDD',
-                'guide-code-reading': '読解術',
-                'column-design-patterns': 'DP',
-                'guide-uml-design': 'UML',
-                'column-why-cpp-is-great': '魅力',
-                'column-why-cpp-is-hard': '思想',
-                'guide-environment-setup': '環境',
-              };
-              return (
-                <button
-                  key={guide.id}
-                  ref={isActive ? activeItemRef : undefined}
-                  onClick={() => onSelectChapter(guide.slug)}
-                  className={`px-2.5 py-1 rounded-lg transition-all flex items-center justify-center flex-shrink-0 whitespace-nowrap text-xs font-sans font-bold cursor-pointer ${
-                    isActive
-                      ? isColumn
-                        ? 'bg-purple-600 text-white shadow-md shadow-purple-500/30'
-                        : 'bg-emerald-500 text-slate-950 shadow-md shadow-emerald-500/30'
-                      : isColumn
-                        ? 'text-slate-600 dark:text-slate-400 hover:text-purple-800 hover:bg-purple-100 dark:hover:text-purple-200 dark:hover:bg-slate-800'
-                        : 'text-slate-600 dark:text-slate-400 hover:text-emerald-800 hover:bg-emerald-100 dark:hover:text-emerald-200 dark:hover:bg-slate-800'
-                  }`}
-                  title={guide.title}
-                >
-                  {guideShortNames[guide.slug] || guide.badge}
-                </button>
-              );
-            })}
-          </div>
+          <button
+            onClick={() => onSelectChapter('guide-cpp-syntax-reference')}
+            className={`px-3 py-1.5 rounded-xl transition-all flex-shrink-0 whitespace-nowrap font-bold cursor-pointer ${
+              SPECIAL_GUIDES.some((g) => g.id === currentChapterId)
+                ? 'bg-emerald-500 text-slate-950 shadow-sm'
+                : 'text-slate-700 dark:text-slate-300 hover:text-emerald-800 hover:bg-emerald-100 dark:hover:bg-slate-800'
+            }`}
+            title="C++文法チートシート・GoogleTest TDD・UML特集"
+          >
+            文法・特集 ({SPECIAL_GUIDES.length}本)
+          </button>
         </div>
 
         {/* 右側：テーマ切替 ＆ コード実行ラボ ＆ 音声切替 ＆ ソースコードダウンロード & ガイド */}
@@ -268,13 +206,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           {onOpenGameModal && (
             <button
               onClick={onOpenGameModal}
-              className="flex items-center justify-center gap-1.5 p-2 min-w-[36px] min-h-[36px] sm:min-w-[40px] sm:min-h-[40px] sm:px-3 sm:py-2 rounded-xl bg-gradient-to-r from-emerald-500/15 via-teal-500/15 to-cyan-500/15 hover:from-emerald-500/25 hover:via-teal-500/25 hover:to-cyan-500/25 text-emerald-800 dark:text-emerald-300 border border-emerald-500/40 dark:border-emerald-500/50 text-xs sm:text-sm font-mono font-bold transition shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
+              className="flex items-center justify-center gap-1 px-2 py-1.5 min-h-[34px] sm:min-h-[40px] sm:px-3 sm:py-2 rounded-xl bg-gradient-to-r from-emerald-500/15 via-teal-500/15 to-cyan-500/15 hover:from-emerald-500/25 hover:via-teal-500/25 hover:to-cyan-500/25 text-emerald-800 dark:text-emerald-300 border border-emerald-500/40 dark:border-emerald-500/50 text-[11px] sm:text-sm font-mono font-bold transition shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
               title="ブラウザでインベーダー風ゲーム（Webエミュレータ）を起動して遊ぶ"
               aria-label="ゲームを起動"
             >
-              <Gamepad2 className="w-4 h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
+              <Gamepad2 className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-emerald-600 dark:text-emerald-400 shrink-0" />
               <span className="hidden 2xl:inline">ゲーム起動</span>
-              <span className="hidden sm:inline 2xl:hidden">ゲーム</span>
+              <span className="inline 2xl:hidden">ゲーム</span>
             </button>
           )}
 
@@ -282,13 +220,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           {onOpenPlaygroundModal && (
             <button
               onClick={onOpenPlaygroundModal}
-              className="flex items-center justify-center gap-1.5 p-2 min-w-[36px] min-h-[36px] sm:min-w-[40px] sm:min-h-[40px] sm:px-3 sm:py-2 rounded-xl bg-gradient-to-r from-cyan-500/15 to-blue-500/15 hover:from-cyan-500/25 hover:to-blue-500/25 text-cyan-800 dark:text-cyan-300 border border-cyan-500/40 text-xs sm:text-sm font-mono font-bold transition shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
+              className="flex items-center justify-center gap-1 px-2 py-1.5 min-h-[34px] sm:min-h-[40px] sm:px-3 sm:py-2 rounded-xl bg-gradient-to-r from-cyan-500/15 to-blue-500/15 hover:from-cyan-500/25 hover:to-blue-500/25 text-cyan-800 dark:text-cyan-300 border border-cyan-500/40 text-[11px] sm:text-sm font-mono font-bold transition shadow-sm active:scale-95 cursor-pointer whitespace-nowrap"
               title="ブラウザでC++コードを書いて即時実行する"
               aria-label="コード実行ラボを開く"
             >
-              <Play className="w-4 h-4 sm:w-3.5 sm:h-3.5 fill-current text-cyan-600 dark:text-cyan-400 shrink-0" />
+              <Play className="w-3.5 h-3.5 fill-current text-cyan-600 dark:text-cyan-400 shrink-0" />
               <span className="hidden 2xl:inline">コード実行ラボ</span>
-              <span className="hidden sm:inline 2xl:hidden">実行</span>
+              <span className="inline 2xl:hidden">実行</span>
             </button>
           )}
 

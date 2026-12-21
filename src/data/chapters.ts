@@ -162,6 +162,10 @@ export const UPCOMING_CHAPTERS: FutureChapterPreview[] = [];
 // 旧URLスラグから新URLスラグへのリダイレクトマッピング（後方互換性担保）
 export const SLUG_REDIRECT_MAP: Record<string, string> = {
   // Classic
+  'chapter-1': 'chapter-classic-1-spaghetti-code',
+  'chapter-2': 'chapter-classic-2-classes-and-files',
+  'chapter-3': 'chapter-classic-3-dynamic-lifecycle',
+  'chapter-4': 'chapter-classic-4-inheritance-polymorphism',
   'chapter-1-spaghetti-code': 'chapter-classic-1-spaghetti-code',
   'chapter-1-spaghetti-to-oop': 'chapter-classic-1-spaghetti-code',
   'chapter-2-classes-and-files': 'chapter-classic-2-classes-and-files',
@@ -183,6 +187,8 @@ export const SLUG_REDIRECT_MAP: Record<string, string> = {
   'chapter-12-game-engine-architecture': 'chapter-classic-12-game-engine-architecture',
 
   // Modern
+  'chapter-modern-1': 'chapter-modern-1-smart-pointers-raii',
+  'guide-cpp-syntax': 'guide-cpp-syntax-reference',
   'chapter-5-smart-pointers-raii': 'chapter-modern-1-smart-pointers-raii',
   'chapter-5': 'chapter-modern-1-smart-pointers-raii',
   'chapter-17-modern-cpp-migration': 'chapter-modern-1-smart-pointers-raii',
