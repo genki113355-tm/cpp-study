@@ -15,7 +15,17 @@ export const NewsletterSection: React.FC = () => {
   const [activeTab, setActiveTab] = useState<'books' | 'services'>('books');
 
   return (
-    <section className="mt-4 pt-6 border-t border-slate-200/80 dark:border-slate-800 space-y-4">
+    <details className="mt-6 rounded-2xl border border-slate-200/90 dark:border-slate-800 bg-white/80 dark:bg-slate-900/50 px-4 py-3 shadow-2xs group">
+      <summary className="cursor-pointer list-none select-none flex items-center justify-between gap-2">
+        <div className="flex items-center gap-2 min-w-0">
+          <HelpCircle className="w-4 h-4 text-cyan-600 dark:text-cyan-400 shrink-0" />
+          <span className="text-xs sm:text-sm font-bold text-slate-700 dark:text-slate-200 truncate">
+            学習補助サポート ＆ 推奨 C++ 技術書・学習ツールを見る（PR）
+          </span>
+        </div>
+        <span className="text-xs font-bold text-cyan-700 dark:text-cyan-300 bg-cyan-50 dark:bg-cyan-900/40 px-2.5 py-1 rounded-lg border border-cyan-200 dark:border-cyan-700 shrink-0">開く ▼</span>
+      </summary>
+    <section className="mt-4 pt-4 border-t border-slate-200/80 dark:border-slate-800 space-y-4">
       {/* セクションタイトル */}
       <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 pb-2 border-b border-slate-200 dark:border-slate-800">
         <div>
@@ -133,5 +143,6 @@ export const NewsletterSection: React.FC = () => {
         </div>
       )}
     </section>
+    </details>
   );
 };

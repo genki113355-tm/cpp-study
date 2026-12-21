@@ -29,7 +29,6 @@ import {
 } from '../../data/chapters';
 import { Chapter } from '../../types/curriculum';
 import { getChapterMeta } from '../../data/chapterMetadata';
-import { AffiliatePromoBanner } from '../affiliate/AffiliatePromoBanner';
 import { NewsletterSection } from '../common/NewsletterSection';
 import { GameEvolutionRoadmap } from './GameEvolutionRoadmap';
 import { getAssetUrl } from '../../utils/assetPath';
@@ -1262,10 +1261,9 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
         )}
       </section>
 
-      {/* 5. 学習サポート（推奨書籍） ＆ コンパクトPR */}
+      {/* 5. 学習サポート（推奨書籍）折りたたみ */}
       <div className="space-y-4">
         <NewsletterSection />
-        <AffiliatePromoBanner defaultCategory="school" limit={2} showTabs={true} defaultExpanded={false} />
       </div>
     </div>
   );
