@@ -87,7 +87,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className="flex flex-col justify-center min-w-0">
               <div className="flex items-center gap-1.5 whitespace-nowrap leading-tight">
                 <span className="font-extrabold text-sm sm:text-base lg:text-lg text-slate-900 dark:text-white tracking-tight whitespace-nowrap">
-                  シロクマC++ラボ
+                  <span className="sm:hidden">C++ラボ</span>
+                  <span className="hidden sm:inline">シロクマC++ラボ</span>
                 </span>
                 <span className="hidden sm:inline-block text-xs uppercase font-mono px-1.5 py-0.5 rounded bg-cyan-100 dark:bg-cyan-950 text-cyan-800 dark:text-cyan-400 border border-cyan-300 dark:border-cyan-500/30 font-bold leading-none flex-shrink-0">
                   Lab

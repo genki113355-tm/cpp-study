@@ -4,7 +4,6 @@ import { Navbar } from './components/layout/Navbar';
 import { Sidebar } from './components/layout/Sidebar';
 import { Footer } from './components/layout/Footer';
 import { ArcticBackground } from './components/layout/ArcticBackground';
-import { SideAffiliateRail } from './components/affiliate/SideAffiliateRail';
 import { useSEO } from './hooks/useSEO';
 import { loadCompletedChapters, saveCompletedChapters } from './utils/progressManager';
 import { ThemeProvider } from './context/ThemeContext';
@@ -286,9 +285,6 @@ const AppContent: React.FC = () => {
               )}
             </React.Suspense>
           </main>
-
-          {/* サイト右端の縦長スポンサー枠 (xl以上は右端sticky、未満はページ下部) */}
-          <SideAffiliateRail />
         </div>
       </div>
 
