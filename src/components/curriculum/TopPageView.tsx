@@ -215,48 +215,49 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
   const readingCompleted = READING_CHAPTERS.filter((c) => completedChapters.includes(c.id)).length;
 
   return (
-    <div className="w-full max-w-6xl mx-auto py-5 sm:py-8 px-2 sm:px-4 space-y-8 sm:space-y-10">
-      {/* 1. ヒーローセクション（シンプル＆余白のあるファーストビュー） */}
-      <section className="relative rounded-2xl sm:rounded-3xl border border-cyan-500/30 bg-gradient-to-b from-white/95 via-sky-50/70 to-white/90 dark:bg-gradient-to-b dark:from-slate-900/90 dark:via-[#070b14] dark:to-[#040810] p-4 sm:p-8 lg:p-10 shadow-xl overflow-hidden">
-        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-8 lg:gap-10 items-center">
-          {/* 左側：キャッチコピー・解説・CTA */}
-          <div className="lg:col-span-7 space-y-3.5 sm:space-y-5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 sm:px-3.5 sm:py-1.5 rounded-full bg-cyan-100 dark:bg-cyan-950/80 border border-cyan-400/50 text-cyan-900 dark:text-cyan-300 font-mono text-xs sm:text-sm font-semibold">
-              <Sparkles className="w-3.5 h-3.5 sm:w-4 sm:h-4 text-cyan-600 dark:text-cyan-400 shrink-0" />
-              <span>ゲーム開発で学ぶ C++ 設計メディア</span>
+    <div className="w-full max-w-6xl mx-auto py-3 sm:py-6 px-2 sm:px-4 space-y-6 sm:space-y-8">
+      {/* 1. ヒーローセクション（価値提案ファースト＆目的別即断導線） */}
+      <section className="relative rounded-2xl sm:rounded-3xl border border-cyan-500/30 bg-gradient-to-b from-white/95 via-sky-50/70 to-white/90 dark:bg-gradient-to-b dark:from-slate-900/90 dark:via-[#070b14] dark:to-[#040810] p-4 sm:p-7 lg:p-8 shadow-xl overflow-hidden">
+        <div className="relative z-10 grid grid-cols-1 lg:grid-cols-12 gap-5 sm:gap-7 items-center">
+          {/* 左側：価値提案H1・解説・CTA・コース分岐 */}
+          <div className="lg:col-span-7 space-y-3 sm:space-y-4">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-cyan-100 dark:bg-cyan-950/80 border border-cyan-400/50 text-cyan-900 dark:text-cyan-300 font-mono text-xs font-bold">
+              <Sparkles className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400 shrink-0" />
+              <span>シロクマC++ラボ • ゲーム開発で学ぶ C++03 ➔ C++17 / 20</span>
             </div>
 
-            <h1 className="text-2xl sm:text-5xl font-black tracking-tight text-slate-900 dark:text-white font-sans leading-tight flex items-center gap-3 sm:gap-4 flex-wrap">
-              <span className="w-11 h-11 sm:w-16 sm:h-16 rounded-full border-2 border-cyan-500 bg-white dark:bg-slate-900 shadow-md shrink-0 inline-flex items-center justify-center overflow-hidden">
+            <div className="flex items-center gap-3">
+              <span className="w-11 h-11 sm:w-14 sm:h-14 rounded-full border-2 border-cyan-500 bg-white dark:bg-slate-900 shadow-md shrink-0 inline-flex items-center justify-center overflow-hidden">
                 <img
                   src={getAssetUrl('/images/characters/shirokuma_sensei.webp')}
                   alt="シロクマ先生"
-                  width={64}
-                  height={64}
+                  width={56}
+                  height={56}
                   loading="eager"
                   decoding="sync"
                   className="w-full h-full object-cover"
                 />
               </span>
-              <span>シロクマC++ラボ</span>
-            </h1>
+              <h1
+                className="text-xl sm:text-3xl lg:text-[34px] font-black tracking-tight text-slate-900 dark:text-white font-sans leading-[1.22]"
+                style={{ wordBreak: 'auto-phrase' }}
+              >
+                動くだけのコードから、<span className="text-cyan-700 dark:text-cyan-300">一生モノの C++ 設計力</span>へ。
+              </h1>
+            </div>
 
-            <p className="text-base sm:text-2xl font-bold text-transparent bg-clip-text bg-gradient-to-r from-amber-700 via-cyan-700 to-emerald-700 dark:from-amber-300 dark:via-cyan-300 dark:to-emerald-300 leading-snug">
-              動くだけのコードから、現場で生き抜く「一生モノの設計力」へ。
+            <p className="text-xs sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed font-sans">
+              ブラウザ上で遊べるシューティングゲームを題材に、生ポインタのスパゲティコードからクラス化・RAII・スマートポインタ・ECS・最新C++20まで「なぜその設計が必要か」を体感習得します。
             </p>
 
-            <p className="text-sm sm:text-lg text-slate-700 dark:text-slate-300 leading-relaxed font-sans">
-              ブラウザで遊べるシューティングゲームを題材に、500行のC言語スパゲティからクラス化・RAII・ECS・最新C++20まで、「なぜその設計が必要か」を体感習得します。
-            </p>
-
-            {/* CTAボタン */}
-            <div className="pt-1 sm:pt-2 flex flex-col sm:flex-row gap-2.5 sm:gap-3.5">
+            {/* メインCTAボタン */}
+            <div className="pt-0.5 flex flex-col sm:flex-row gap-2.5">
               <button
                 type="button"
                 onClick={() => onSelectChapter(ALL_CHAPTERS[0].slug)}
-                className="flex-1 py-3.5 sm:py-4 px-5 sm:px-6 rounded-2xl bg-gradient-to-r from-cyan-400 via-sky-400 to-blue-500 hover:from-cyan-300 hover:via-sky-300 hover:to-blue-400 text-slate-950 font-black font-mono text-sm sm:text-base transition-all shadow-lg shadow-cyan-500/30 flex items-center justify-center gap-2.5 active:scale-95 cursor-pointer border border-cyan-200/50"
+                className="flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-black font-mono text-sm sm:text-base transition-all shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
               >
-                <Play className="w-4 h-4 sm:w-5 sm:h-5 fill-slate-950" />
+                <Play className="w-4 h-4 fill-white" />
                 <span>第1章から学ぶ（無料）</span>
               </button>
 
@@ -264,16 +265,16 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                 <button
                   type="button"
                   onClick={onOpenMilestoneModal}
-                  className="flex-1 py-3.5 sm:py-4 px-5 sm:px-6 rounded-2xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-black font-mono text-sm sm:text-base transition shadow-lg flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
+                  className="flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-amber-500 to-yellow-400 hover:from-amber-400 hover:to-yellow-300 text-slate-950 font-black font-mono text-sm sm:text-base transition shadow-lg flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
                 >
-                  <Trophy className="w-5 h-5 text-slate-950" />
+                  <Trophy className="w-4 h-4 text-slate-950" />
                   <span>修了証を確認する</span>
                 </button>
               ) : hasProgress ? (
                 <button
                   type="button"
                   onClick={() => onSelectChapter(nextUncompletedChapter.slug)}
-                  className="flex-1 py-3.5 sm:py-4 px-5 sm:px-6 rounded-2xl bg-white hover:bg-sky-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-cyan-800 dark:text-cyan-300 border-2 border-sky-300 dark:border-cyan-500/40 font-bold font-mono text-sm sm:text-base transition shadow-md flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
+                  className="flex-1 py-3 px-5 rounded-xl bg-white hover:bg-sky-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-cyan-800 dark:text-cyan-300 border-2 border-sky-300 dark:border-cyan-500/40 font-bold font-mono text-sm sm:text-base transition shadow-sm flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
                 >
                   <Play className="w-4 h-4 fill-current" />
                   <span>続きから学ぶ</span>
@@ -282,18 +283,18 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                 <button
                   type="button"
                   onClick={() => onOpenGameModal ? onOpenGameModal('v2_classes', 'L2', 'クラス化とファイル分割') : onSelectChapter('chapter-classic-2-classes-and-files')}
-                  className="flex-1 py-3.5 sm:py-4 px-5 sm:px-6 rounded-2xl bg-white hover:bg-sky-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-cyan-300 border-2 border-slate-300 dark:border-cyan-500/40 font-bold font-mono text-sm sm:text-base transition shadow-sm flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
+                  className="flex-1 py-3 px-5 rounded-xl bg-white hover:bg-sky-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-cyan-300 border-2 border-slate-300 dark:border-cyan-500/40 font-bold font-mono text-sm sm:text-base transition shadow-xs flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
                 >
-                  <Gamepad2 className="w-4 h-4 sm:w-5 sm:h-5 text-cyan-600 dark:text-cyan-400" />
+                  <Gamepad2 className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
                   <span>まずゲームで遊ぶ</span>
                 </button>
               )}
             </div>
 
-            {/* 学習進捗バー（コンパクト1行） */}
-            {onOpenMilestoneModal && (
-              <div className="pt-2 flex flex-col sm:flex-row items-stretch sm:items-center gap-3">
-                <div className="py-2.5 px-4 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-sm flex-1 flex items-center justify-between gap-3 text-sm font-mono">
+            {/* 進捗あり：進捗バー / 初見(0%)：3トラック＋チートシート直行バー */}
+            {hasProgress && onOpenMilestoneModal ? (
+              <div className="pt-1 flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5">
+                <div className="py-2 px-3.5 rounded-xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 shadow-xs flex-1 flex items-center justify-between gap-2 text-xs sm:text-sm font-mono">
                   <span className="text-slate-700 dark:text-slate-300">
                     学習進捗：<strong className="text-cyan-800 dark:text-cyan-300">{completedChapters.length} / {ALL_CHAPTERS.length} 章完了</strong>
                   </span>
@@ -305,11 +306,38 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                 <button
                   type="button"
                   onClick={onOpenMilestoneModal}
-                  className="py-2.5 px-4 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-500/40 text-amber-900 dark:text-amber-300 font-bold font-mono text-sm transition flex items-center justify-center gap-2 shadow-sm active:scale-95 cursor-pointer shrink-0"
+                  className="py-2 px-3.5 rounded-xl bg-amber-50 hover:bg-amber-100 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-500/40 text-amber-900 dark:text-amber-300 font-bold font-mono text-xs sm:text-sm transition flex items-center justify-center gap-1.5 shadow-xs active:scale-95 cursor-pointer shrink-0"
                 >
                   <Trophy className="w-4 h-4 text-amber-600 dark:text-amber-400" />
-                  <span>修了証・進捗管理</span>
+                  <span>修了証・進捗</span>
                 </button>
+              </div>
+            ) : (
+              <div className="pt-1">
+                <span className="block text-xs font-mono font-bold text-slate-700 dark:text-slate-300 mb-1.5">目的別にすぐ飛び込む（全{ALL_CHAPTERS.length}編）：</span>
+                <div className="flex flex-wrap gap-2 text-xs font-semibold">
+                  <button
+                    type="button"
+                    onClick={() => onSelectChapter('chapter-modern-1-smart-pointers-raii')}
+                    className="px-3 py-1.5 rounded-lg bg-cyan-50 hover:bg-cyan-100 dark:bg-cyan-950/60 dark:hover:bg-cyan-900 text-cyan-950 dark:text-cyan-200 border border-cyan-300 dark:border-cyan-500/40 transition cursor-pointer shadow-2xs"
+                  >
+                    M1: モダンC++/スマートポインタ ➔
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onSelectChapter('reading-step-1')}
+                    className="px-3 py-1.5 rounded-lg bg-white hover:bg-purple-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-purple-400 transition cursor-pointer shadow-2xs"
+                  >
+                    R1: 現場コード読解 ➔
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => onSelectChapter('guide-cpp-syntax-reference')}
+                    className="px-3 py-1.5 rounded-lg bg-white hover:bg-emerald-50 dark:bg-slate-900 dark:hover:bg-slate-800 text-slate-800 dark:text-slate-200 border border-slate-300 dark:border-slate-700 hover:border-emerald-400 transition cursor-pointer shadow-2xs"
+                  >
+                    G2: 文法チートシート ➔
+                  </button>
+                </div>
               </div>
             )}
           </div>
@@ -318,10 +346,10 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
           <div className="lg:col-span-5 flex flex-col items-center justify-center">
             <div
               onClick={() => onOpenGameModal && onOpenGameModal('v2_classes', 'L2', 'クラス化とファイル分割')}
-              className="w-full max-w-md lg:max-w-none rounded-3xl border-2 border-cyan-400 shadow-xl overflow-hidden relative group bg-white dark:bg-slate-950/90 cursor-pointer"
+              className="w-full max-w-md lg:max-w-none rounded-2xl sm:rounded-3xl border-2 border-cyan-400 shadow-xl overflow-hidden relative group bg-white dark:bg-slate-950/90 cursor-pointer"
               title="クリックしてゲームエミュレータを起動！"
             >
-              <div className="aspect-[16/10] sm:aspect-[4/3] w-full overflow-hidden bg-slate-900 relative flex items-center justify-center">
+              <div className="aspect-[16/9] sm:aspect-[4/3] w-full overflow-hidden bg-slate-900 relative flex items-center justify-center">
                 <img
                   src={getAssetUrl('/images/shirokuma_chibi_game_lab.webp')}
                   alt="シロクマ先生とペンギン生徒がレトロゲーム開発に熱中するC++ラボ"
