@@ -254,7 +254,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
               <button
                 type="button"
                 onClick={() => onSelectChapter(ALL_CHAPTERS[0].slug)}
-                className="flex-1 py-3 px-5 rounded-xl bg-gradient-to-r from-cyan-500 via-sky-500 to-blue-600 hover:from-cyan-400 hover:to-blue-500 text-white font-black font-mono text-sm sm:text-base transition-all shadow-lg shadow-cyan-500/25 flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
+                className="flex-1 py-3 px-5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold font-mono text-sm sm:text-base transition-all shadow-sm flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
               >
                 <Play className="w-4 h-4 fill-white" />
                 <span>第1章から学ぶ（無料）</span>
@@ -414,7 +414,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
           </a>
 
           <div className="lg:col-span-7 space-y-3.5">
-            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-rose-500/15 border border-rose-400/40 text-rose-200 font-mono text-xs font-bold">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-sky-500/15 border border-sky-400/40 text-sky-300 font-mono text-xs font-bold">
               <span>YOUTUBE ずんだもん解説動画連動 • チャプター付き</span>
             </div>
             <h2 className="text-xl sm:text-2xl font-black text-white leading-snug">
@@ -435,7 +435,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                 href="https://youtu.be/wCk7bgxBAis"
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-gradient-to-r from-rose-500 to-pink-500 hover:from-rose-400 hover:to-pink-400 text-white font-black text-sm shadow-lg transition-all"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-xl bg-sky-600 hover:bg-sky-500 text-white font-bold text-sm shadow-sm transition-all"
               >
                 <span>▶ YouTube で視聴する</span>
                 <span>↗</span>
@@ -670,10 +670,10 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           {/* トラック 1: クラシック基礎編 */}
-          <div className="rounded-3xl border border-amber-200 dark:border-amber-500/30 bg-white/95 dark:bg-slate-900 p-6 sm:p-8 flex flex-col justify-between space-y-5 shadow-md hover:border-amber-400 transition-all">
+          <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900 p-6 sm:p-8 flex flex-col justify-between space-y-5 shadow-sm hover:border-sky-400 transition-all">
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <span className="text-xs sm:text-sm font-mono font-bold px-3 py-1 rounded-full bg-amber-100 text-amber-900 border border-amber-300 dark:bg-amber-950 dark:text-amber-300 dark:border-amber-500/40">
+                <span className="text-xs sm:text-sm font-mono font-bold px-3 py-1 rounded-full bg-sky-50 text-sky-800 border border-sky-200 dark:bg-sky-950 dark:text-sky-300 dark:border-sky-500/40">
                   全{CLASSIC_CHAPTERS.length}章（L1〜L{CLASSIC_CHAPTERS.length}）
                 </span>
                 <span className="text-xs sm:text-sm font-mono text-slate-600 dark:text-slate-400">
@@ -685,7 +685,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                 <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white font-sans">
                   クラシックC++現場実務編
                 </h3>
-                <p className="text-xs sm:text-sm font-mono text-amber-800 dark:text-amber-400 font-bold mt-1">
+                <p className="text-xs sm:text-sm font-mono text-sky-700 dark:text-sky-400 font-bold mt-1">
                   C言語・C++03 / 組込み・制約環境の設計原理
                 </p>
               </div>
@@ -699,7 +699,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
               <a
                 href="/cpp/chapter-classic-1-spaghetti-code/"
                 onClick={(e) => { e.preventDefault(); onSelectChapter('chapter-classic-1-spaghetti-code'); }}
-                className="flex-1 py-3.5 px-4 rounded-xl bg-amber-500 hover:bg-amber-400 text-slate-950 font-bold font-mono text-sm text-center transition flex items-center justify-center gap-2 shadow-md cursor-pointer no-underline"
+                className="flex-1 py-3.5 px-4 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold font-mono text-sm text-center transition flex items-center justify-center gap-2 shadow-sm cursor-pointer no-underline"
               >
                 <span>第1章（L1）から開始</span>
                 <ArrowRight className="w-4 h-4" />
@@ -718,10 +718,10 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
           </div>
 
           {/* トラック 2: モダン実践編 */}
-          <div className="rounded-3xl border border-sky-200 dark:border-cyan-500/30 bg-white/95 dark:bg-slate-900 p-6 sm:p-8 flex flex-col justify-between space-y-5 shadow-md hover:border-cyan-400 transition-all">
+          <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900 p-6 sm:p-8 flex flex-col justify-between space-y-5 shadow-sm hover:border-sky-400 transition-all">
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <span className="text-xs sm:text-sm font-mono font-bold px-3 py-1 rounded-full bg-cyan-100 text-cyan-900 border border-cyan-300 dark:bg-cyan-950 dark:text-cyan-300 dark:border-cyan-500/40">
+                <span className="text-xs sm:text-sm font-mono font-bold px-3 py-1 rounded-full bg-sky-50 text-sky-800 border border-sky-200 dark:bg-sky-950 dark:text-sky-300 dark:border-sky-500/40">
                   全{MODERN_CHAPTERS.length}章（M1〜M{MODERN_CHAPTERS.length}）
                 </span>
                 <span className="text-xs sm:text-sm font-mono text-slate-600 dark:text-slate-400">
@@ -747,7 +747,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
               <a
                 href="/cpp/chapter-modern-1-smart-pointers-raii/"
                 onClick={(e) => { e.preventDefault(); onSelectChapter('chapter-modern-1-smart-pointers-raii'); }}
-                className="flex-1 py-3.5 px-4 rounded-xl bg-cyan-500 hover:bg-cyan-400 text-slate-950 font-bold font-mono text-sm text-center transition flex items-center justify-center gap-2 shadow-md cursor-pointer no-underline"
+                className="flex-1 py-3.5 px-4 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold font-mono text-sm text-center transition flex items-center justify-center gap-2 shadow-sm cursor-pointer no-underline"
               >
                 <span>モダン第1章（M1）へ</span>
                 <ArrowRight className="w-4 h-4" />
@@ -766,10 +766,10 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
           </div>
 
           {/* トラック 3: コード読解演習 */}
-          <div className="rounded-3xl border border-purple-200 dark:border-purple-500/30 bg-white/95 dark:bg-slate-900 p-6 sm:p-8 flex flex-col justify-between space-y-5 shadow-md hover:border-purple-400 transition-all">
+          <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900 p-6 sm:p-8 flex flex-col justify-between space-y-5 shadow-sm hover:border-sky-400 transition-all">
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <span className="text-xs sm:text-sm font-mono font-bold px-3 py-1 rounded-full bg-purple-100 text-purple-900 border border-purple-300 dark:bg-purple-950 dark:text-purple-300 dark:border-purple-500/40">
+                <span className="text-xs sm:text-sm font-mono font-bold px-3 py-1 rounded-full bg-sky-50 text-sky-800 border border-sky-200 dark:bg-sky-950 dark:text-sky-300 dark:border-sky-500/40">
                   全{READING_CHAPTERS.length}ステップ（R1〜R{READING_CHAPTERS.length}）
                 </span>
                 <span className="text-xs sm:text-sm font-mono text-slate-600 dark:text-slate-400">
@@ -781,7 +781,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                 <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white font-sans">
                   コード読解・現場鑑識演習
                 </h3>
-                <p className="text-xs sm:text-sm font-mono text-purple-800 dark:text-purple-400 font-bold mt-1">
+                <p className="text-xs sm:text-sm font-mono text-sky-700 dark:text-sky-400 font-bold mt-1">
                   実務即戦力・OSS解読・競合＆メモリ破壊捜査
                 </p>
               </div>
@@ -795,7 +795,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
               <a
                 href="/cpp/reading-step-1/"
                 onClick={(e) => { e.preventDefault(); onSelectChapter('reading-step-1'); }}
-                className="flex-1 py-3.5 px-4 rounded-xl bg-purple-500 hover:bg-purple-400 text-white font-bold font-mono text-sm text-center transition flex items-center justify-center gap-2 shadow-md cursor-pointer no-underline"
+                className="flex-1 py-3.5 px-4 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold font-mono text-sm text-center transition flex items-center justify-center gap-2 shadow-sm cursor-pointer no-underline"
               >
                 <span>読解Step 1（R1）へ</span>
                 <ArrowRight className="w-4 h-4" />
@@ -814,10 +814,10 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
           </div>
 
           {/* トラック 4: 現場特集・チートシート */}
-          <div className="rounded-3xl border border-emerald-200 dark:border-emerald-500/30 bg-white/95 dark:bg-slate-900 p-6 sm:p-8 flex flex-col justify-between space-y-5 shadow-md hover:border-emerald-400 transition-all">
+          <div className="rounded-3xl border border-slate-200 dark:border-slate-800 bg-white/95 dark:bg-slate-900 p-6 sm:p-8 flex flex-col justify-between space-y-5 shadow-sm hover:border-sky-400 transition-all">
             <div className="space-y-4">
               <div className="flex items-center justify-between gap-2 flex-wrap">
-                <span className="text-xs sm:text-sm font-mono font-bold px-3 py-1 rounded-full bg-emerald-100 text-emerald-900 border border-emerald-300 dark:bg-emerald-950 dark:text-emerald-300 dark:border-emerald-500/40">
+                <span className="text-xs sm:text-sm font-mono font-bold px-3 py-1 rounded-full bg-sky-50 text-sky-800 border border-sky-200 dark:bg-sky-950 dark:text-sky-300 dark:border-sky-500/40">
                   全{SPECIAL_GUIDES.length}本（ガイド・コラム）
                 </span>
                 <span className="text-xs sm:text-sm font-mono text-slate-600 dark:text-slate-400">
@@ -829,7 +829,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                 <h3 className="text-xl sm:text-2xl font-black text-slate-900 dark:text-white font-sans">
                   現場特集・実践チートシート
                 </h3>
-                <p className="text-xs sm:text-sm font-mono text-emerald-800 dark:text-emerald-400 font-bold mt-1">
+                <p className="text-xs sm:text-sm font-mono text-sky-700 dark:text-sky-400 font-bold mt-1">
                   文法逆引き・GoogleTest TDD・UML設計・言語思想
                 </p>
               </div>
@@ -843,7 +843,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
               <a
                 href="/cpp/guide-cpp-syntax-reference/"
                 onClick={(e) => { e.preventDefault(); onSelectChapter('guide-cpp-syntax-reference'); }}
-                className="flex-1 py-3.5 px-4 rounded-xl bg-emerald-500 hover:bg-emerald-400 text-slate-950 font-bold font-mono text-sm text-center transition flex items-center justify-center gap-2 shadow-md cursor-pointer no-underline"
+                className="flex-1 py-3.5 px-4 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold font-mono text-sm text-center transition flex items-center justify-center gap-2 shadow-sm cursor-pointer no-underline"
               >
                 <span>文法チートシートへ</span>
                 <ArrowRight className="w-4 h-4" />
