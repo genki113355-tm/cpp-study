@@ -253,11 +253,11 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
             <div className="pt-0.5 flex flex-col sm:flex-row gap-2.5">
               <button
                 type="button"
-                onClick={() => onSelectChapter(ALL_CHAPTERS[0].slug)}
+                onClick={() => onOpenGameModal && onOpenGameModal('v2_classes', 'L2', 'クラス化とファイル分割')}
                 className="flex-1 py-3 px-5 rounded-xl bg-sky-700 hover:bg-sky-800 text-white font-bold font-mono text-sm sm:text-base transition-all shadow-sm flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
               >
-                <Play className="w-4 h-4 fill-white" />
-                <span>第1章から学ぶ（無料）</span>
+                <Gamepad2 className="w-4 h-4" />
+                <span>ブラウザでゲームを動かす</span>
               </button>
 
               {isAllCompleted ? (
@@ -281,11 +281,11 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
               ) : (
                 <button
                   type="button"
-                  onClick={() => onSelectChapter('guide-cpp-syntax-reference')}
+                  onClick={() => onSelectChapter(ALL_CHAPTERS[0].slug)}
                   className="flex-1 py-3 px-5 rounded-xl bg-white hover:bg-sky-50 dark:bg-slate-800 dark:hover:bg-slate-700 text-slate-800 dark:text-cyan-300 border-2 border-slate-300 dark:border-cyan-500/40 font-bold font-mono text-sm sm:text-base transition shadow-xs flex items-center justify-center gap-2 active:scale-95 cursor-pointer"
                 >
-                  <BookOpen className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
-                  <span>逆引き文法リファレンス</span>
+                  <Play className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
+                  <span>第1章（生ポインタ編）へ</span>
                 </button>
               )}
             </div>
@@ -376,11 +376,11 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                   </span>
                 </div>
               </div>
-              <div className="p-4 bg-white dark:bg-slate-950 border-t border-sky-200 dark:border-cyan-500/20 flex items-center justify-between gap-2">
-                <span className="text-sm font-mono font-bold text-cyan-900 dark:text-cyan-300">
-                  ブラウザ内で動くC++学習教材ゲーム
+              <div className="p-3.5 bg-slate-950 text-white border-t border-cyan-500/30 flex items-center justify-between gap-2">
+                <span className="text-xs sm:text-sm font-mono font-bold text-cyan-300">
+                  ▶ クリックでC++ゲーム今すぐ起動！
                 </span>
-                <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-emerald-100 dark:bg-emerald-950 text-emerald-900 dark:text-emerald-400 border border-emerald-400/50 font-bold flex items-center gap-1 shrink-0">
+                <span className="text-xs font-mono px-2.5 py-1 rounded-full bg-emerald-500/20 text-emerald-300 border border-emerald-400/50 font-bold flex items-center gap-1 shrink-0">
                   <Play className="w-3 h-3 fill-current" />
                   <span>PLAY</span>
                 </span>
