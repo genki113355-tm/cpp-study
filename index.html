@@ -115,8 +115,9 @@
     <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
   </head>
   <body class="bg-[#090d16] text-slate-100 font-sans antialiased selection:bg-cyan-500 selection:text-white min-h-screen">
-    <div id="root">
-      <!-- SEO & Static Crawler Fallback (Replaced upon React hydration) -->
+    <div id="root" style="min-height: 100vh;"></div>
+    <noscript>
+      <!-- SEO & Static Crawler Fallback -->
       <header style="padding: 20px; border-bottom: 1px solid #1e293b; text-align: center;">
         <h1 style="font-size: 24px; color: #38bdf8;">シロクマC++ラボ 〜ゲーム開発で学ぶオブジェクト指向開発 レガシー設計からモダン設計まで〜</h1>
         <p style="color: #94a3b8; font-size: 14px;">インベーダーゲーム風シューティング開発の実践を通じて学ぶモダンC++・オブジェクト指向設計学習メディア</p>
@@ -172,9 +173,7 @@
           </nav>
         </footer>
       </main>
-    </div>
 
-    <noscript>
       <div style="padding: 20px; text-align: center; color: #cbd5e1; background: #0f172a;">
         <p>JavaScriptを有効にすると、インタラクティブなゲーム実行、オンラインPlayground、コード差分比較機能をご利用いただけます。</p>
         <p>姉妹サイト:
