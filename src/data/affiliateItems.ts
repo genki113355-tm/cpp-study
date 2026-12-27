@@ -97,7 +97,7 @@ export const AFFILIATE_DATA: {
       ],
       buttonText: 'VPSでいろいろ試すなら『XServer VPS』',
       linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BIV7T+3F8R02+CO4+25FF82',
-      pixelUrl: 'https://www11.a8.net/0.gif?a8mat=4BIV7T+3F8R02+CO4+25FF82',
+      pixelUrl: 'https://www17.a8.net/0.gif?a8mat=4BIV7T+3F8R02+CO4+25FF82',
       programId: 's00000001642013',
       isExternal: true,
     },

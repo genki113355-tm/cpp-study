@@ -137,11 +137,13 @@ async function generateSEO() {
       `<script type="application/ld+json">${jsonLdString}</script>`
     );
 
-    // root は空＋min-height 確保（CLS防止）、静的SEO本文は noscript へ出力
-    pageHtml = pageHtml.replace(
-      /<div id="root"[^>]*>[\s\S]*?<\/div>/s,
-      `<div id="root" style="min-height: 100vh;"></div>\n<noscript>${rootHtml}</noscript>`
-    );
+    // root は空＋min-height 確保（CLS防止）、既存 fallback noscript を置換して二重出力を防止
+    pageHtml = pageHtml
+      .replace(/<noscript>[\s\S]*?<\/noscript>\s*/gi, '')
+      .replace(
+        /<div id="root"[^>]*>[\s\S]*?<\/div>/s,
+        `<div id="root" style="min-height: 100vh;"></div>\n<noscript>${rootHtml}</noscript>`
+      );
 
     fs.writeFileSync(path.join(targetDir, 'index.html'), pageHtml, 'utf8');
   }
