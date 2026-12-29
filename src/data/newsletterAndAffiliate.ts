@@ -38,6 +38,9 @@ export const A8_RAKUTEN_TOP_URL =
 export const A8_RAKUTEN_TOP_PIXEL =
   'https://www18.a8.net/0.gif?a8mat=4BABTG+1RPEIA+2HOM+6DZBN';
 
+export const A8_RAKUTEN_SEARCH_PIXEL =
+  'https://www18.a8.net/0.gif?a8mat=4BABTG+1RPEIA+2HOM+6GRMR';
+
 export const getAmazonSearchUrl = (keyword: string): string => {
   return `https://www.amazon.co.jp/s?k=${encodeURIComponent(keyword)}&tag=${AMAZON_ASSOCIATE_TAG}`;
 };

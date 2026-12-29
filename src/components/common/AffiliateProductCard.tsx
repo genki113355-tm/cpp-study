@@ -1,5 +1,5 @@
 import React from 'react';
-import { BookItem, getAmazonSearchUrl, getRakutenSearchUrl, A8_RAKUTEN_TOP_PIXEL } from '../../data/newsletterAndAffiliate';
+import { BookItem, getAmazonSearchUrl, getRakutenSearchUrl, A8_RAKUTEN_SEARCH_PIXEL } from '../../data/newsletterAndAffiliate';
 import { ShoppingBag, Box, Tag } from 'lucide-react';
 
 interface AffiliateProductCardProps {
@@ -81,11 +81,12 @@ export const AffiliateProductCard: React.FC<AffiliateProductCardProps> = ({ prod
 
         {/* トラッキングピクセル */}
         <img
-          src={A8_RAKUTEN_TOP_PIXEL}
-          width="1"
-          height="1"
+          src={A8_RAKUTEN_SEARCH_PIXEL}
+          width={1}
+          height={1}
           alt=""
-          className="hidden"
+          aria-hidden="true"
+          style={{ border: 0, position: 'absolute', width: 1, height: 1, opacity: 0, pointerEvents: 'none' }}
         />
       </div>
     </div>

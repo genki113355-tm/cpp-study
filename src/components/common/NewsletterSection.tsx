@@ -131,10 +131,11 @@ export const NewsletterSection: React.FC = () => {
                 {service.trackingPixelUrl && (
                   <img
                     src={service.trackingPixelUrl}
-                    width="1"
-                    height="1"
+                    width={1}
+                    height={1}
                     alt=""
-                    className="hidden"
+                    aria-hidden="true"
+                    style={{ border: 0, position: 'absolute', width: 1, height: 1, opacity: 0, pointerEvents: 'none' }}
                   />
                 )}
               </div>
