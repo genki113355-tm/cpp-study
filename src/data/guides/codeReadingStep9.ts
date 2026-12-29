@@ -29,7 +29,7 @@ export const CODE_READING_STEP_9: Chapter = {
           id: 'dlg-r9-2',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'ふぉっふぉっふぉ！それぞ「ハイゼンバグ（観察しようとすると消えるバグ）」の典型例じゃな！Releaseビルドは最適化が効いておるし、メモリ配置もDebug版とは全く異なる。手元の勘で直そうとするのは暗闇で針を探すようなものじゃ！'
+          text: 'なるほど、それこそ「ハイゼンバグ（観察しようとすると消えるバグ）」の典型例だね！Releaseビルドは最適化が効いているし、メモリ配置もDebug版とは全く異なる。手元の勘で直そうとするのは暗闇で針を探すようなもんだよ！'
         },
         {
           id: 'dlg-r9-3',
@@ -41,7 +41,7 @@ export const CODE_READING_STEP_9: Chapter = {
           id: 'dlg-r9-4',
           speaker: 'shirokuma',
           emotion: 'smug',
-          text: 'そこで活躍するのが【クラッシュダンプ（MiniDump：.dmp）】と【デバッグシンボル（PDB）】じゃ！OSがクラッシュした瞬間のCPUレジスタ、スタックメモリ、スレッド状態をファイルに書き出して送ってもらうのじゃよ！'
+          text: 'そこで活躍するのが【クラッシュダンプ（MiniDump：.dmp）】と【デバッグシンボル（PDB）】だよ！OSがクラッシュした瞬間のCPUレジスタ、スタックメモリ、スレッド状態をファイルに書き出して送ってもらうんだよ！'
         }
       ],
       explanationText: `
@@ -80,7 +80,7 @@ export const CODE_READING_STEP_9: Chapter = {
           id: 'dlg-r9-6',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'デバッガは正常じゃ！それこそが【コンパイラ最適化（Optimization）】の仕業なんじゃよ！'
+          text: 'デバッガは正常だよ！それこそが【コンパイラ最適化（Optimization）】の仕業なんだよ！'
         }
       ],
       explanationText: `

@@ -60,7 +60,7 @@ export const CPP_RECOMMENDED_PRODUCTS: BookItem[] = [
     priceHint: '定価 ¥4,620',
     description:
       '右辺値参照、ムーブセマンティクス、ラムダ式、スマートポインタ、std::make_uniqueの使い分けなど、モダンC++の最重要イディオムを徹底解説。',
-    recommendPoint: 'シロクマ先生激推し！生ポインタやnew/deleteから脱却し、堅牢なオブジェクト指向設計を極めるなら必読じゃ。'
+    recommendPoint: 'シロクマ先生激推し！生ポインタやnew/deleteから脱却し、堅牢なオブジェクト指向設計を極めるなら必読だよ。'
   },
   {
     id: 'book-game-programming-patterns',
@@ -88,7 +88,7 @@ export const CPP_RECOMMENDED_PRODUCTS: BookItem[] = [
     priceHint: '定番リファレンス（Amazon・楽天）',
     description:
       'unique_ptr / shared_ptr / make_shared・std::move と右辺値参照・auto 型推論・ラムダ式の正しい使い分けを42項目で徹底解説するバイブル。',
-    recommendPoint: '古いC++98からモダンC++へ脱皮するなら必携！RAIIと所有権設計の根拠がスッキリ理解できるぞ。'
+    recommendPoint: '古いC++98からモダンC++へ脱皮するなら必携！RAIIと所有権設計の根拠がスッキリ理解できるよ。'
   }
 ];
 
@@ -145,7 +145,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     officialAnchorText: 'Audibleプレミアムプラン 30日間無料体験',
     trackingPixelUrl: 'https://www12.a8.net/0.gif?a8mat=4BGAV1+584ZXU+5TB0+5Z6WY',
     icon: '',
-    recommendPoint: 'コードに向き合う以外の時間も学習時間に変えられる、最も続けやすいサブスクじゃ！'
+    recommendPoint: 'コードに向き合う以外の時間も学習時間に変えられる、最も続けやすいサブスクだよ！'
   },
   {
     id: 'a8-vps-cpp',
@@ -159,7 +159,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     officialAnchorText: 'VPSでいろいろ試すなら『XServer VPS』',
     trackingPixelUrl: 'https://www17.a8.net/0.gif?a8mat=4BIV7T+3F8R02+CO4+25FF82',
     icon: 'VPS',
-    recommendPoint: 'ローカル環境を汚さずに Linux 実機テストや常駐プロセスを動かせるのは便利すぎるぞ！'
+    recommendPoint: 'ローカル環境を汚さずに Linux 実機テストや常駐プロセスを動かせるのはすごく便利だよ！'
   },
   {
     id: 'a8-career-company-cpp',
@@ -173,7 +173,7 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     officialAnchorText: 'IT業界特化！未経験に徹底的に寄り添う伴走型転職支援サービス【キャリアカンパニー】',
     trackingPixelUrl: 'https://www12.a8.net/0.gif?a8mat=4BGNCK+H9LBM+5UK0+5YJRM',
     icon: '',
-    recommendPoint: '独学のゴールが見えにくいときこそ、採用現場が求めるレベル感をプロに聞いてみるのが近道じゃ。'
+    recommendPoint: '独学のゴールが見えにくいときこそ、採用現場が求めるレベル感をプロに聞いてみるのが近道だよ。'
   },
   {
     id: 'a8-rakuten-cpp',
@@ -187,6 +187,6 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     officialAnchorText: '楽天市場で技術書・機材を探す ↗',
     trackingPixelUrl: A8_RAKUTEN_TOP_PIXEL,
     icon: '',
-    recommendPoint: '技術書は定価が高いので、楽天ブックスの買い回りマラソンを活用するのが最安じゃ！'
+    recommendPoint: '技術書は定価が高いので、楽天ブックスの買い回りマラソンを活用するのが最安だよ！'
   }
 ];

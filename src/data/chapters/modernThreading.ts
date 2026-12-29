@@ -22,13 +22,13 @@ export const chapterModernThreading: Chapter = {
           id: 'dm5-1',
           speaker: 'penguin',
           emotion: 'sweating',
-          text: 'シロクマ先生！ステージ切り替え時に裏でBGMや敵テクスチャを非同期ロードしようとしたら、Windowsでは CreateThread、MacやLinuxでは pthread_create を書かねばならず、#ifdef 地獄でコードが爆発しました…！'
+          text: 'シロクマ先生！ステージ切り替え時に裏でBGMや敵テクスチャを非同期ロードしようとしたら、Windowsでは CreateThread、MacやLinuxでは pthread_create を書かなければならず、#ifdef 地獄でコードが爆発しました…！'
         },
         {
           id: 'dm5-2',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'ふぉっふぉっふぉ！C++03までは「世界はシングルスレッドで動くもの」として規格が作られておったからのう。マルチスレッドはすべてOS独自の拡張機能に頼るしかなかったのじゃ。'
+          text: 'なるほど、C++03までは「世界はシングルスレッドで動くもの」として規格が作られていたからね。マルチスレッドはすべてOS独自の拡張機能に頼るしかなかったんだよ。'
         },
         {
           id: 'dm5-3',
@@ -40,7 +40,7 @@ export const chapterModernThreading: Chapter = {
           id: 'dm5-4',
           speaker: 'shirokuma',
           emotion: 'smug',
-          text: 'OSの差分が完全に消滅しただけでなく、言語規格として【メモリモデル（変数への読み書きの順序保証）】が厳格に定義されたのじゃ！どのOS・どのCPU（x86/ARM）でも、決定論的で安全な並行処理が書けるようになったのじゃぞ！'
+          text: 'OSの差分が完全に消滅しただけでなく、言語規格として【メモリモデル（変数への読み書きの順序保証）】が厳格に定義されたんだよ！どのOS・どのCPU（x86/ARM）でも、決定論的で安全な並行処理が書けるようになったんだよ！'
         }
       ],
       paradigmComparison: {
@@ -103,7 +103,7 @@ worker.join(); // 終了を待機`,
           id: 'dm5-6',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'それこそが並行処理最大の魔物【データ競合（Data Race / レースコンディション）】じゃ！g_score++ は1命令ではなく、「CPUレジスタに読み込む」「加算する」「メモリに書き戻す」という3ステップじゃから、途中で別スレッドに割り込まれて値が上書き消滅したのじゃ！'
+          text: 'それこそが並行処理最大の魔物【データ競合（Data Race / レースコンディション）】だよ！g_score++ は1命令ではなく、「CPUレジスタに読み込む」「加算する」「メモリに書き戻す」という3ステップだから、途中で別スレッドに割り込まれて値が上書き消滅したんだよ！'
         }
       ],
       processSteps: [
@@ -204,7 +204,7 @@ int main() {
         },
         {
           title: 'データ競合は未定義動作',
-          description: '複数スレッドが同期なしで共有変数を書き換えるとメモリが破損する。必ず mutex か atomic を介さねばならない。'
+          description: '複数スレッドが同期なしで共有変数を書き換えるとメモリが破損する。必ず mutex か atomic を介さなければならない。'
         },
         {
           title: 'RAIIロックの徹底',

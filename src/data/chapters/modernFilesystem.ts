@@ -28,7 +28,7 @@ export const chapterModernFilesystem: Chapter = {
           id: 'dm9-2',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'ふぉっふぉっふぉ！それこそが全ゲーム開発者が通る洗礼じゃな！C++14以前は、ファイルやフォルダを扱う標準関数が一切なく、WindowsとUnix系でコードを完全に2重化する必要があったのじゃ。'
+          text: 'なるほど、それこそが全ゲーム開発者が通る洗礼だね！C++14以前は、ファイルやフォルダを扱う標準関数が一切なく、WindowsとUnix系でコードを完全に2重化する必要があったんだよ。'
         },
         {
           id: 'dm9-3',
@@ -40,7 +40,7 @@ export const chapterModernFilesystem: Chapter = {
           id: 'dm9-4',
           speaker: 'shirokuma',
           emotion: 'smug',
-          text: 'それこそが C++17 で導入された【std::filesystem】じゃ！`std::filesystem::path` を使えば、パス区切り文字の正規化から親ディレクトリ取得・拡張子変更まで、OSネイティブAPIを1行も書かずに100%クロスプラットフォームで完結するぞ！'
+          text: 'それこそが C++17 で導入された【std::filesystem】だよ！`std::filesystem::path` を使えば、パス区切り文字の正規化から親ディレクトリ取得・拡張子変更まで、OSネイティブAPIを1行も書かずに100%クロスプラットフォームで完結するよ！'
         }
       ],
       paradigmComparison: {
@@ -114,7 +114,7 @@ if (fs::exists(p)) {
           id: 'dm9-6',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: '【std::filesystem::directory_iterator】の出番じゃ！なんと範囲ベース for ループで `for (const auto& entry : fs::directory_iterator(dir))` と回すだけで、フォルダ内の全ファイルが手に入るのじゃ！'
+          text: '【std::filesystem::directory_iterator】の出番だよ！なんと範囲ベース for ループで `for (const auto& entry : fs::directory_iterator(dir))` と回すだけで、フォルダ内の全ファイルが手に入るんだよ！'
         },
         {
           id: 'dm9-7',
@@ -126,7 +126,7 @@ if (fs::exists(p)) {
           id: 'dm9-8',
           speaker: 'shirokuma',
           emotion: 'smug',
-          text: 'その時は【fs::recursive_directory_iterator】に差し替えるだけじゃ！深さ何十階層のフォルダツリーでも、1行のfor文ですべて再帰探索してくれるぞ！'
+          text: 'その時は【fs::recursive_directory_iterator】に差し替えるだけだよ！深さ何十階層のフォルダツリーでも、1行のfor文ですべて再帰探索してくれるよ！'
         }
       ],
       processSteps: [
@@ -165,7 +165,7 @@ if (fs::exists(p)) {
           id: 'dm9-10',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'そこが超重要じゃ！std::filesystem のほぼすべての関数には【第2引数に std::error_code を渡すオーバーロード】が用意されておる！'
+          text: 'そこが超重要だよ！std::filesystem のほぼすべての関数には【第2引数に std::error_code を渡すオーバーロード】が用意されているよ！'
         },
         {
           id: 'dm9-11',
@@ -177,7 +177,7 @@ if (fs::exists(p)) {
           id: 'dm9-12',
           speaker: 'shirokuma',
           emotion: 'smug',
-          text: 'その通り！エラーが発生しても例外を投げず、エラー内容を引数の ec に記録して安全に戻ってきてくれる。例外禁止のゲームエンジンでも100%安心して利用できるのじゃ！'
+          text: 'その通り！エラーが発生しても例外を投げず、エラー内容を引数の ec に記録して安全に戻ってきてくれる。例外禁止のゲームエンジンでも100%安心して利用できるんだよ！'
         }
       ],
       takeaways: [
@@ -206,7 +206,7 @@ if (fs::exists(p)) {
           id: 'dm9-14',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'それが【アセット・ホットリロード】じゃ！`fs::last_write_time(path)` でファイルの最終更新タイムスタンプを定期監視すれば、ファイルが更新された瞬間にリロード処理をキックできるぞ！開発効率が何十倍にも跳ね上がる必殺技じゃ！'
+          text: 'それが【アセット・ホットリロード】だよ！`fs::last_write_time(path)` でファイルの最終更新タイムスタンプを定期監視すれば、ファイルが更新された瞬間にリロード処理をキックできるよ！開発効率が何十倍にも跳ね上がる必殺技だよ！'
         }
       ],
       codeFiles: [

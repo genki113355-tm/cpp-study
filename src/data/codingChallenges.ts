@@ -48,7 +48,7 @@ export const CODING_CHALLENGES: Record<string, CodingChallenge> = {
     chapterBadge: 'L1',
     title: '演習L1：グローバル変数直書きを脱却！関数による境界ガード（手続き化）を実装せよ！',
     missionObjective: 'グローバル変数に直接代入するスパゲティコードを廃止し、引数で安全に更新を行う movePlayer(delta) 関数と addScore(points) 関数を実装してテストをパスさせてください。',
-    mentorAdvice: '「誰がいつ値を書き換えたか分からない」のがスパゲティの元凶じゃ！直接代入をやめて関数という関所を設け、画面外（0未満）への不正移動を防ぐガード条件を入れるのじゃ！',
+    mentorAdvice: '「誰がいつ値を書き換えたか分からない」のがスパゲティの元凶だよ！直接代入をやめて関数という関所を設け、画面外（0未満）への不正移動を防ぐガード条件を入れておこう！',
     initialCode: `#include <iostream>
 
 // グローバル状態
@@ -144,7 +144,7 @@ int main() {
     chapterBadge: 'L2',
     title: '演習L2：Playerクラスを作りメンバをprivateに隠蔽せよ！',
     missionObjective: 'Player クラスを定義し、座標 x_ と HP hp_ を private メンバ変数として隠蔽してください。外部からは public な move(delta), takeDamage(dmg), getX(), getHp() 経由でのみアクセスできるようにします。',
-    mentorAdvice: '外部から勝手に hp = -9999; と代入される悲劇を防ぐのがカプセル化の神髄じゃ！private と public の境界線をビシッと引くのじゃ！',
+    mentorAdvice: '外部から勝手に hp = -9999; と代入される悲劇を防ぐのがカプセル化の神髄だよ！private と public の境界線をビシッと引くんだよ！',
     initialCode: `#include <iostream>
 #include <algorithm>
 
@@ -227,7 +227,7 @@ int main() {
     chapterBadge: 'L3',
     title: '演習L3：std::vectorで画面外の弾を自動消去（erase-remove）せよ！',
     missionObjective: 'std::vector<Bullet> を使い、弾の移動処理と「y座標が0未満になった画面外の弾」を安全に消去する cleanUpOffscreen() を実装してください。',
-    mentorAdvice: '固定長配列のバッファオーバーフローとおさらばじゃ！vectorの要素消去は C++20 の std::erase_if を使うと1行で超エレガントに書けるぞ！',
+    mentorAdvice: '固定長配列のバッファオーバーフローとおさらばだよ！vectorの要素消去は C++20 の std::erase_if を使うと1行で超エレガントに書けるよ！',
     initialCode: `#include <iostream>
 #include <vector>
 #include <algorithm>
@@ -344,7 +344,7 @@ int main() {
     chapterBadge: 'L4',
     title: '演習L4：純粋仮想関数をoverrideしてBossEnemyを作れ！',
     missionObjective: '抽象基底クラス Enemy の純粋仮想関数 virtual void attack() const = 0; を継承し、BossEnemy クラスを作成してください。Enemy* のポインタ配列を通して多態性（ポリモーフィズム）を実証してください。',
-    mentorAdvice: '派生クラス側には必ず override キーワードを付けるのじゃ！スペルミスや引数の違いをコンパイラが怒ってくれる命綱じゃぞ！',
+    mentorAdvice: '派生クラス側には必ず override キーワードを付けようね！スペルミスや引数の違いをコンパイラが怒ってくれる命綱だよ！',
     initialCode: `#include <iostream>
 #include <vector>
 #include <memory>
@@ -436,7 +436,7 @@ int main() {
     chapterBadge: 'M1',
     title: '演習M1：生ポインタ new/delete を std::unique_ptr に置換せよ！',
     missionObjective: '危険な生ポインタ new/delete を追放し、std::unique_ptr と std::make_unique を使って、例外が発生しても確実にデストラクタが呼ばれる RAII 設計に書き換えてください。',
-    mentorAdvice: '「deleteを忘れないように気をつける」のは人間の脳には無理じゃ！寿命がスコープを抜けた瞬間に自動解放されるスマートポインタを使い倒すのじゃ！',
+    mentorAdvice: '「deleteを忘れないように気をつける」のは人間の脳には無理だよ！寿命がスコープを抜けた瞬間に自動解放されるスマートポインタをしっかり使いこなしていこう！',
     initialCode: `#include <iostream>
 #include <memory>
 
@@ -500,7 +500,7 @@ int main() {
     chapterBadge: 'L10',
     title: '演習L10：CRTPパターンでvtable無しの高速ディスパッチを実現せよ！',
     missionObjective: '仮想関数テーブル（vtable）のポインタ参照オーバーヘッドをゼロにするため、CRTP（Curiously Recurring Template Pattern）を用いて、基底クラスから派生クラスの実装 static_cast<const Derived*>(this)->renderImpl() を静的呼び出ししてください。',
-    mentorAdvice: 'コンパイル時に型が決定し、インライン展開まで狙えるのがCRTPの威力じゃ！基底クラスが自らを継承する派生クラスの型をテンプレート引数として受け取るのが鍵じゃぞ！',
+    mentorAdvice: 'コンパイル時に型が決定し、インライン展開まで狙えるのがCRTPの威力だよ！基底クラスが自らを継承する派生クラスの型をテンプレート引数として受け取るのが鍵だよ！',
     initialCode: `#include <iostream>
 
 // CRTP 基底クラス
@@ -567,7 +567,7 @@ int main() {
     chapterBadge: 'L11',
     title: '演習L11：placement new で静的バッファ上にオブジェクトを構築せよ！',
     missionObjective: 'OSのヒープmallocに頼らず、alignas(Bullet) でアライメント確保されたスタックバッファメモリ上に placement new (new (ptr) Bullet(...)) で弾丸を生成し、明示的デストラクタ呼び出し (~Bullet()) で破棄してください。',
-    mentorAdvice: 'ヒープ断片化（フラグメンテーション）に怯える組込みやゲームエンジン開発の必殺技じゃ！new (アドレス) 型名(引数) の構文をしっかり身につけるのじゃ！',
+    mentorAdvice: 'ヒープ断片化（フラグメンテーション）に怯える組込みやゲームエンジン開発の必殺技だよ！new (アドレス) 型名(引数) の構文をしっかり身につけよう！',
     initialCode: `#include <iostream>
 #include <new> // placement new に必須
 
@@ -647,7 +647,7 @@ int main() {
     chapterBadge: 'L12',
     title: '演習L12：固定デルタタイムとアキュムレータループを実装せよ！',
     missionObjective: 'フレームごとの経過時間（dt）をアキュムレータに蓄積し、FIXED_DT（1/60秒 ≒ 0.0166秒）刻みで物理更新 advancePhysicsStep() を実行する決定論的ゲームループを実装してください。',
-    mentorAdvice: '商用エンジンの心臓部じゃ！accumulator >= FIXED_DT の間 while ループでシミュレーションを進め、accumulator から FIXED_DT を引くのじゃ！',
+    mentorAdvice: '商用エンジンの心臓部だよ！accumulator >= FIXED_DT の間 while ループでシミュレーションを進め、accumulator から FIXED_DT を引くんだよ！',
     initialCode: `#include <iostream>
 #include <algorithm>
 
@@ -764,7 +764,7 @@ int main() {
     chapterBadge: 'L13',
     title: '演習L13：Flyweightリソースマネージャーでアセット共有を実装せよ！',
     missionObjective: 'リソース名（キー）をマップでキャッシュ管理し、初回は新規ロード、2回目以降は既存の共有インスタンスを返却して不要なメモリ確保を防ぐ acquireSound() を実装してください。',
-    mentorAdvice: '「同じ音・同じ画像を何度も new しない」のがFlyweightの基本じゃ！cache_.find(name) で検索し、見つかれば refCount++ して既存ポインタを返し、見つからなければ new してキャッシュに追加するのじゃ！',
+    mentorAdvice: '「同じ音・同じ画像を何度も new しない」のがFlyweightの基本だよ！cache_.find(name) で検索し、見つかれば refCount++ して既存ポインタを返し、見つからなければ new してキャッシュに追加しよう！',
     initialCode: `#include <iostream>
 #include <string>
 #include <map>
@@ -907,7 +907,7 @@ int main() {
     chapterBadge: 'L14',
     title: '演習L14：均等グリッドによる衝突判定の枝刈りを実装せよ！',
     missionObjective: 'オブジェクトの座標からグリッドのセルIDを算出し、同一セルに属するペアのみを抽出して衝突判定を行う空間ハッシュ関数 getCellId() と登録処理を実装してください。',
-    mentorAdvice: 'セル座標は x / cellSize, y / cellSize の整数除算じゃ！異なるセル同士は遠く離れているのでチェック不要、同一セル内だけ二重ループを回せば計算量が激変するのじゃ！',
+    mentorAdvice: 'セル座標は x / cellSize, y / cellSize の整数除算だよ！異なるセル同士は遠く離れているのでチェック不要、同一セル内だけ二重ループを回せば計算量が激変しよう！',
     initialCode: `#include <iostream>
 #include <vector>
 #include <map>
@@ -1061,7 +1061,7 @@ int main() {
     chapterBadge: 'L15',
     title: '演習L15：テキストステージスクリプトパーサーを実装せよ！',
     missionObjective: '文字列ストリームを用いて "INVADER 100 200 50" のようなテキスト行を安全に読み取り、コメント行（#）を無視して敵の配置リスト（vector<SpawnData>）を構築するパーサーを実装してください。',
-    mentorAdvice: 'std::stringstream と std::getline の組み合わせじゃ！line.empty() || line[0] == "#" をスキップし、lineStream >> type >> x >> y >> hp で安全に型変換して取得するのじゃ！',
+    mentorAdvice: 'std::stringstream と std::getline の組み合わせだよ！line.empty() || line[0] == "#" をスキップし、lineStream >> type >> x >> y >> hp で安全に型変換して取得しよう！',
     initialCode: `#include <iostream>
 #include <sstream>
 #include <string>
@@ -1178,7 +1178,7 @@ int main() {
     chapterBadge: 'L16',
     title: '演習L16：型安全ビットフラグによる状態異常コンボ判定を実装せよ！',
     missionObjective: 'enum class StatusEffect に対するビットフラグ付与（OR）、解除（AND + NOT）、所持チェック（AND）、複合判定（hasAll）を実装し、状態異常のテストをパスさせてください。',
-    mentorAdvice: 'フラグ付与は flags |= mask、解除は flags &= ~mask、チェックは (flags & mask) != 0 じゃ！enum class は static_cast<uint32_t> して演算するのじゃ！',
+    mentorAdvice: 'フラグ付与は flags |= mask、解除は flags &= ~mask、チェックは (flags & mask) != 0 だよ！enum class は static_cast<uint32_t> して演算しよう！',
     initialCode: `#include <iostream>
 #include <stdint.h>
 
@@ -1333,7 +1333,7 @@ int main() {
     chapterBadge: 'M3',
     title: '演習M3：ラムダ式で条件に合致する敵を抽出せよ！',
     missionObjective: 'std::count_if の述語引数にラムダ式 [threshold](const Enemy& e) { return e.hp <= threshold; } を渡し、低HP敵のカウントテストをパスさせてください。',
-    mentorAdvice: '外部のローカル変数 threshold をキャプチャリスト [threshold] に入れて取り込むのじゃ！引数は (const Enemy& e) で受け取るのじゃぞ！',
+    mentorAdvice: '外部のローカル変数 threshold をキャプチャリスト [threshold] に入れて取り込むんだよ！引数は (const Enemy& e) で受け取るんだよ！',
     initialCode: `#include <iostream>
 #include <vector>
 #include <algorithm>
@@ -1412,7 +1412,7 @@ int main() {
     chapterBadge: 'M4',
     title: '演習M4：可変引数テンプレートと完全転送で万能ファクトリを実装せよ！',
     missionObjective: '万能参照 Args&&... と std::forward<Args>(args)... を用いて、任意の引数をそのままコンストラクタに届けて std::unique_ptr<T> を生成する spawnEntity<T>() を実装してください。',
-    mentorAdvice: '「テンプレート引数 Args&&... で受け、new T(std::forward<Args>(args)...) で転送する」のが完全転送の黄金律じゃ！',
+    mentorAdvice: '「テンプレート引数 Args&&... で受け、new T(std::forward<Args>(args)...) で転送する」のが完全転送の黄金律だよ！',
     initialCode: `#include <iostream>
 #include <string>
 #include <memory>
@@ -1485,7 +1485,7 @@ int main() {
     chapterBadge: 'M5',
     title: '演習M5：std::atomic でスレッドセーフなスコアカウンタを実装せよ！',
     missionObjective: '複数スレッドから同時に並行加算されてもデータ競合を起こさない SafeScoreCounter クラスを std::atomic を使って完成させてください。',
-    mentorAdvice: 'std::atomic<int> score_{0}; に対し、score_.fetch_add(val); または score_ += val; を呼ぶのじゃ！CPUアトミック命令でロックフリーに完結するぞ！',
+    mentorAdvice: 'std::atomic<int> score_{0}; に対し、score_.fetch_add(val); または score_ += val; を呼ぶんだよ！CPUアトミック命令でロックフリーに完結するよ！',
     initialCode: `#include <iostream>
 #include <thread>
 #include <vector>
@@ -1581,7 +1581,7 @@ int main() {
     chapterBadge: 'M6',
     title: '演習M6：std::string_view でゼロコピー文字列切り出しと拡張子判定を実装せよ！',
     missionObjective: 'std::string_view を引数にとり、文字列のコピー（ヒープ確保）を一切行わずに末尾の拡張子を切り出して判定する isTargetExtension(filepath, ext) 関数を完成させてください。',
-    mentorAdvice: 'std::string_view の substr() は文字をコピーせずポインタと長さをズラすだけじゃ！O(1) の高速スライスを体感するのじゃ！',
+    mentorAdvice: 'std::string_view の substr() は文字をコピーせずポインタと長さをズラすだけだよ！O(1) の高速スライスを体感しよう！',
     initialCode: `#include <iostream>
 #include <string_view>
 
@@ -1644,7 +1644,7 @@ int main() {
     chapterBadge: 'M8',
     title: '演習M8：if constexpr と構造化束縛で汎用ダメージ計算を実装せよ！',
     missionObjective: 'if constexpr を用いて浮動小数点（倍率計算）と整数型（固定加減算）をコンパイル時に分岐し、さらに戻り値を構造化束縛 auto [finalDmg, isCrit] で受け取るシステムを完成させてください。',
-    mentorAdvice: 'if constexpr (std::is_floating_point_v<T>) を使うのじゃ！合致しない方のブランチはコンパイラが綺麗に消滅させてくれるぞ！',
+    mentorAdvice: 'if constexpr (std::is_floating_point_v<T>) を使おう！合致しない方のブランチはコンパイラが綺麗に消滅させてくれるよ！',
     initialCode: `#include <iostream>
 #include <type_traits>
 #include <tuple>
@@ -1726,7 +1726,7 @@ int main() {
     chapterBadge: 'M9',
     title: '演習M9：std::filesystem::path でクロスプラットフォームパスを結合・抽出せよ！',
     missionObjective: 'std::filesystem::path の / 演算子を用いて親ディレクトリ・サブフォルダ・ファイル名を結合し、.extension() や .stem() を正しく抽出する AssetPathResolver を完成させてください。',
-    mentorAdvice: 'OSごとの \\\\ や / の違いに悩む日々は終わったのじゃ！path::operator/ のスマートな結合を体感するのじゃ！',
+    mentorAdvice: 'OSごとの \\\\ や / の違いに悩む日々は終わったんだよ！path::operator/ のスマートな結合を体感しよう！',
     initialCode: `#include <iostream>
 #include <filesystem>
 #include <string>
@@ -1807,7 +1807,7 @@ int main() {
     chapterBadge: 'M12',
     title: '演習M12：C++20 コルーチンで時間差ウェーブ攻撃を実装せよ！',
     missionObjective: 'co_await を使って処理を一時中断できるコルーチン関数 bossSequence(stepTracker) を完成させ、メインループから resume() を呼び出して段階的に攻撃を進めるテストをパスさせてください。',
-    mentorAdvice: '「関数自身が時間の経過を制御し、必要なところで co_await でフレームを譲る」のがコルーチンの真髄じゃ！Update() の巨大 switch 文とは永久にお別れじゃぞ！',
+    mentorAdvice: '「関数自身が時間の経過を制御し、必要なところで co_await でフレームを譲る」のがコルーチンの真髄だよ！Update() の巨大 switch 文とは永久にお別れだよ！',
     initialCode: `#include <iostream>
 #include <coroutine>
 
@@ -1934,7 +1934,7 @@ int main() {
     chapterBadge: 'M6',
     title: '演習M6：C++20 コンセプトで被ダメージ型を厳密に制約せよ！',
     missionObjective: 'requires 式を用いて Damageable コンセプトを定義し、takeDamage(int) と getHp() -> int を持つ型だけを安全に受け取る hitEntity(Damageable auto&, int) 関数を完成させてください。',
-    mentorAdvice: '「この型は何ができなければならないか」をコンパイラに契約として伝えるのじゃ！SFINAEの黒魔術とは永遠にサヨナラじゃ！',
+    mentorAdvice: '「この型は何ができなければならないか」をコンパイラに契約として伝えるんだよ！SFINAEの黒魔術とは永遠にサヨナラだよ！',
     initialCode: `#include <iostream>
 #include <concepts>
 
@@ -2016,7 +2016,7 @@ int main() {
     chapterBadge: 'M7',
     title: '演習M7：C++20 Ranges パイプラインで迎撃目標をゼロアロケーション抽出せよ！',
     missionObjective: 'std::views::filter と std::views::take をパイプライン演算子（|）で繋ぎ、生存中（isAlive == true）かつ脅威度（threatLevel >= 3）の敵上位2体の合計HPを計算してください。',
-    mentorAdvice: '中間 vector は1バイトも作るでないぞ！パイプラインでオンデマンドに吸い上げるゼロアロケーションの美学を味わうのじゃ！',
+    mentorAdvice: '中間の vector は1バイトも作らないようにしよう！パイプラインでオンデマンドに吸い上げるゼロアロケーションの美学を味わってみよう！',
     initialCode: `#include <iostream>
 #include <vector>
 #include <ranges>
@@ -2110,7 +2110,7 @@ int main() {
     chapterBadge: 'M8',
     title: '演習M8：モジュールアーキテクチャによるクリーンなカプセル化を体得せよ！',
     missionObjective: 'モジュール境界設計の原則に従い、公開インターフェース（Public API）と非公開ヘルパー（Private Core）の責務を分離したゲームエンジン初期化システムを完成させてください。',
-    mentorAdvice: '「外部に見せるもの（export）」と「モジュール内部に隠蔽するもの」の境界線をビシッと引くのがモジュール設計の要諦じゃ！',
+    mentorAdvice: '「外部に見せるもの（export）」と「モジュール内部に隠蔽するもの」の境界線をビシッと引くのがモジュール設計の要諦だよ！',
     initialCode: `#include <iostream>
 #include <string>
 

@@ -28,7 +28,7 @@ export const chapterModernStringView: Chapter = {
           id: 'dm6-2',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'ふぉっふぉっふぉ！それこそが全C++プログラマが一度はハマる【暗黙の一時オブジェクト生成】の罠じゃ！"laser_shoot" は const char[12]（文字列リテラル）じゃな。一方、関数の引数は std::string への参照じゃ。型が違うじゃろ？'
+          text: 'なるほど、それこそが全C++プログラマが一度はハマる【暗黙の一時オブジェクト生成】の罠だよ！"laser_shoot" は const char[12]（文字列リテラル）だね。一方、関数の引数は std::string への参照だよ。型が違うよね？'
         },
         {
           id: 'dm6-3',
@@ -40,7 +40,7 @@ export const chapterModernStringView: Chapter = {
           id: 'dm6-4',
           speaker: 'shirokuma',
           emotion: 'smug',
-          text: 'その通り！関数を抜ければその一時文字列は即座に delete される。毎秒60フレーム、弾が出るたびに new と delete を繰り返せばヒープはズタズタじゃ。この問題を根本解決するために C++17 で生み出されたのが【std::string_view】なのじゃ！'
+          text: 'その通り！関数を抜ければその一時文字列は即座に delete される。毎秒60フレーム、弾が出るたびに new と delete を繰り返せばヒープはズタズタだよ。この問題を根本解決するために C++17 で生み出されたのが【std::string_view】なんだよ！'
         }
       ],
       paradigmComparison: {
@@ -100,7 +100,7 @@ playSound("laser_fire.wav");
           id: 'dm6-6',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: '極めてシンプルじゃぞ！中身は【const char* ptr_】と【size_t length_】の2つのメンバ変数しかない。64bit CPUなら 8バイト ＋ 8バイト ＝ たったの 16バイト じゃ！'
+          text: '極めてシンプルだよ！中身は【const char* ptr_】と【size_t length_】の2つのメンバ変数しかない。64bit CPUなら 8バイト ＋ 8バイト ＝ たったの 16バイト だよ！'
         },
         {
           id: 'dm6-7',
@@ -112,7 +112,7 @@ playSound("laser_fire.wav");
           id: 'dm6-8',
           speaker: 'shirokuma',
           emotion: 'smug',
-          text: 'std::string の substr() なら新しい文字列メモリを確保して文字を全部コピーするが、std::string_view の substr() は「先頭ポインタにオフセットを足し、長さを減らす」だけじゃ！1ナノ秒もかからぬ！'
+          text: 'std::string の substr() なら新しい文字列メモリを確保して文字を全部コピーするが、std::string_view の substr() は「先頭ポインタにオフセットを足し、長さを減らす」だけだよ！1ナノ秒もかからないんだ！'
         }
       ],
       processSteps: [
@@ -151,7 +151,7 @@ playSound("laser_fire.wav");
           id: 'dm6-10',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: '喝ーーーッ！それは string_view 初心者が100人中100人踏む【ダングリング・ポインタの罠】じゃ！関数内のローカル std::string を string_view で返してはおらんじゃろうな！？'
+          text: 'ストップ！それは string_view 初心者が100人中100人踏む【ダングリング・ポインタの罠】だよ！関数内のローカル std::string を string_view で返していないよね！？'
         },
         {
           id: 'dm6-11',
@@ -163,7 +163,7 @@ playSound("laser_fire.wav");
           id: 'dm6-12',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'temp は関数を抜けた瞬間にデストラクタでメモリが消滅する！返された string_view は「すでに死んだメモリの墓場」を指しているのじゃ！string_view は【所有権を持たない】。寿命管理の鉄則を今すぐ頭に刻み込むのじゃ！'
+          text: 'temp は関数を抜けた瞬間にデストラクタでメモリが消滅する！返された string_view は「すでに死んだメモリの墓場」を指しているんだよ！string_view は【所有権を持たない】。寿命管理の鉄則を今すぐ頭に覚えておこう！'
         }
       ],
       takeaways: [
@@ -192,7 +192,7 @@ playSound("laser_fire.wav");
           id: 'dm6-14',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'うむ！std::string_view をキーとして検索できるようにすると、一時文字列の生成がゼロになり、GCレスな極限のフレームレート安定化が実現するぞ！'
+          text: 'うん！std::string_view をキーとして検索できるようにすると、一時文字列の生成がゼロになり、GCレスな極限のフレームレート安定化が実現できるよ！'
         }
       ],
       codeFiles: [

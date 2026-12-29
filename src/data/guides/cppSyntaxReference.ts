@@ -21,13 +21,13 @@ export const CPP_SYNTAX_REFERENCE_GUIDE: Chapter = {
           id: 'dlg-syn-1',
           speaker: 'penguin',
           emotion: 'question',
-          text: 'ベン先生！C++の基本データ型って全部で何種類あるんですか？よく見る int 以外にも unsigned や long、それに char16_t や std::byte も見かけます！'
+          text: 'シロクマ先生！C++の基本データ型って全部で何種類あるんですか？よく見る int 以外にも unsigned や long、それに char16_t や std::byte も見かけます！'
         },
         {
           id: 'dlg-syn-2',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'うむ！「よく使う型」だけで誤魔化さず、C++に存在する【基本データ型・固定幅整数・文字Unicode・浮動小数点・特殊型】を完全網羅して整理するぞ！ハードウェアとメモリの境界を把握するのじゃ！'
+          text: 'うん！「よく使う型」だけで誤魔化さず、C++に存在する【基本データ型・固定幅整数・文字Unicode・浮動小数点・特殊型】を完全網羅して整理しよう！ハードウェアとメモリの境界を把握しよう！'
         }
       ],
       explanationText: `
@@ -104,7 +104,7 @@ C++の型は「ハードウェアのメモリ領域を何バイト確保し、�
 | \`decltype(式)\` | **C++11〜** | 式の型 | 指定した式や変数の型をコンパイル時に取得する演算子 | \`decltype(score) newScore;\` |
 
 > ** シロクマ指導官のTips: なぜ固定幅整数型（int32_t等）が実務標準なのか？**
-> C++規格では \`int\` は「16bit以上」、\`long\` は「32bit以上」としか定められておらず、Windows（64bitでもlongは4バイト）とLinux（64bitだとlongは8バイト）でサイズが食い違います。パケット通信やファイル保存で致命的なズレを生むため、現場では \`int32_t\` や \`uint64_t\` などの明示的ビット長を使うのが常識なんじゃ！
+> C++規格では \`int\` は「16bit以上」、\`long\` は「32bit以上」としか定められておらず、Windows（64bitでもlongは4バイト）とLinux（64bitだとlongは8バイト）でサイズが食い違います。パケット通信やファイル保存で致命的なズレを生むため、現場では \`int32_t\` や \`uint64_t\` などの明示的ビット長を使うのが常識なんだ！
 
 ---
 
@@ -199,7 +199,7 @@ int main() {
           id: 'dlg-syn-4',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: '生enumは名前がスコープ外に漏れ出し、勝手に int に型変換されてバグの温床になるんじゃ！C++11の【enum class】と【範囲for文】、さらにC++17の【構造化束縛】をマスターすれば、現代の現場コードは怖くないぞ！'
+          text: '生enumは名前がスコープ外に漏れ出し、勝手に int に型変換されてバグの温床になるんだよ！C++11の【enum class】と【範囲for文】、さらにC++17の【構造化束縛】をマスターすれば、現代の現場コードは怖くないよ！'
         }
       ],
       explanationText: `
@@ -327,7 +327,7 @@ while (countdown > 0) {
           id: 'dlg-syn-6',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'ガハハ！違いは極めて明快じゃ！\n・ポインタ（*）は「住所（アドレス）をメモした紙」。空っぽ（nullptr）にもなれるし、別の住所を指し直すこともできる。\n・参照（&）は「実体につけた『あだ名』」。絶対に nullptr にはなれず、生涯その実体を指し続ける！\nそして NULL は大昔の整数の 0 じゃが、C++11 の【nullptr】は正真正銘のポインタ専用型じゃ！'
+          text: '違いは極めて明快だよ！\n・ポインタ（*）は「住所（アドレス）をメモした紙」。空っぽ（nullptr）にもなれるし、別の住所を指し直すこともできる。\n・参照（&）は「実体につけた『あだ名』」。絶対に nullptr にはなれず、生涯その実体を指し続ける！\nそして NULL は大昔の整数の 0 でも、C++11 の【nullptr】は正真正銘のポインタ専用型だよ！'
         }
       ],
       explanationText: `
@@ -417,7 +417,7 @@ void printName(const std::string& name) {
           id: 'dlg-syn-8',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'ラムダ式【C++11】はその場限りの使い捨て関数をスマートに書く武器じゃ！そして山括弧 `<>` は【テンプレート】と呼ばれ、「型だけを差し替えて同じ処理を使い回す」C++の奥義なんじゃ！両方押さえておくぞ！'
+          text: 'ラムダ式【C++11】はその場限りの使い捨て関数をスマートに書く武器だよ！そして山括弧 `<>` は【テンプレート】と呼ばれ、「型だけを差し替えて同じ処理を使い回す」C++の奥義なんだ！両方押さえておこう！'
         }
       ],
       explanationText: `
@@ -513,7 +513,7 @@ double maxDbl = myMax(3.14, 2.71);      // 引数から自動型推論: T = doub
           id: 'dlg-syn-10',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'struct と class の違いはたった1つ！【何も書かなかった時のデフォルトが public か private か】だけじゃ！\nそして C++11 から加わった `= default`, `= delete`, `override` は、設計ミスをコンパイル段階で100%弾く現代の必須装備じゃ！'
+          text: 'struct と class の違いはたった1つ！【何も書かなかった時のデフォルトが public か private か】だけだよ！\nそして C++11 から加わった `= default`, `= delete`, `override` は、設計ミスをコンパイル段階で100%弾く現代の必須装備だよ！'
         }
       ],
       explanationText: `
@@ -598,7 +598,7 @@ public:
           id: 'dlg-syn-12',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'うむ！`std::vector` と `std::unordered_map` はゲーム開発の主食じゃ！\nそして C++17 で登場した【std::string_view】は、「メモリコピーを一切起こさずに文字列を覗き見する」現代C++の超高速キラー機能じゃぞ！'
+          text: 'うん！`std::vector` と `std::unordered_map` はゲーム開発の主食だよ！\nそして C++17 で登場した【std::string_view】は、「メモリコピーを一切起こさずに文字列を覗き見する」現代C++の超高速キラー機能だよ！'
         }
       ],
       explanationText: `
@@ -712,7 +712,7 @@ std::unique_ptr<Weapon> playerWeapon = std::move(weapon);
           id: 'dlg-syn-14',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'C言語の丸カッコキャストは「何でも無理やり型変換する万能のこぎり」じゃ！危険なポインタ変換も数値変換も同じ構文だから、重大なバグを見逃してしまう。\nC++の4大キャストは【何のためにキャストしているのかという意図を明確にし、危険な変換をコンパイラに拒否させる防壁】なんじゃよ！'
+          text: 'C言語の丸カッコキャストは「何でも無理やり型変換する万能のこぎり」だよ！危険なポインタ変換も数値変換も同じ構文だから、重大なバグを見逃してしまう。\nC++の4大キャストは【何のためにキャストしているのかという意図を明確にし、危険な変換をコンパイラに拒否させる防壁】なんだよ！'
         }
       ],
       explanationText: `

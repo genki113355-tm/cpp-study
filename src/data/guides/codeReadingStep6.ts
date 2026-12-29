@@ -29,7 +29,7 @@ export const CODE_READING_STEP_6: Chapter = {
           id: 'dlg-r6-2',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'ふぉっふぉっふぉ！それこそが全プログラマを恐怖のどん底に叩き落とす【Use-After-Free（解放後メモリ参照）】の遅延地雷じゃ！すでに delete された敵オブジェクトの残骸ポインタを爆発エフェクトが握り続け、別の誰かがそのメモリを再利用した瞬間にデータが壊れたのじゃ！'
+          text: 'なるほど、それこそが全プログラマを恐怖のどん底に叩き落とす【Use-After-Free（解放後メモリ参照）】の遅延地雷だよ！すでに delete された敵オブジェクトの残骸ポインタを爆発エフェクトが握り続け、別の誰かがそのメモリを再利用した瞬間にデータが壊れてしまったんだ！'
         },
         {
           id: 'dlg-r6-3',
@@ -41,7 +41,7 @@ export const CODE_READING_STEP_6: Chapter = {
           id: 'dlg-r6-4',
           speaker: 'shirokuma',
           emotion: 'smug',
-          text: '現代の開発には【AddressSanitizer（ASan）】という最強の鑑識ツールがある！メモリ確保・解放・アクセスの全履歴を記録し、不正アクセスの瞬間に「いつ誰が確保し、いつ誰が解放し、誰が不当に読んだか」の3大証拠を一瞬で出力してくれるのじゃ！'
+          text: '現代の開発には【AddressSanitizer（ASan）】という最強の鑑識ツールがある！メモリ確保・解放・アクセスの全履歴を記録し、不正アクセスの瞬間に「いつ誰が確保し、いつ誰が解放し、誰が不当に読んだか」の3大証拠を一瞬で出力してくれるんだよ！'
         }
       ],
       explanationText: `

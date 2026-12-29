@@ -28,7 +28,7 @@ export const chapterModernIfConstexpr: Chapter = {
           id: 'dm8-2',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'ふぉっふぉっふぉ！SFINAE（置換失敗はエラーにあらず）の黒魔術じゃな！オーバーロードの解決順序やテンプレート特殊化を駆使して、コンパイラを騙すように書く技法じゃ。世界中のプロがこれで何千時間も浪費してきたのじゃ。'
+          text: 'なるほど、SFINAE（置換失敗はエラーにあらず）の黒魔術だね！オーバーロードの解決順序やテンプレート特殊化を駆使して、コンパイラを騙すように書く技法だよ。世界中のプロがこれで何千時間も浪費してきたんだよ。'
         },
         {
           id: 'dm8-3',
@@ -40,7 +40,7 @@ export const chapterModernIfConstexpr: Chapter = {
           id: 'dm8-4',
           speaker: 'shirokuma',
           emotion: 'smug',
-          text: 'それこそが C++17 で導入された【if constexpr】じゃ！条件式がコンパイル時に評価され、合致しない方のブランチはコンパイラが綺麗サッパリ消滅させてくれる。普通の if 文と同じ感覚でメタプログラミングができるのじゃ！'
+          text: 'それこそが C++17 で導入された【if constexpr】だよ！条件式がコンパイル時に評価され、合致しない方のブランチはコンパイラが綺麗サッパリ消滅させてくれる。普通の if 文と同じ感覚でメタプログラミングができるんだよ！'
         }
       ],
       paradigmComparison: {
@@ -112,7 +112,7 @@ void processValue(T val) {
           id: 'dm8-6',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'ふぉっふぉ！C++17の【構造化束縛（Structured Bindings）】を使えば、`for (const auto& [id, enemy] : enemyMap)` と書くだけで一発解決じゃ！'
+          text: 'なるほど！C++17の【構造化束縛（Structured Bindings）】を使えば、`for (const auto& [id, enemy] : enemyMap)` と書くだけで一発解決だよ！'
         },
         {
           id: 'dm8-7',
@@ -124,7 +124,7 @@ void processValue(T val) {
           id: 'dm8-8',
           speaker: 'shirokuma',
           emotion: 'smug',
-          text: 'そうじゃ！しかもC++の構造化束縛は、値コピーだけでなく【参照（auto&）】でも受け取れるから、重いオブジェクトのコピーもゼロじゃぞ！'
+          text: 'そうなんだ！しかもC++の構造化束縛は、値コピーだけでなく【参照（auto&）】でも受け取れるから、重いオブジェクトのコピーもゼロだよ！'
         }
       ],
       processSteps: [
@@ -163,7 +163,7 @@ void processValue(T val) {
           id: 'dm8-10',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'うむ！そこで【初期化文付き if (if with initializer)】の出番じゃ！`if (auto it = map.find(key); it != map.end())` と書けば、it の寿命は if ブロックの中だけに限定される！'
+          text: 'うん！そこで【初期化文付き if (if with initializer)】の出番だよ！`if (auto it = map.find(key); it != map.end())` と書けば、it の寿命は if ブロックの中だけに限定される！'
         },
         {
           id: 'dm8-11',
@@ -175,7 +175,7 @@ void processValue(T val) {
           id: 'dm8-12',
           speaker: 'shirokuma',
           emotion: 'smug',
-          text: 'それがC++17の【フォールド式（Fold Expressions）】じゃ！M4では再帰関数やダミー配列トリックを使って展開しておったが、C++17なら `(... + args)` と書くだけで全引数の合計や出力が1行で書けるのじゃ！'
+          text: 'それがC++17の【フォールド式（Fold Expressions）】だよ！M4では再帰関数やダミー配列トリックを使って展開していたけど、C++17なら `(... + args)` と書くだけで全引数の合計や出力が1行で書けるんだよ！'
         }
       ],
       takeaways: [
@@ -204,7 +204,7 @@ void processValue(T val) {
           id: 'dm8-14',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: '見事じゃ！仮想関数テーブル（vtable）のオーバーヘッドもキャストの危険も完全ゼロで、コンパイル時に最高速のコードへと展開されるぞ！'
+          text: '見事だよ！仮想関数テーブル（vtable）のオーバーヘッドもキャストの危険も完全ゼロで、コンパイル時に最高速のコードへと展開されるよ！'
         }
       ],
       codeFiles: [

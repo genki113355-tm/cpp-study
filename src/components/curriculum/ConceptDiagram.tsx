@@ -469,7 +469,7 @@ export const ConceptDiagram: React.FC<ConceptDiagramProps> = ({ type }) => {
               【シロクマ指導官のアーキテクチャ原則：unique_ptr をデフォルトとせよ】
             </strong>
             <p>
-              「とりあえず shared_ptr にしておけば安心」は初心者の最大の悪手じゃ！
+              「とりあえず shared_ptr にしておけば安心」は初心者の最大の悪手だよ！
               shared_ptr はスレッドセーフな参照カウント用管理ブロックのアトミック演算オーバーヘッドを持つ。
               <strong>設計の基本は 100% unique_ptr で組み立て、どうしても真の所有権共有が必要なときだけ shared_ptr を使え！</strong>
             </p>

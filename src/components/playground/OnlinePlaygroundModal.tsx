@@ -434,7 +434,7 @@ export const OnlinePlaygroundModal: React.FC<OnlinePlaygroundModalProps> = ({
             />
             <span className="text-slate-800 dark:text-slate-300">
               <b className="text-cyan-800 dark:text-cyan-300 font-mono">シロクマ指導官 : </b>
-              どんな実験をしても壊れない安全な環境じゃ！どんどんコードを書き換えてC++の挙動を体感するがよい！
+              どんな実験をしても壊れない安全な環境だよ！どんどんコードを書き換えてC++の挙動を体感してみよう！
             </span>
           </div>
 

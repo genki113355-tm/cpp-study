@@ -20,13 +20,13 @@ export const chapterL10: Chapter = {
           id: 'dl10-1',
           speaker: 'penguin',
           emotion: 'sweating',
-          text: 'ベン先生、助けてください……！ボスが画面いっぱいに1万発の弾幕（通常弾・誘導弾・レーザー）を放つ演出を作ったんです。弾の基底クラス `virtual void update() = 0;` を作って綺麗なオブジェクト指向で書いたんですが、弾幕が出た瞬間にフレームレートが60FPSから15FPSまで大暴落しました……！'
+          text: 'シロクマ先生、助けてください……！ボスが画面いっぱいに1万発の弾幕（通常弾・誘導弾・レーザー）を放つ演出を作ったんです。弾の基底クラス `virtual void update() = 0;` を作って綺麗なオブジェクト指向で書いたんですが、弾幕が出た瞬間にフレームレートが60FPSから15FPSまで大暴落しました……！'
         },
         {
           id: 'dl10-2',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'ガハハ！1万個のオブジェクトに対して毎フレーム virtual 関数を呼び出しておるのか！CPUが悲鳴を上げて白目を剥くのも無理はないわい！'
+          text: '1万個のオブジェクトに対して毎フレーム virtual 関数を呼び出しているのか！CPUが悲鳴を上げて白目を剥くのも無理はないわい！'
         },
         {
           id: 'dl10-3',
@@ -38,7 +38,7 @@ export const chapterL10: Chapter = {
           id: 'dl10-4',
           speaker: 'shirokuma',
           emotion: 'smug',
-          text: '仮想関数には【3大パフォーマンスキラー】が潜んでおるからじゃ！1つ目は「vptr ➔ vtable ➔ 関数アドレス」と2回もメモリを辿る間接呼び出しコスト。2つ目は関数の実体が実行時まで不明なため【コンパイラが関数をインライン展開（Inlining）できない】こと。そして3つ目は、各弾オブジェクトに vptr（8バイト）が強制付加されてキャッシュ効率が崩壊することじゃ！'
+          text: '仮想関数には【3大パフォーマンスキラー】が潜んでいるからなんだ！1つ目は「vptr ➔ vtable ➔ 関数アドレス」と2回もメモリを辿る間接呼び出しコスト。2つ目は関数の実体が実行時まで不明なため【コンパイラが関数をインライン展開（Inlining）できない】こと。そして3つ目は、各弾オブジェクトに vptr（8バイト）が強制付加されてキャッシュ効率が崩壊することだよ！'
         }
       ],
       paradigmComparison: {
@@ -194,13 +194,13 @@ int main() {
           id: 'dl10-5',
           speaker: 'penguin',
           emotion: 'shocked',
-          text: 'ベン先生！このコード、構文エラーじゃないんですか！？\n`class Bullet : public BulletBase<Bullet>`\n自分がまだ定義し終わっていないのに、自分の名前 `Bullet` を親クラスのテンプレート引数に渡すなんて、タイムパラドックスみたいなこと許されるんですか！？'
+          text: 'シロクマ先生！このコード、構文エラーじゃないんですか！？\n`class Bullet : public BulletBase<Bullet>`\n自分がまだ定義し終わっていないのに、自分の名前 `Bullet` を親クラスのテンプレート引数に渡すなんて、タイムパラドックスみたいなこと許されるんですか！？'
         },
         {
           id: 'dl10-6',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'ガハハ！それこそが世界中のC++プログラマを驚嘆させた【奇妙に再帰したテンプレートパターン（CRTP）】の美しいトリックなんじゃよ！'
+          text: 'おお、それこそが世界中のC++プログラマを驚嘆させた【奇妙に再帰したテンプレートパターン（CRTP）】の美しいトリックなんだよ！'
         },
         {
           id: 'dl10-7',
@@ -212,7 +212,7 @@ int main() {
           id: 'dl10-8',
           speaker: 'shirokuma',
           emotion: 'smug',
-          text: 'クラスの継承節（: public ...）を評価する時点で、コンパイラは既に `class Bullet` という型の名前が存在することを知っておる（不完全型）。そして基底クラスのメンバ関数が実際にコンパイル（実体化）されるのは、プログラム中で呼び出された瞬間じゃ！その時には Bullet の完全な定義が終わっておるから、安全に `static_cast<Bullet*>(this)` が成立するんじゃよ！'
+          text: 'クラスの継承節（: public ...）を評価する時点で、コンパイラは既に `class Bullet` という型の名前が存在することを知っている（不完全型）。そして基底クラスのメンバ関数が実際にコンパイル（実体化）されるのは、プログラム中で呼び出された瞬間だよ！その時には Bullet の完全な定義が終わっているから、安全に `static_cast<Bullet*>(this)` が成立するんだよ！'
         }
       ],
       processSteps: [
@@ -336,13 +336,13 @@ int main() {
           id: 'dl10-9',
           speaker: 'penguin',
           emotion: 'thinking',
-          text: 'ベン先生、CRTPが超高速なのは分かりましたが、`std::vector<SpaceObject*>` みたいに異なる弾を1つの配列にまとめてループで回すことはできないんですか？'
+          text: 'シロクマ先生、CRTPが超高速なのは分かりましたが、`std::vector<SpaceObject*>` みたいに異なる弾を1つの配列にまとめてループで回すことはできないんですか？'
         },
         {
           id: 'dl10-10',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: '良い着眼点じゃ！結論から言うと【そのままでは異種コンテナにまとめられない】！`SpaceObject<LaserBeam>` と `SpaceObject<HomingMissile>` はコンパイラから見れば全くの別型じゃからな！'
+          text: '良い着眼点だよ！結論から言うと【そのままでは異種コンテナにまとめられない】！`SpaceObject<LaserBeam>` と `SpaceObject<HomingMissile>` はコンパイラから見れば全くの別型だからね！'
         },
         {
           id: 'dl10-11',
@@ -354,7 +354,7 @@ int main() {
           id: 'dl10-12',
           speaker: 'shirokuma',
           emotion: 'happy',
-          text: '弾の種類ごとに `std::vector<LaserBeam>`、`std::vector<HomingMissile>` と別々の連続メモリ（データ指向配列）で管理してCRTPで爆速一括処理するんじゃ！さらに「生存インスタンス数の自動計測」や「型安全な複製（Cloneable）」といった機能を部品として注入する【静的Mix-in】としても大活躍するぞ！'
+          text: '弾の種類ごとに `std::vector<LaserBeam>`、`std::vector<HomingMissile>` と別々の連続メモリ（データ指向配列）で管理してCRTPで爆速一括処理するんだよ！さらに「生存インスタンス数の自動計測」や「型安全な複製（Cloneable）」といった機能を部品として注入する【静的Mix-in】としても大活躍するよ！'
         }
       ],
       processSteps: [

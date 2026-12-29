@@ -28,7 +28,7 @@ export const chapterL19: Chapter = {
           id: 'dl19-2',
           speaker: 'shirokuma',
           emotion: 'shocked',
-          text: 'バッカモーーーン！リアルタイムアクションゲームやFPSでTCPを使うのは、時速200kmで走るレーシングカーに錨（いかり）をつけるようなものじゃ！'
+          text: 'ストップ！それはとても危険だよ！リアルタイムアクションゲームやFPSでTCPを使うのは、時速200kmで走るレーシングカーに錨（いかり）をつけるようなもんだよ！'
         },
         {
           id: 'dl19-3',
@@ -40,7 +40,7 @@ export const chapterL19: Chapter = {
           id: 'dl19-4',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'TCPは「途中のパケットが1つでも欠落（パケロス）したら、再送が成功するまで後続の全パケットの処理をストップさせる（Head-of-Line Blocking）」という致命的な挙動をするのじゃ！1秒前の古い自機座標などゲームではゴミ同然！最新の座標さえ届けば古いパケットなど捨てて構わんのじゃ！'
+          text: 'TCPは「途中のパケットが1つでも欠落（パケロス）したら、再送が成功するまで後続の全パケットの処理をストップさせる（Head-of-Line Blocking）」という致命的な挙動をしよう！1秒前の古い自機座標などゲームではゴミ同然！最新の座標さえ届けば古いパケットなど捨てて構わないんだよ！'
         }
       ],
       paradigmComparison: {
@@ -97,7 +97,7 @@ export const chapterL19: Chapter = {
           id: 'dl19-6',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'これぞ低レイヤネットワークの登竜門、【エンディアン（バイトオーダー）問題】じゃ！PC（x86）は下位バイトから並ぶリトルエンディアン、ネットワーク標準（および一部のCPU）は上位バイトから並ぶビッグエンディアンなのじゃ！'
+          text: 'これぞ低レイヤネットワークの登竜門、【エンディアン（バイトオーダー）問題】だよ！PC（x86）は下位バイトから並ぶリトルエンディアン、ネットワーク標準（および一部のCPU）は上位バイトから並ぶビッグエンディアンなんだよ！'
         }
       ],
       explanationText: `
@@ -204,13 +204,13 @@ inline void deserializePlayerPacket(const char* buffer, PlayerSyncPacket& dst) {
           id: 'dl19-8',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'パケットが届いた瞬間にその座標へワープさせてはならん！過去の座標から現在の目標座標へ向かって、時間をかけて滑らかに中間座標を計算する【線形補間（Lerp：Linear Interpolation）】を使うのじゃ！'
+          text: 'パケットが届いた瞬間にその座標へワープさせちゃダメだよ！過去の座標から現在の目標座標へ向かって、時間をかけて滑らかに中間座標を計算する【線形補間（Lerp：Linear Interpolation）】を使おう！'
         },
         {
           id: 'dl19-9',
           speaker: 'shirokuma',
           emotion: 'smug',
-          text: 'さらに、パケットが途切れた間も「相手は前の速度ベクトルを維持して進んでいるはずだ」と未来の位置を先読み計算する【推測航法（Dead Reckoning）】を組み合わせれば、遅延をプレイヤーに全く気付かせない魔法が完成するのじゃ！'
+          text: 'さらに、パケットが途切れた間も「相手は前の速度ベクトルを維持して進んでいるはずだ」と未来の位置を先読み計算する【推測航法（Dead Reckoning）】を組み合わせれば、遅延をプレイヤーに全く気付かせない魔法が完成しよう！'
         }
       ],
       codeFiles: [
@@ -307,7 +307,7 @@ int main() {
           id: 'dl19-11',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'デフォルトのソケットは「データが来るまで待機するブロッキングモード」じゃ！ゲームループで使うソケットは、必ず【ノンブロッキングモード（Non-blocking I/O）】に設定して「パケットが来ていなければ即座にエラーEWOULDBLOCKを返して処理を抜ける」ように仕込むのじゃ！'
+          text: 'デフォルトのソケットは「データが来るまで待機するブロッキングモード」だよ！ゲームループで使うソケットは、必ず【ノンブロッキングモード（Non-blocking I/O）】に設定して「パケットが来ていなければ即座にエラーEWOULDBLOCKを返して処理を抜ける」ように仕込むんだよ！'
         }
       ],
       takeaways: [

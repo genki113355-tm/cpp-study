@@ -20,13 +20,13 @@ export const chapterL8: Chapter = {
           id: 'dl8-1',
           speaker: 'penguin',
           emotion: 'sweating',
-          text: 'ベン先生……！UIボタンのクリック処理をC言語の教科書通りに `typedef void (*ClickCallback)(void* userData);` で実装したんです。ボタンを押したら自機のボムを発動させようとしたんですが、ゲームが謎の即死クラッシュを起こしました……！'
+          text: 'シロクマ先生……！UIボタンのクリック処理をC言語の教科書通りに `typedef void (*ClickCallback)(void* userData);` で実装したんです。ボタンを押したら自機のボムを発動させようとしたんですが、ゲームが謎の即死クラッシュを起こしました……！'
         },
         {
           id: 'dl8-2',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'ガハハ！どれどれ、コードを見せてみろ……ほう、ボタン生成時に渡した `userData` は `SoundManager*` なのに、コールバック関数の中で `(Player*)userData` にキャストして `player->fireBomb()` を呼んでおるぞ！'
+          text: 'どれどれ、コードを見せてみろ……ほう、ボタン生成時に渡した `userData` は `SoundManager*` なのに、コールバック関数の中で `(Player*)userData` にキャストして `player->fireBomb()` を呼んでいるよ！'
         },
         {
           id: 'dl8-3',
@@ -38,7 +38,7 @@ export const chapterL8: Chapter = {
           id: 'dl8-4',
           speaker: 'shirokuma',
           emotion: 'smug',
-          text: 'それこそが `void*`（型なしポインタ）の呪いじゃ！C言語では関数の引数を共通化するために `void*` で何でも受け渡す設計が流行ったが、それは「コンパイラの型チェックという最大の安全網を自らドブに捨てる悪魔の契約」なんじゃよ！'
+          text: 'それこそが `void*`（型なしポインタ）の呪いだよ！C言語では関数の引数を共通化するために `void*` で何でも受け渡す設計が流行ったが、それは「コンパイラの型チェックという最大の安全網を自らドブに捨てる悪魔の契約」なんだよ！'
         }
       ],
       paradigmComparison: {
@@ -220,13 +220,13 @@ public:
           id: 'dl8-5',
           speaker: 'penguin',
           emotion: 'thinking',
-          text: 'ベン先生、インターフェースを作るのもいいですが、わざわざ基底クラスを継承せずに「Playerクラスの `fireBomb` メンバ関数」を直接関数ポインタに代入できないんですか？ `void (*fp)() = &Player::fireBomb;` と書いたらコンパイラに怒鳴られました……。'
+          text: 'シロクマ先生、インターフェースを作るのもいいですが、わざわざ基底クラスを継承せずに「Playerクラスの `fireBomb` メンバ関数」を直接関数ポインタに代入できないんですか？ `void (*fp)() = &Player::fireBomb;` と書いたらコンパイラに怒鳴られました……。'
         },
         {
           id: 'dl8-6',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'フォッフォッフォ！それがC++初心者が2番目にぶつかる巨岩【メンバ関数ポインタの怪】じゃ！メンバ関数は普通の関数とは全く別物なんじゃよ！'
+          text: 'フォッフォッフォ！それがC++初心者が2番目にぶつかる巨岩【メンバ関数ポインタの怪】だよ！メンバ関数は普通の関数とは全く別物なんだよ！'
         },
         {
           id: 'dl8-7',
@@ -238,7 +238,7 @@ public:
           id: 'dl8-8',
           speaker: 'shirokuma',
           emotion: 'smug',
-          text: 'メンバ関数を呼ぶには、必ず暗黙の第1引数として【どのインスタンスかを示す `this` ポインタ】をCPUレジスタ（ECXやRDI）にセットせねばならん！さらに多重継承や仮想関数がある場合、`this` ポインタを何バイトずらすか（オフセット）や、`vtable` の何番目かという情報が必要になる。そのためメンバ関数ポインタのサイズは8バイトではなく【16バイトや24バイト】にも膨れ上がるんじゃ！'
+          text: 'メンバ関数を呼ぶには、必ず暗黙の第1引数として【どのインスタンスかを示す `this` ポインタ】をCPUレジスタ（ECXやRDI）にセットしないといけないんだ！さらに多重継承や仮想関数がある場合、`this` ポインタを何バイトずらすか（オフセット）や、`vtable` の何番目かという情報が必要になる。そのためメンバ関数ポインタのサイズは8バイトではなく【16バイトや24バイト】にも膨れ上がるんだよ！'
         }
       ],
       processSteps: [
@@ -342,7 +342,7 @@ int main() {
           id: 'dl8-10',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'お見事！まさにそれこそが、C#の `delegate` やモダンC++の `std::function` の原型となった【Delegate（委譲）パターン】じゃ！ゲーム開発の歴史において、UIシステムやイベントディスパッチャを救った伝説の技法じゃな！'
+          text: 'お見事！まさにそれこそが、C#の `delegate` やモダンC++の `std::function` の原型となった【Delegate（委譲）パターン】だよ！ゲーム開発の歴史において、UIシステムやイベントディスパッチャを救った伝説の技法だね！'
         },
         {
           id: 'dl8-11',

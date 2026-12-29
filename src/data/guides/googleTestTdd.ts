@@ -27,7 +27,7 @@ export const GOOGLE_TEST_TDD_GUIDE: Chapter = {
           id: 'dlg-gt-2',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'うむ、痛いほど分かるぞ。C++はPythonやJavaのような実行時例外ガードが薄く、些細なバグが「メモリ破壊」や「未定義動作」という最悪の形で吹き飛ぶ。だからこそ、プロの現場では【手動プレイでの動作確認】ではなく【ミリ秒単位で何千回も走る自動ユニットテスト】をビルドパイプライン（CI）に組み込むのが絶対常識なのじゃ！',
+          text: 'うん、その気持ちはすごくよくわかるよ。C++はPythonやJavaのような実行時例外ガードが薄く、些細なバグが「メモリ破壊」や「未定義動作」という最悪の形で吹き飛ぶ。だからこそ、プロの現場では【手動プレイでの動作確認】ではなく【ミリ秒単位で何千回も走る自動ユニットテスト】をビルドパイプライン（CI）に組み込むのが絶対常識なんだよ！',
         },
       ],
       explanationText: `
@@ -68,7 +68,7 @@ export const GOOGLE_TEST_TDD_GUIDE: Chapter = {
           id: 'dlg-gt-4',
           speaker: 'shirokuma',
           emotion: 'smug',
-          text: 'いい質問じゃ！gtestには主に `EXPECT_*` と `ASSERT_*` の2種類のアサーションがある。この2つの使い分けこそが最初の重要関門じゃぞ！',
+          text: 'いい質問だよ！gtestには主に `EXPECT_*` と `ASSERT_*` の2種類のアサーションがある。この2つの使い分けこそが最初の重要関門だよ！',
         },
       ],
       explanationText: `
@@ -124,7 +124,7 @@ TEST(PointerTest, SafeDereference) {
           id: 'dlg-gt-6',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'カッカッカ！そこがミソなんじゃ！\nテストを先に書くということは、「この関数はどう呼ばれたいか？どんな引数で何を返すべきか？」という【利用者の視点（API仕様）】を強制的に固める作業なんじゃ。仕様が決まってから中身を作る。これがTDDの真髄じゃ！',
+          text: 'なるほど！そこがミソなんだ！\nテストを先に書くということは、「この関数はどう呼ばれたいか？どんな引数で何を返すべきか？」という【利用者の視点（API仕様）】を強制的に固める作業なんだ。仕様が決まってから中身を作る。これがTDDの真髄だよ！',
         },
       ],
       explanationText: `

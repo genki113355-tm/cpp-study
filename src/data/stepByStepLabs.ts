@@ -132,7 +132,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
         dialogue: {
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'ガハハ！見よ！「変数に直接代入させるな、関数という関所を通せ」――これがオブジェクト指向のカプセル化の第一歩じゃ！不正な値が来ても、関所の if 文で跳ね返せるのだ！'
+          text: '見よ！「変数に直接代入させるな、関数という関所を通せ」――これがオブジェクト指向のカプセル化の第一歩だよ！不正な値が来ても、関所の if 文で防げるんだよ！'
         },
         takeaway: '関数を経由させることで、「バリデーション（境界チェック）」と「デバッグログ」を一箇所に集約できます。'
       },
@@ -283,7 +283,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
         dialogue: {
           speaker: 'shirokuma',
           emotion: 'smug',
-          text: '見たか！これぞコンパイラの鉄壁ガードじゃ！private にしたメンバは、外部から1ミリも触ることができん。バグを実行時に出すのではなく、「コンパイルエラー」にして世に出さないのがC++流じゃ！'
+          text: '見たか！これぞコンパイラの鉄壁ガードだよ！private にしたメンバは、外部から1ミリも触ることができない。バグを実行時に出すのではなく、「コンパイルエラー」にして世に出さないのがC++流だよ！'
         },
         takeaway: 'private はプログラマのミスをコンパイラに叱らせるための強力なセーフティネットです。'
       },
@@ -424,7 +424,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
         dialogue: {
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'これぞモダンC++の至宝【RAII（Resource Acquisition Is Initialization）】じゃ！delete という単語自体をコードから永久追放した。スコープを抜ければコンパイラが100%確実に後始末してくれる！'
+          text: 'これぞモダンC++の至宝【RAII（Resource Acquisition Is Initialization）】だよ！delete という単語自体をコードから永久追放した。スコープを抜ければコンパイラが100%確実に後始末してくれる！'
         },
         takeaway: 'std::unique_ptr を使えば、コピー不可（所有者1人のみ）かつ自動解放となり、二重解放・リークは構造的に発生不能になります。'
       },
@@ -712,7 +712,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
         dialogue: {
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'これぞレガシー現場の黄金律【静的オブジェクトプール】じゃ！起動時に64個分の配列を用意しておき、死んだスロットを使い回す。ヒープへの問い合わせが0回になるから、断片化もリークも原理的に起こり得ん！'
+          text: 'これぞレガシー現場の黄金律【静的オブジェクトプール】だよ！起動時に64個分の配列を用意しておき、死んだスロットを使い回す。ヒープへの問い合わせが0回になるから、断片化もリークも原理的に起こり得ないよ！'
         },
         takeaway: '静的プールを使えば、実行時のメモリ確保コストは完全にゼロ（O(1)）になり、決定論的な安定動作が保証されます。'
       },
@@ -874,7 +874,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
         dialogue: {
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'これぞオブジェクト指向の王道【ポリモーフィズム（多態性）】じゃ！基底クラス Enemy に純粋仮想関数（= 0）を定義し、個別の振る舞いは各クラスに閉じ込める。呼び出し側は switch 文を書く必要が一切なくなるのじゃ！'
+          text: 'これぞオブジェクト指向の王道【ポリモーフィズム（多態性）】だよ！基底クラス Enemy に純粋仮想関数（= 0）を定義し、個別の振る舞いは各クラスに閉じ込める。呼び出し側は switch 文を書く必要が一切なくなるんだよ！'
         },
         takeaway: '仮想関数テーブル（vtable）により、コンパイラが実行時に適切な派生クラスの関数を自動解決してくれます。'
       },
@@ -1037,7 +1037,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
         dialogue: {
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'これぞGoFの精髄【State（状態）パターン】じゃ！「現在どの状態か」を独立したクラスとして実体化し、状態ごとの入力をカプセル化する。状態は常に1つしか存在し得ないため、フラグの矛盾が原理的に起きん！'
+          text: 'これぞGoFの精髄【State（状態）パターン】だよ！「現在どの状態か」を独立したクラスとして実体化し、状態ごとの入力をカプセル化する。状態は常に1つしか存在し得ないため、フラグの矛盾が原理的に起きないんだ！'
         },
         takeaway: 'Stateパターンを適用することで、状態ごとの振る舞いが1つのクラスにまとまり、遷移ロジックが極めて明快になります。'
       },
@@ -1188,7 +1188,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
         dialogue: {
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'これぞC++の真骨頂【演算子オーバーロード】じゃ！ユーザー定義型であっても、組み込みの int や float と全く同じ「+」や「*」で直感的に計算できるようにする。数式そのまま記述できるからバグが激減するぞ！'
+          text: 'これぞC++の真骨頂【演算子オーバーロード】だよ！ユーザー定義型であっても、組み込みの int や float と全く同じ「+」や「*」で直感的に計算できるようにする。数式そのまま記述できるからバグが激減するよ！'
         },
         takeaway: '演算子オーバーロードは、自然な数学的表現を提供し、引数取り違えバグを撲滅する強力な武器です。'
       },
@@ -1335,7 +1335,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
         dialogue: {
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'これぞ現場のセーブデータ設計じゃ！構造体の丸投げを廃止し、バイト配列に1つずつ明示的にオフセット書き込みする。これならSwitch、PS5、PC、iOSのどこで読み書きしても絶対に1ビットも狂わん！'
+          text: 'これぞ現場のセーブデータ設計だよ！構造体の丸投げを廃止し、バイト配列に1つずつ明示的にオフセット書き込みする。これならSwitch、PS5、PC、iOSのどこで読み書きしても絶対に1ビットも狂わないよ！'
         },
         takeaway: 'バイナリ保存・ネットワーク通信では、固定幅型（<cstdint>）と明示的なバイトパッキングが絶対の鉄則です。'
       },
@@ -1485,7 +1485,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
         dialogue: {
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'これぞC++の委譲【Delegate】の原型じゃ！「どのインスタンスの、どのメンバ関数を呼ぶか」をテンプレートで型安全にバインドする。型が食い違っていればコンパイルの瞬間に弾かれるぞ！'
+          text: 'これぞC++の委譲【Delegate】の原型だよ！「どのインスタンスの、どのメンバ関数を呼ぶか」をテンプレートで型安全にバインドする。型が食い違っていればコンパイルの瞬間に弾かれるよ！'
         },
         takeaway: 'メンバ関数ポインタとテンプレートを組み合わせることで、void* の危険性をゼロにしたイベント通知基盤が構築できます。'
       },
@@ -1639,7 +1639,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
         dialogue: {
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'これがC++の必殺技【仮想基底クラス（Virtual Inheritance）】じゃ！virtual をつけて継承することで、コンパイラが裏でポインタオフセットを調整し、基底クラス Enemy をたった1つに合体させてくれるのじゃ！'
+          text: 'これがC++の必殺技【仮想基底クラス（Virtual Inheritance）】だよ！virtual をつけて継承することで、コンパイラが裏でポインタオフセットを調整し、基底クラス Enemy をたった1つに1つにまとめてくれるんだよ！'
         },
         takeaway: '仮想継承を使うことで菱形継承の曖昧さは解決できますが、内部オフセット参照によるコストが生じるため、真の現場では「インターフェースのみの多重継承」か「コンポジション（部品の合成）」が推奨されます。'
       },
@@ -1776,7 +1776,7 @@ export const STEP_BY_STEP_LABS: Record<string, ChapterLabScenario> = {
         dialogue: {
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'これぞC++が生み出した超絶技巧【CRTP（Curiously Recurring Template Pattern）】じゃ！基底クラスが派生クラスの型を知っているため、キャストがコンパイル時に静的解決され、vtableが跡形もなく消滅するのじゃ！'
+          text: 'これぞC++が生み出した超絶技巧【CRTP（Curiously Recurring Template Pattern）】だよ！基底クラスが派生クラスの型を知っているため、キャストがコンパイル時に静的解決され、vtableが跡形もなく消滅しよう！'
         },
         takeaway: 'CRTPを使えば、共通の基底インターフェースを持たせつつ、実行時オーバーヘッド完全ゼロ（0バイト・0サイクル）の静的ポリモーフィズムが手に入ります。'
       },

@@ -20,13 +20,13 @@ export const chapterL9: Chapter = {
           id: 'dl9-1',
           speaker: 'penguin',
           emotion: 'sweating',
-          text: 'ベン先生、大惨事です……！ステージ3のボスを作ろうと思って、既に動いている `FlyingEnemy`（飛行）と `ShootingEnemy`（射撃）の両方を多重継承したんです。そしたら `error: reference to hp is ambiguous`（hp変数が曖昧）という謎のエラーが大量に出てコンパイルすら通らなくなりました……！'
+          text: 'シロクマ先生、大惨事です……！ステージ3のボスを作ろうと思って、既に動いている `FlyingEnemy`（飛行）と `ShootingEnemy`（射撃）の両方を多重継承したんです。そしたら `error: reference to hp is ambiguous`（hp変数が曖昧）という謎のエラーが大量に出てコンパイルすら通らなくなりました……！'
         },
         {
           id: 'dl9-2',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'ガハハ！初心者がオブジェクト指向をかじった後に必ず落ちる悪魔の蟻地獄、【菱形継承の死（Diamond of Death）】に綺麗にハマりおったな！'
+          text: '初心者がオブジェクト指向をかじった後に必ず落ちる悪魔の蟻地獄、【菱形継承の死（Diamond of Death）】に綺麗にハマりおったな！'
         },
         {
           id: 'dl9-3',
@@ -38,7 +38,7 @@ export const chapterL9: Chapter = {
           id: 'dl9-4',
           speaker: 'shirokuma',
           emotion: 'smug',
-          text: 'そこじゃ！Boss のメモリの中に【FlyingEnemyが持ってきたEntity】と【ShootingEnemyが持ってきたEntity】の2つが別々に実体化してしまっておるんじゃ！だから `boss.hp` と書いた時、コンパイラは「どっちのEntityのhpを指しておるんじゃ！？」と激怒するんじゃよ！'
+          text: 'そこだよ！Boss のメモリの中に【FlyingEnemyが持ってきたEntity】と【ShootingEnemyが持ってきたEntity】の2つが別々に実体化してしまっているんだよ！だから `boss.hp` と書いた時、コンパイラは「どっちのEntityのhpを指しているんだ！？」と激怒するんだよ！'
         }
       ],
       paradigmComparison: {
@@ -192,13 +192,13 @@ int main() {
           id: 'dl9-5',
           speaker: 'penguin',
           emotion: 'shocked',
-          text: 'ベン先生……！デバッガでポインタのアドレスを見ていて、恐ろしい怪奇現象を発見してしまいました。`Boss* pBoss = &boss;` のアドレスが `0x1000` なのに、それを `ShootingEnemy* pShoot = pBoss;` にアップキャストしたら、アドレスが勝手に `0x1018` に書き換わったんです！同じオブジェクトを指しているはずなのに、ポインタの値がズレるなんて物理法則が壊れていませんか！？'
+          text: 'シロクマ先生……！デバッガでポインタのアドレスを見ていて、恐ろしい怪奇現象を発見してしまいました。`Boss* pBoss = &boss;` のアドレスが `0x1000` なのに、それを `ShootingEnemy* pShoot = pBoss;` にアップキャストしたら、アドレスが勝手に `0x1018` に書き換わったんです！同じオブジェクトを指しているはずなのに、ポインタの値がズレるなんて物理法則が壊れていませんか！？'
         },
         {
           id: 'dl9-6',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'カッカッカ！壊れてなどおらん、それこそがC++コンパイラが裏で暗躍する【thisポインタ調整オフセット（Pointer Thunk）】の魔術じゃ！'
+          text: 'なるほど！壊れてなんかいないよ、それこそがC++コンパイラが裏で暗躍する【thisポインタ調整オフセット（Pointer Thunk）】の魔術だよ！'
         },
         {
           id: 'dl9-7',
@@ -210,7 +210,7 @@ int main() {
           id: 'dl9-8',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'ShootingEnemy のメンバ関数を実行する時、CPUはその関数が想定している「ShootingEnemy のメンバ変数が並ぶ先頭アドレス」を this ポインタとして受け取る必要がある。メモリの先頭（0x1000）には FlyingEnemy が居座っておるから、ShootingEnemy の位置（0x1018）まで this をジャンプさせねばならんのじゃ！'
+          text: 'ShootingEnemy のメンバ関数を実行する時、CPUはその関数が想定している「ShootingEnemy のメンバ変数が並ぶ先頭アドレス」を this ポインタとして受け取る必要がある。メモリの先頭（0x1000）には FlyingEnemy が居座っているから、ShootingEnemy の位置（0x1018）まで this をジャンプさせる必要があるんだよ！'
         }
       ],
       processSteps: [
@@ -309,13 +309,13 @@ int main() {
           id: 'dl9-9',
           speaker: 'penguin',
           emotion: 'happy',
-          text: 'ベン先生！C++の規格を調べたら、菱形継承を解決する公式機能として【仮想基底クラス（virtual inheritance）】があるのを見つけました！`class FlyingEnemy : virtual public Entity` と書けば、Entity が1つに統合されるんですよね！？これで多重継承使い放題じゃないですか！'
+          text: 'シロクマ先生！C++の規格を調べたら、菱形継承を解決する公式機能として【仮想基底クラス（virtual inheritance）】があるのを見つけました！`class FlyingEnemy : virtual public Entity` と書けば、Entity が1つに統合されるんですよね！？これで多重継承使い放題じゃないですか！'
         },
         {
           id: 'dl9-10',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'フフフ……確かに構文上は解決する。だがピッピン、タダ飯はこの世に存在せん！仮想継承を導入した瞬間に、メモリの肥大化・ポインタ間接アクセスのコスト・そして【クラスのカプセル化崩壊】という重すぎるツケを支払うことになるんじゃぞ！'
+          text: 'フフフ……確かに構文上は解決する。だがペンギンくん、タダ飯はこの世に存在せん！仮想継承を導入した瞬間に、メモリの肥大化・ポインタ間接アクセスのコスト・そして【クラスのカプセル化崩壊】という重すぎるツケを支払うことになるんだよ！'
         },
         {
           id: 'dl9-11',
@@ -327,7 +327,7 @@ int main() {
           id: 'dl9-12',
           speaker: 'shirokuma',
           emotion: 'smug',
-          text: '仮想基底クラスのコンストラクタは、直接の親ではなく【一番末尾の派生クラス（Boss）が直接呼び出さねばならん】というC++の絶対掟がある！親クラスが基底クラスをどう初期化するかという実装隠蔽がすべて粉々に吹き飛ぶんじゃ！'
+          text: '仮想基底クラスのコンストラクタは、直接の親ではなく【一番末尾の派生クラス（Boss）が直接呼び出さなければならない】というC++の絶対掟がある！親クラスが基底クラスをどう初期化するかという実装隠蔽がすべて粉々に吹き飛ぶんだよ！'
         }
       ],
       processSteps: [
@@ -357,7 +357,7 @@ this->hp; // 1. vbptr を読んでオフセットを取得 ➔ 2. その先を�
           title: '最も致命的：最派生クラスへの初期化責任の転嫁',
           codeSnippet: `class BossShip : public FlyingEnemy, public ShootingEnemy {
 public:
-    // ❌ 親クラスではなく、BossShip が直々に Entity を初期化せねばならない！
+    // ❌ 親クラスではなく、BossShip が直々に Entity を初期化しなければならない！
     BossShip(int id, int hp) 
         : Entity(id, hp), // 一番上の基底を末尾が直接呼ぶ（カプセル化崩壊）
           FlyingEnemy(...), 

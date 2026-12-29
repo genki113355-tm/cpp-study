@@ -29,7 +29,7 @@ export const CODE_READING_STEP_8: Chapter = {
           id: 'dlg-r8-2',
           speaker: 'shirokuma',
           emotion: 'shocked',
-          text: 'ガハハ！それぞ実務現場の洗礼、【魔境コード（Spaghetti Legacy）】じゃな！仕様書は存在せず、当時の担当者は既に転職し、テストコードは1行もない…まさに動いていること自体が奇跡の遺産じゃ！'
+          text: 'それこそ実務現場の洗礼、【魔境コード（Spaghetti Legacy）】だね！仕様書は存在せず、当時の担当者は既に転職し、テストコードは1行もない…まさに動いていること自体が奇跡の遺産だよ！'
         },
         {
           id: 'dlg-r8-3',
@@ -41,7 +41,7 @@ export const CODE_READING_STEP_8: Chapter = {
           id: 'dlg-r8-4',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: '丸腰で突撃しては絶対にいかん！魔境コードを解読・改修するには、プロならではの【防護盾】と【安全な鑑識手順】があるのじゃ。順を追って解体していこう！'
+          text: '丸腰でいきなり手を付けるのは危険だよ！魔境コードを解読・改修するには、プロならではの【防護盾】と【安全な鑑識手順】があるんだよ。順を追って解体していこう！'
         }
       ],
       explanationText: `
@@ -80,7 +80,7 @@ export const CODE_READING_STEP_8: Chapter = {
           id: 'dlg-r8-6',
           speaker: 'shirokuma',
           emotion: 'smug',
-          text: '「正しいかどうか」は後回しじゃ！まず必要なのは「現在のコードが、入力Aに対して出力Bを返すという事実」をそのまま記録する【仕様化テスト（Characterization Test）】なんじゃよ！'
+          text: '「正しいかどうか」は後回しだよ！まず必要なのは「現在のコードが、入力Aに対して出力Bを返すという事実」をそのまま記録する【仕様化テスト（Characterization Test）】なんだよ！'
         }
       ],
       explanationText: `

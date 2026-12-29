@@ -28,7 +28,7 @@ export const chapterModernVariadic: Chapter = {
           id: 'dm4-2',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'うむ！そこで登場するのが emplace_back(x, y, "Boss") じゃな！vector 内のメモリ領域で「直接」コンストラクタを呼び出すため、一時オブジェクトのコピーもムーブも一切ゼロじゃ！'
+          text: 'うん！そこで登場するのが emplace_back(x, y, "Boss") だね！vector 内のメモリ領域で「直接」コンストラクタを呼び出すため、一時オブジェクトのコピーもムーブも一切ゼロだよ！'
         },
         {
           id: 'dm4-3',
@@ -40,7 +40,7 @@ export const chapterModernVariadic: Chapter = {
           id: 'dm4-4',
           speaker: 'shirokuma',
           emotion: 'smug',
-          text: 'それこそが【可変引数テンプレート（Variadic Templates）】と【完全転送（Perfect Forwarding）】の合わせ技じゃ！C++11が誇るメタプログラミングの最高傑作じゃぞ！'
+          text: 'それこそが【可変引数テンプレート（Variadic Templates）】と【完全転送（Perfect Forwarding）】の合わせ技だよ！C++11が誇るメタプログラミングの最高傑作だよ！'
         }
       ],
       paradigmComparison: {

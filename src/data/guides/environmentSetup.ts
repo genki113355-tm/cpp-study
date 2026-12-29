@@ -27,7 +27,7 @@ export const ENVIRONMENT_SETUP_GUIDE: Chapter = {
           id: 'dlg-es-2',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'うむ！自分のPCで初めて \`a.out\` や \`app.exe\` が動いた瞬間の感動は格別じゃぞ。C++開発の道具立ては「エディタ」「コンパイラ」「ビルドツール（CMake）」の3人衆で成り立っておる。まずはこの3者の役割を押さえるのじゃ！',
+          text: 'うん！自分のPCで初めて \`a.out\` や \`app.exe\` が動いた瞬間の感動は格別だよ。C++開発の道具立ては「エディタ」「コンパイラ」「ビルドツール（CMake）」の3人衆で成り立っている。まずはこの3者の役割を押さえておこう！',
         },
       ],
       explanationText: `
@@ -185,7 +185,7 @@ add_executable(cpp_invader
           id: 'dlg-es-4',
           speaker: 'shirokuma',
           emotion: 'smug',
-          text: 'その通り！これさえあれば、Windowsで作ったプロジェクトをそのままMacやLinuxの仲間に渡しても、コマンド一発でビルドできるのじゃ！',
+          text: 'その通り！これさえあれば、Windowsで作ったプロジェクトをそのままMacやLinuxの仲間に渡しても、コマンド一発でビルドできるんだよ！',
         },
       ],
     },
@@ -251,7 +251,7 @@ add_executable(cpp_invader
           id: 'dlg-es-6',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'うむ！エラーメッセージを恐れるな、エラーは「ここを直せば動くぞ」というコンパイラからの親切なアドバイスなんじゃ。自分のPCで動かせるようになったお前は、もう立派なC++プログラマの第一歩を踏み出したぞ！',
+          text: 'うん！エラーメッセージは怖くないよ、エラーは「ここを直せば直るよ」というコンパイラからの親切なアドバイスなんだ。自分のPCで動かせるようになった君はもう立派なC++プログラマの第一歩を踏み出したね！',
         },
       ],
       takeaways: [

@@ -28,7 +28,7 @@ export const CODE_READING_STEP_10: Chapter = {
           id: 'dlg-r10-2',
           speaker: 'shirokuma',
           emotion: 'shocked',
-          text: '大喝じゃーーーっ！！それぞまさに【ヘッダインクルードの津波】！GameManager.h がプロジェクト中のあらゆるヘッダからインクルードされておるのじゃ！'
+          text: 'それは本当に危険だよ！！それこそがまさに【ヘッダインクルードの津波】！GameManager.h がプロジェクト中のあらゆるヘッダからインクルードされているんだよ！'
         },
         {
           id: 'dlg-r10-3',
@@ -40,7 +40,7 @@ export const CODE_READING_STEP_10: Chapter = {
           id: 'dlg-r10-4',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'ふっふっふ、【循環依存（Circular Dependency）】の泥沼じゃな！健全なアーキテクチャは依存の矢印が一方向に向かう「有向非巡回グラフ（DAG）」でなければならん。矢印がループした瞬間、ソフトウェアは1つの巨大な粗大ゴミと化すのじゃ！'
+          text: '典型的な【循環依存（Circular Dependency）】のハマり方だね！健全なアーキテクチャは依存の矢印が一方向に向かう「有向非巡回グラフ（DAG）」でなければならないんだ。矢印がループした瞬間、ソフトウェアは1つの巨大な粗大ゴミと化すんだよ！'
         }
       ],
       explanationText: `
@@ -79,7 +79,7 @@ export const CODE_READING_STEP_10: Chapter = {
           id: 'dlg-r10-6',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: '愚か者めが！ヘッダに #include を書くということは、そのヘッダの中身を丸ごと自分のヘッダにコピペするのと同じことじゃ！もしクラスのポインタ（Player*）や参照（const Player&）しか使わんのなら、【前方宣言】で済ませるのがC++プロの鉄則じゃ！'
+          text: 'ちょっと待った！ヘッダに #include を書くということは、そのヘッダの中身を丸ごと自分のヘッダにコピペするのと同じことだよ！もしクラスのポインタ（Player*）や参照（const Player&）しか使わないのなら、【前方宣言】で済ませるのがC++プロの鉄則だよ！'
         }
       ],
       explanationText: `

@@ -114,7 +114,7 @@ export const PersonaTrackSelector: React.FC<PersonaTrackSelectorProps> = ({ onSe
                   />
                   <div className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 font-sans">
                     <strong className="text-cyan-800 dark:text-cyan-300 font-mono">先輩ペンギン: </strong>
-                    「最初は全部GameManagerに書くところからでいいんだ。そこから『動くけどヤバいコード』を1つずつ直していけば、自然とオブジェクト指向の神髄が身につくぞ！」
+                    「最初は全部GameManagerに書くところからでいいんだ。そこから『動くけどヤバいコード』を1つずつ直していけば、自然とオブジェクト指向の神髄が身につくよ！」
                   </div>
                 </div>
               </div>

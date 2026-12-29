@@ -28,7 +28,7 @@ export const chapterModernLambda: Chapter = {
           id: 'dm3-2',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'ふぉっふぉっふぉ！それこそがC++03までの苦行じゃな！しかも「プレイヤーの現在レベル」などのローカル変数を使おうとすると、void* でポインタをキャストして渡さねばならず、型安全性も崩壊しておった。'
+          text: 'なるほど、それこそがC++03までの苦行だね！しかも「プレイヤーの現在レベル」などのローカル変数を使おうとすると、void* でポインタをキャストして渡さなければならず、型安全性も崩壊しておった。'
         },
         {
           id: 'dm3-3',
@@ -40,7 +40,7 @@ export const chapterModernLambda: Chapter = {
           id: 'dm3-4',
           speaker: 'shirokuma',
           emotion: 'smug',
-          text: 'それこそがC++11最大の贈り物【ラムダ式（Lambda Expression）】じゃ！[](引数){ 処理 } と書くだけで、コンパイラが裏で自動的に高機能な関数オブジェクトクラスを生成してくれるのじゃ！'
+          text: 'それこそがC++11最大の贈り物【ラムダ式（Lambda Expression）】だよ！[](引数){ 処理 } と書くだけで、コンパイラが裏で自動的に高機能な関数オブジェクトクラスを生成してくれるんだよ！'
         }
       ],
       paradigmComparison: {
@@ -94,7 +94,7 @@ auto it = std::find_if(enemies.begin(), enemies.end(), [threshold](const Enemy& 
           id: 'dm3-6',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'これぞラムダ式最大の落とし穴【ダングリング参照（Dangling Reference）】じゃ！ローカル変数がスタックから消滅した後に、その参照にアクセスしてしまったのじゃ！'
+          text: 'これぞラムダ式最大の落とし穴【ダングリング参照（Dangling Reference）】だよ！ローカル変数がスタックから消滅した後に、その参照にアクセスしてしまったんだよ！'
         }
       ],
       processSteps: [

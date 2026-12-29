@@ -28,7 +28,7 @@ export const chapterL15: Chapter = {
           id: 'dl15-2',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'ふぉっふぉっふぉ！それこそが【ハードコード地獄】じゃな！コードの中にステージの敵配置やパラメータを直接書き込んでおるから、ゲームバランス調整のたびにビルドが走るのじゃ。'
+          text: 'なるほど、それこそが【ハードコード地獄】だね！コードの中にステージの敵配置やパラメータを直接書き込んでいるから、ゲームバランス調整のたびにビルドが走るんだよ。'
         },
         {
           id: 'dl15-3',
@@ -40,7 +40,7 @@ export const chapterL15: Chapter = {
           id: 'dl15-4',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'プログラム（エンジン）は「ルールを実行する器」に徹し、ステージの構成や敵のステータスは「外部のテキストファイル（CSVやJSON）」から読み込んで動的に生成するのじゃ！これぞゲーム業界の基本中の基本、【データ駆動設計（Data-Driven Architecture）】じゃ！'
+          text: 'プログラム（エンジン）は「ルールを実行する器」に徹し、ステージの構成や敵のステータスは「外部のテキストファイル（CSVやJSON）」から読み込んで動的に生成しよう！これぞゲーム業界の基本中の基本、【データ駆動設計（Data-Driven Architecture）】だよ！'
         }
       ],
       paradigmComparison: {

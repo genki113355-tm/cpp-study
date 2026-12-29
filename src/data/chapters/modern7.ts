@@ -22,13 +22,13 @@ export const chapterM7: Chapter = {
           id: 'dm7-1',
           speaker: 'penguin',
           emotion: 'sweating',
-          text: 'ベン先生！自機の自動ロックオンレーダーを作ったんですが、for ループの中に if 文が4重にネストして、コードの右端が見えなくなってしまいました……！一時保存用の `std::vector<Enemy*> targetList` を毎フレーム new しているせいで、ヒープの負荷も気になります。'
+          text: 'シロクマ先生！自機の自動ロックオンレーダーを作ったんですが、for ループの中に if 文が4重にネストして、コードの右端が見えなくなってしまいました……！一時保存用の `std::vector<Enemy*> targetList` を毎フレーム new しているせいで、ヒープの負荷も気になります。'
         },
         {
           id: 'dm7-2',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'ガハハ！典型的な「手続き型コレクション走査の罠」じゃな！一時配列を作ればアロケーションで重くなり、作らなければインデントの深いスパゲティコードになる。'
+          text: '典型的な「手続き型コレクション走査の罠」だね！一時配列を作ればアロケーションで重くなり、作らなければインデントの深いスパゲティコードになる。'
         },
         {
           id: 'dm7-3',
@@ -40,7 +40,7 @@ export const chapterM7: Chapter = {
           id: 'dm7-4',
           speaker: 'shirokuma',
           emotion: 'smug',
-          text: 'それがC++20でついに標準化された【std::ranges & views】じゃ！パイプ演算子 `|` で繋ぐだけで、一時 vector を1バイトも作らず、極めて直感的にコレクションを変換できるのじゃぞ！'
+          text: 'それがC++20でついに標準化された【std::ranges & views】だよ！パイプ演算子 `|` で繋ぐだけで、一時 vector を1バイトも作らず、極めて直感的にコレクションを変換できるんだよ！'
         }
       ],
       paradigmComparison: {
@@ -141,7 +141,7 @@ int main() {
           id: 'dm7-6',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'そうじゃ！`std::views` はイテレータのラッパーに過ぎん。オブジェクトを保持するのではなく、「どう走査するか」というルールだけを保持しているから、メモリも時間も一切無駄遣いしないのじゃ！'
+          text: 'そうなんだ！`std::views` はイテレータのラッパーに過ぎないんだ。オブジェクトを保持するのではなく、「どう走査するか」というルールだけを保持しているから、メモリも時間も一切無駄遣いしないんだよ！'
         }
       ]
     },
@@ -160,7 +160,7 @@ int main() {
           id: 'dm7-8',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'ふぉっふぉっふぉ！そこが遅延評価の素晴らしいところじゃ！各フィルターは一括実行されるのではなく、1つの要素に対して filter1 → filter2 → filter3 と通過させ、OKなら即座に呼び出し元に届けるのじゃ！'
+          text: 'なるほど、そこが遅延評価の素晴らしいところだよ！各フィルターは一括実行されるのではなく、1つの要素に対して filter1 → filter2 → filter3 と通過させ、OKなら即座に呼び出し元に届けるんだよ！'
         }
       ],
       codeFiles: [
@@ -208,7 +208,7 @@ int main() {
           id: 'dm7-10',
           speaker: 'shirokuma',
           emotion: 'smug',
-          text: 'まさに最小限の労力で最大の結果を出すプロの技じゃ。無限の敵ウェーブ列であっても、必要な分だけを先頭から安全に切り取れるのじゃ！'
+          text: 'まさに最小限の労力で最大の結果を出すプロの技だよ。無限の敵ウェーブ列であっても、必要な分だけを先頭から安全に切り取れるんだよ！'
         }
       ]
     },
@@ -227,7 +227,7 @@ int main() {
           id: 'dm7-12',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'うむ！C++20 からは `std::ranges::sort(enemies, {}, &Enemy::score);` と書くだけでよいのじゃ！コンテナ全体をそのまま渡せる上に、【射影（Projection）】でメンバ変数ポインタを指定できるのじゃぞ！'
+          text: 'うん！C++20 からは `std::ranges::sort(enemies, {}, &Enemy::score);` と書くだけでいいんだよ！コンテナ全体をそのまま渡せる上に、【射影（Projection）】でメンバ変数ポインタを指定できるんだよ！'
         }
       ],
       codeFiles: [
@@ -282,7 +282,7 @@ int main() {
           id: 'dm7-14',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: '射影は比較関数と抽出処理を綺麗に分離する強力なパラダイムじゃ。コードが意図そのものを語るようになるぞ！'
+          text: '射影は比較関数と抽出処理を綺麗に分離する強力なパラダイムだよ。コードが意図そのものを語るようになるよ！'
         }
       ]
     },
@@ -295,7 +295,7 @@ int main() {
           id: 'dm7-15',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'さあペンギン君！インベーダーの防空レーダーシステムに、この美しい Ranges パイプラインを組み込むのじゃ！'
+          text: 'さあペンギン君！インベーダーの防空レーダーシステムに、この美しい Ranges パイプラインを組み込んでみよう！'
         },
         {
           id: 'dm7-16',

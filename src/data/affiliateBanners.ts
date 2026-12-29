@@ -38,7 +38,7 @@ export const SCHOOL_BANNERS: BannerGroup = {
   subtitle: 'まずは無料体験できる耳読書や低額の定額講座から無理なくインプットを増やせます。',
   mascotSpeaker: 'sensei',
   mascotComment:
-    '独学でコードを書く時間に加えて、通勤中は音声で設計思想や教養を聴いておくと理解が一段深くなるぞ！',
+    '独学でコードを書く時間に加えて、通勤中は音声で設計思想や教養を聴いておくと理解が一段深くなるよ！',
   banners: [
     {
       id: 'school-audible',
@@ -210,7 +210,7 @@ export const TRAVEL_BANNERS: BannerGroup = {
   subtitle: 'Windows/Linux両対応の検証用サブ機PCから、クロスコンパイルや本番配置に使えるVPSまで厳選しました。',
   mascotSpeaker: 'sensei',
   mascotComment:
-    'Linux上のGCC/ClangビルドやUbuntu実機検証環境を手元に1つ用意すると、C++のビルドやASan検証が一気に捗るぞ！',
+    'Linux上のGCC/ClangビルドやUbuntu実機検証環境を手元に1つ用意すると、C++のビルドやASan検証が一気に捗るよ！',
   banners: [
     {
       id: 'infra-pc-wrap',

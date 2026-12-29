@@ -28,7 +28,7 @@ export const chapterL18: Chapter = {
           id: 'dl18-2',
           speaker: 'shirokuma',
           emotion: 'shocked',
-          text: '大喝じゃーーーっ！！ゲーム機や組込み機器、そして何十時間も放置されるMMOやスマホゲームにおいて、「毎フレーム32バイト漏れる」バグがあったらどうなると思うのじゃ！？'
+          text: 'それは本当に危険だよ！！ゲーム機や組込み機器、そして何十時間も放置されるMMOやスマホゲームにおいて、「毎フレーム32バイト漏れる」バグがあったらどうなると思うんだよ！？'
         },
         {
           id: 'dl18-3',
@@ -40,7 +40,7 @@ export const chapterL18: Chapter = {
           id: 'dl18-4',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'その通り！リークの最大の問題は「何万行もあるコードの、どの new が解放されていないのか分からない」ことじゃ。どこで new されたか行番号とファイル名を突き止める仕組みを、自力でエンジンに組み込むのじゃ！'
+          text: 'その通り！リークの最大の問題は「何万行もあるコードの、どの new が解放されていないのか分からない」ことだよ。どこで new されたか行番号とファイル名を突き止める仕組みを、自力でエンジンに組み込んでみよう！'
         }
       ],
       paradigmComparison: {
@@ -100,7 +100,7 @@ Enemy* e = new Enemy(); // 実際は new("EnemyManager.cpp", 42) Enemy()
           id: 'dl18-6',
           speaker: 'shirokuma',
           emotion: 'smug',
-          text: 'よいのじゃ！C++言語仕様では「グローバル operator new」をプログラマが独自定義（リプレース）することが正式に認められておる。これを使ってすべての new / delete を我々の監視下に置くのじゃ！'
+          text: '大丈夫だよ！C++言語仕様では「グローバル operator new」をプログラマが独自定義（リプレース）することが正式に認められているんだ。これを使ってすべての new / delete を我々の監視下に置こう！'
         }
       ],
       explanationText: `
@@ -189,7 +189,7 @@ void dumpMemoryLeaks();
           id: 'dl18-8',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'その通りじゃ！ただしトラッカー自身のリスト管理に std::vector や std::map を使うと、トラッカー内部で new が呼ばれて無限再帰（デッドロック）してしまう。生のポインタを使った双方向リンクリストで自作するのが鉄則じゃ！'
+          text: 'その通りだよ！ただしトラッカー自身のリスト管理に std::vector や std::map を使うと、トラッカー内部で new が呼ばれて無限再帰（デッドロック）してしまう。生のポインタを使った双方向リンクリストで自作するのが鉄則だよ！'
         }
       ],
       codeFiles: [
@@ -304,7 +304,7 @@ int main() {
           id: 'dl18-10',
           speaker: 'shirokuma',
           emotion: 'teaching',
-          text: 'そこで活躍するのが【クラッシュダンプ（MiniDump / Core Dump）】じゃ！クラッシュした瞬間のCPUレジスタとスタックメモリをファイルに書き出し、開発者の手元でその瞬間の変数の値やコールスタックを丸ごとタイムトラベル再現するのじゃ！'
+          text: 'そこで活躍するのが【クラッシュダンプ（MiniDump / Core Dump）】だよ！クラッシュした瞬間のCPUレジスタとスタックメモリをファイルに書き出し、開発者の手元でその瞬間の変数の値やコールスタックを丸ごとタイムトラベル再現しよう！'
         }
       ],
       takeaways: [
