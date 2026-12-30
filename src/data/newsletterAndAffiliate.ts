@@ -41,6 +41,16 @@ export const A8_RAKUTEN_TOP_PIXEL =
 export const A8_RAKUTEN_SEARCH_PIXEL =
   'https://www18.a8.net/0.gif?a8mat=4BABTG+1RPEIA+2HOM+6GRMR';
 
+// 【DMMブックス】公式LinkBuilder検索ベースURL（遷移先は https://book.dmm.com/ 配下固定）
+export const A8_DMM_BOOKS_BASE_URL =
+  'https://px.a8.net/svt/ejp?a8mat=4BIV7T+3LSINM+6HW+3YVLR6&a8ejpredirect=';
+
+export const A8_DMM_BOOKS_PIXEL =
+  'https://www10.a8.net/0.gif?a8mat=4BIV7T+3LSINM+6HW+3YVLR6';
+
+export const getDmmBooksSearchUrl = (keyword: string): string =>
+  `${A8_DMM_BOOKS_BASE_URL}${encodeURIComponent(`https://book.dmm.com/search/?searchstr=${encodeURIComponent(keyword)}`)}`;
+
 export const getAmazonSearchUrl = (keyword: string): string => {
   return `https://www.amazon.co.jp/s?k=${encodeURIComponent(keyword)}&tag=${AMAZON_ASSOCIATE_TAG}`;
 };
@@ -191,5 +201,47 @@ export const AFFILIATE_ITEMS: ServiceAffiliateItem[] = [
     trackingPixelUrl: A8_RAKUTEN_TOP_PIXEL,
     icon: '',
     recommendPoint: '技術書は定価が高いので、楽天ブックスの買い回りマラソンを活用するのが最安だよ！'
+  },
+  {
+    id: 'a8-strategy-career-cpp',
+    programId: 's00000026573001',
+    name: '明光キャリアパートナーズ【strategy career】',
+    category: 'career',
+    badge: 'エンジニアキャリア',
+    description: 'C++・低レイヤ・ゲーム/HPC開発スキルを活かしたキャリア相談や納得感重視の転職サポート。',
+    priceNote: '無料キャリア相談',
+    linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BGNCK+D3K36+5P1E+5YJRM',
+    officialAnchorText: '自分らしく働けるエンジニア転職を目指すなら【strategy career】',
+    trackingPixelUrl: 'https://www10.a8.net/0.gif?a8mat=4BGNCK+D3K36+5P1E+5YJRM',
+    icon: '',
+    recommendPoint: 'ゲームエンジンや高速C++実装ができるエンジニアの求人や条件を把握しておくのもおすすめだよ！'
+  },
+  {
+    id: 'a8-sycom-cpp',
+    programId: 's00000014633001',
+    name: '@Sycom（サイコム）カスタムBTO PC',
+    category: 'shopping',
+    badge: 'ビルド・GPU開発PC',
+    description: 'C++大規模ビルド・LLVM最適化・GPU/CUDA実験向けの静音・高冷却BTOパソコンを細かく構成可能。',
+    priceNote: '厳選パーツBTO構成',
+    linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BACLE+56Y4QA+34WQ+5YJRM',
+    officialAnchorText: 'BTOパソコンのサイコム',
+    trackingPixelUrl: 'https://www18.a8.net/0.gif?a8mat=4BACLE+56Y4QA+34WQ+5YJRM',
+    icon: '',
+    recommendPoint: '並列ビルド（ninja/make -j）を快適にするメニーコアCPU＋大容量メモリ構成ならサイコムが安心だよ！'
+  },
+  {
+    id: 'a8-ozgaming-cpp',
+    programId: 's00000027222001',
+    name: 'OZ GAMING（ゲーミングBTO PC）',
+    category: 'shopping',
+    badge: 'ゲーム・3D開発向け',
+    description: 'Unreal Engine 5 / DirectX / OpenGL 描画開発や高フレームレート検証にも向くデザインBTOゲーミングPC。',
+    priceNote: 'コスパ×デザインBTO',
+    linkUrl: 'https://px.a8.net/svt/ejp?a8mat=4BACLE+4Y0MNM+5U1O+5YJRM',
+    officialAnchorText: 'コスパ×デザインで注目急上昇！BTOゲーミングPC【OZ GAMING】',
+    trackingPixelUrl: 'https://www17.a8.net/0.gif?a8mat=4BACLE+4Y0MNM+5U1O+5YJRM',
+    icon: '',
+    recommendPoint: 'C++で2D/3Dゲームやシェーダを書くなら GPU 搭載BTOも比較候補に入れてみよう！'
   }
 ];

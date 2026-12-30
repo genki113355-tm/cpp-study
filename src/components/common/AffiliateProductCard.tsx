@@ -1,6 +1,13 @@
 import React from 'react';
-import { BookItem, getAmazonSearchUrl, getRakutenSearchUrl, A8_RAKUTEN_SEARCH_PIXEL } from '../../data/newsletterAndAffiliate';
-import { ShoppingBag, Box, Tag } from 'lucide-react';
+import {
+  BookItem,
+  getAmazonSearchUrl,
+  getRakutenSearchUrl,
+  getDmmBooksSearchUrl,
+  A8_RAKUTEN_SEARCH_PIXEL,
+  A8_DMM_BOOKS_PIXEL,
+} from '../../data/newsletterAndAffiliate';
+import { ShoppingBag, Box, BookOpen, Tag } from 'lucide-react';
 
 interface AffiliateProductCardProps {
   product: BookItem;
@@ -9,6 +16,7 @@ interface AffiliateProductCardProps {
 export const AffiliateProductCard: React.FC<AffiliateProductCardProps> = ({ product }) => {
   const amazonUrl = getAmazonSearchUrl(product.isbnOrKeyword);
   const rakutenUrl = getRakutenSearchUrl(product.isbnOrKeyword);
+  const dmmBooksUrl = getDmmBooksSearchUrl(product.isbnOrKeyword);
 
   return (
     <div className="bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-700/80 rounded-2xl overflow-hidden flex flex-col justify-between shadow-xs hover:border-cyan-400 dark:hover:border-cyan-500 hover:shadow-md transition-all group">
@@ -53,18 +61,31 @@ export const AffiliateProductCard: React.FC<AffiliateProductCardProps> = ({ prod
         </div>
       </div>
 
-      {/* 2大ECサイト ボタンエリア */}
+      {/* 3大ECサイト ボタンエリア */}
       <div className="p-4 pt-0">
-        <div className="pt-3 border-t border-slate-100 dark:border-slate-700/60 grid grid-cols-2 gap-2">
+        <div className="pt-3 border-t border-slate-100 dark:border-slate-700/60 grid grid-cols-1 sm:grid-cols-3 gap-2">
           {/* 楽天市場で探す (A8.net 経由) */}
           <a
             href={rakutenUrl}
             target="_blank"
             rel="nofollow sponsored noopener noreferrer"
+            data-a8-program="s00000011623001"
             className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-[#bf0000] hover:bg-[#a60000] text-white text-xs font-bold shadow-xs hover:shadow transition-all text-center cursor-pointer"
           >
             <ShoppingBag className="w-3.5 h-3.5 shrink-0" />
             <span>楽天で探す</span>
+          </a>
+
+          {/* DMMブックスで探す (A8.net 経由) */}
+          <a
+            href={dmmBooksUrl}
+            target="_blank"
+            rel="nofollow sponsored noopener noreferrer"
+            data-a8-program="s00000000842023"
+            className="flex items-center justify-center gap-1.5 px-3 py-2.5 rounded-xl bg-sky-700 hover:bg-sky-600 text-white text-xs font-bold shadow-xs hover:shadow transition-all text-center cursor-pointer"
+          >
+            <BookOpen className="w-3.5 h-3.5 shrink-0" />
+            <span>DMMブックス</span>
           </a>
 
           {/* Amazonで探す */}
@@ -82,6 +103,14 @@ export const AffiliateProductCard: React.FC<AffiliateProductCardProps> = ({ prod
         {/* トラッキングピクセル */}
         <img
           src={A8_RAKUTEN_SEARCH_PIXEL}
+          width={1}
+          height={1}
+          alt=""
+          aria-hidden="true"
+          style={{ border: 0, position: 'absolute', width: 1, height: 1, opacity: 0, pointerEvents: 'none' }}
+        />
+        <img
+          src={A8_DMM_BOOKS_PIXEL}
           width={1}
           height={1}
           alt=""
