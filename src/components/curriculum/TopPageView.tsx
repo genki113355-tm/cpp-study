@@ -863,6 +863,37 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
         </div>
       </section>
 
+      {/* レガシー C++98 → Qt 6 / X11 実践移行トラック（SonarSim ＆ Qt98Lab 連携） */}
+      <section className="rounded-2xl border border-cyan-300/70 dark:border-cyan-500/30 bg-gradient-to-r from-cyan-50/90 via-sky-50/80 to-indigo-50/80 dark:from-slate-900 dark:via-[#0b192c] dark:to-slate-900 p-5 sm:p-6 shadow-sm">
+        <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 rounded-full bg-cyan-600/10 dark:bg-cyan-500/20 text-cyan-900 dark:text-cyan-300 font-mono text-[11px] font-bold">
+              <span>LEGACY C++98 → QT 6 / X11 PRACTICAL TRACK</span>
+            </div>
+            <h3 className="text-base sm:text-lg font-black text-slate-900 dark:text-white font-sans">
+              実務の C++98 資産を安全に読み解き、Qt 6 / POSIX 実機 GUI へ繋ぐ
+            </h3>
+            <p className="text-xs sm:text-sm text-slate-700 dark:text-slate-300 leading-relaxed font-sans">
+              ゲーム教材で基礎〜モダンC++を掴んだら、X11/Motif＋POSIX IPC で動く MIT 配布コード <strong>SonarSim（C++98）</strong> や、コア層を <code className="px-1 py-0.5 rounded bg-slate-200/80 dark:bg-slate-800 font-mono">-std=c++98</code> に固定した <strong>Qt98Lab 2層分離構成</strong> へ実践ステップアップできます。
+            </p>
+          </div>
+          <div className="flex flex-wrap gap-2 shrink-0">
+            <a
+              href="https://shirokuma-tech.jp/sonarsim/code.html"
+              className="px-3.5 py-2.5 rounded-xl bg-cyan-700 hover:bg-cyan-800 text-white font-bold text-xs sm:text-sm transition shadow-sm no-underline"
+            >
+              SonarSim C++98 コード →
+            </a>
+            <a
+              href="https://shirokuma-tech.jp/qt/"
+              className="px-3.5 py-2.5 rounded-xl bg-white dark:bg-slate-800 hover:bg-sky-50 dark:hover:bg-slate-700 text-slate-900 dark:text-slate-100 border border-slate-300 dark:border-slate-700 font-bold text-xs sm:text-sm transition no-underline"
+            >
+              Qt 6 × X11/QPA ラボ →
+            </a>
+          </div>
+        </div>
+      </section>
+
       {/* 3. オプション深掘りエリア（初期は1行バーに格納し、トップの縦長を抑制） */}
       <section className="space-y-3">
         <div className="grid grid-cols-1 md:grid-cols-2 gap-3">

@@ -175,7 +175,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
               {/* 4. ネットワーク技術＆新試験ラボ */}
               <a
-                href="https://shirokuma-tech.jp/nw/"
+                href="https://shirokuma-tech.jp/exam/nw/"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="group flex items-center justify-between gap-3 p-3 rounded-2xl bg-white dark:bg-slate-900/90 hover:bg-slate-50 dark:hover:bg-slate-850 border border-slate-200 dark:border-slate-800 hover:border-sky-400 dark:hover:border-sky-500/40 transition-all shadow-sm dark:shadow-lg text-left"
