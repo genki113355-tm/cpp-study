@@ -292,7 +292,7 @@ export const UmlCodeInspector: React.FC<UmlCodeInspectorProps> = ({
       <div
         onMouseDown={handleMouseDown}
         onTouchStart={handleTouchStart}
-        className={`fixed z-[100] rounded-xl bg-white/95 dark:bg-slate-900/95 border border-cyan-500/70 shadow-2xl px-3 py-1.5 flex items-center gap-2 font-mono text-xs text-white select-none backdrop-blur-md ${
+        className={`fixed z-[100] rounded-xl bg-white/95 dark:bg-slate-900/95 border border-cyan-500/70 shadow-2xl px-3 py-1.5 flex items-center gap-2 font-mono text-xs text-slate-900 dark:text-white select-none backdrop-blur-md ${
           isDragging ? "cursor-grabbing shadow-cyan-500/40" : "cursor-grab"
         }`}
         style={{
@@ -301,15 +301,15 @@ export const UmlCodeInspector: React.FC<UmlCodeInspectorProps> = ({
         }}
         title="ドラッグして自由に移動できます"
       >
-        <GripHorizontal className="w-3.5 h-3.5 text-cyan-400/60" />
-        <span className="w-2 h-2 rounded-full bg-cyan-400 animate-pulse" />
-        <span className="text-cyan-300 font-bold">{cls.name}::{member.name}</span>
+        <GripHorizontal className="w-3.5 h-3.5 text-cyan-700 dark:text-cyan-400/80" />
+        <span className="w-2 h-2 rounded-full bg-cyan-500 dark:bg-cyan-400 animate-pulse" />
+        <span className="text-cyan-800 dark:text-cyan-300 font-bold">{cls.name}::{member.name}</span>
         <button
           onClick={(e) => {
             e.stopPropagation();
             setIsMinimized(false);
           }}
-          className="px-2 py-0.5 rounded bg-cyan-950 hover:bg-cyan-900 border border-cyan-500/40 text-xs text-cyan-200 ml-1 transition-colors"
+          className="px-2 py-0.5 rounded bg-cyan-100 hover:bg-cyan-200 border border-cyan-300 text-cyan-900 dark:bg-cyan-950 dark:hover:bg-cyan-900 dark:border-cyan-500/40 text-xs dark:text-cyan-200 ml-1 transition-colors"
         >
           展開 ⤢
         </button>
@@ -319,7 +319,7 @@ export const UmlCodeInspector: React.FC<UmlCodeInspectorProps> = ({
               e.stopPropagation();
               onClose();
             }}
-            className="text-slate-600 dark:text-slate-400 hover:text-white p-0.5 ml-0.5"
+            className="text-slate-600 dark:text-slate-400 hover:text-slate-900 dark:hover:text-white p-0.5 ml-0.5"
             title="閉じる"
           >
             <X className="w-3.5 h-3.5" />
@@ -499,7 +499,7 @@ export const UmlCodeInspector: React.FC<UmlCodeInspectorProps> = ({
         ) : (
           <div className="py-6 text-center text-slate-600 dark:text-slate-400 font-mono text-xs space-y-1">
             <p>このメンバのソースコードファイルは現在準備中です。</p>
-            <div className="p-2 rounded bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 inline-block text-left text-xs text-emerald-300 mt-1">
+            <div className="p-2 rounded bg-slate-50 dark:bg-slate-900 border border-slate-200 dark:border-slate-800 inline-block text-left text-xs text-emerald-800 dark:text-emerald-300 mt-1">
               <code>
                 {member.visibility === "+" ? "public" : "private"}:
                 <br />
@@ -516,12 +516,12 @@ export const UmlCodeInspector: React.FC<UmlCodeInspectorProps> = ({
           <button
             onClick={handleCopy}
             disabled={!currentFile}
-            className="flex items-center gap-1 px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-300 hover:text-white transition-all disabled:opacity-50"
+            className="flex items-center gap-1 px-2 py-1 rounded bg-slate-100 hover:bg-slate-200 dark:bg-slate-800 dark:hover:bg-slate-700 border border-slate-200 dark:border-slate-700 text-slate-800 dark:text-slate-200 hover:text-slate-950 dark:hover:text-white transition-all disabled:opacity-50"
           >
             {copied ? (
               <>
-                <Check className="w-3 h-3 text-emerald-400" />
-                <span className="text-emerald-400">コピー完了</span>
+                <Check className="w-3 h-3 text-emerald-700 dark:text-emerald-400" />
+                <span className="text-emerald-700 dark:text-emerald-400">コピー完了</span>
               </>
             ) : (
               <>
@@ -534,10 +534,10 @@ export const UmlCodeInspector: React.FC<UmlCodeInspectorProps> = ({
           {onJumpToEditor && currentFile && (
             <button
               onClick={handleJumpToBottomEditor}
-              className="flex items-center gap-1 px-2 py-1 rounded bg-cyan-100 hover:bg-cyan-200 border border-cyan-300 text-cyan-950 dark:bg-cyan-950/60 dark:hover:bg-cyan-900/80 dark:border-cyan-500/40 dark:text-cyan-300 hover:text-cyan-100 transition-all"
+              className="flex items-center gap-1 px-2 py-1 rounded bg-cyan-100 hover:bg-cyan-200 border border-cyan-300 text-cyan-950 dark:bg-cyan-950/60 dark:hover:bg-cyan-900/80 dark:border-cyan-500/40 dark:text-cyan-300 dark:hover:text-cyan-100 transition-all"
               title="ページ下の全体エディタへ移動します"
             >
-              <ArrowDownRight className="w-3 h-3 text-cyan-400" />
+              <ArrowDownRight className="w-3 h-3 text-cyan-700 dark:text-cyan-400" />
               <span>エディタで確認 ↓</span>
             </button>
           )}

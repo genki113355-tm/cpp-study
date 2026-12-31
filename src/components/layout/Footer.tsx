@@ -100,7 +100,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 className="group flex items-center justify-between gap-3 p-3 rounded-2xl bg-white dark:bg-slate-900/90 hover:bg-slate-50 dark:hover:bg-slate-850 border border-slate-200 dark:border-slate-800 hover:border-amber-400 dark:hover:border-amber-500/40 transition-all shadow-sm dark:shadow-lg text-left"
               >
                 <div className="flex items-center gap-2.5 min-w-0 flex-1">
-                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-500 to-yellow-400 flex items-center justify-center text-white text-[10px] font-mono font-extrabold tracking-tight flex-shrink-0 shadow-md">
+                  <div className="w-9 h-9 rounded-xl bg-gradient-to-tr from-amber-700 to-orange-600 flex items-center justify-center text-white text-[10px] font-mono font-extrabold tracking-tight flex-shrink-0 shadow-md">
                     AUTO
                   </div>
                   <div className="min-w-0 flex-1">
@@ -353,7 +353,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
             </p>
           </div>
 
-          <p className="text-slate-500 dark:text-slate-400 flex items-center justify-center gap-1 text-xs pt-1 font-mono">
+          <p className="text-slate-700 dark:text-slate-300 flex items-center justify-center gap-1 text-xs pt-1 font-mono">
             <span>© 2026 シロクマC++ラボ (shirokuma-tech.jp/cpp). All rights reserved.</span>
           </p>
         </div>

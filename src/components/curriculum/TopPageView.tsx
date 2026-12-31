@@ -237,10 +237,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                   className="w-full h-full object-cover"
                 />
               </span>
-              <h1
-                className="text-xl sm:text-3xl lg:text-[34px] font-black tracking-tight text-slate-900 dark:text-white font-sans leading-[1.22]"
-                style={{ wordBreak: 'auto-phrase' }}
-              >
+              <h1 className="text-xl sm:text-3xl lg:text-[34px] font-black tracking-tight text-slate-900 dark:text-white font-sans leading-[1.22]">
                 動くだけのコードから、<span className="text-cyan-700 dark:text-cyan-300">一生モノの C++ 設計力</span>へ。
               </h1>
             </div>
@@ -467,7 +464,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
               <Layers className="w-3.5 h-3.5 text-cyan-600 dark:text-cyan-400" />
               <span>4 LEARNING TRACKS</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-sans" style={{ wordBreak: 'auto-phrase' }}>
+            <h2 className="text-2xl sm:text-3xl font-extrabold text-slate-900 dark:text-white font-sans">
               目的に合わせて選ぶ4つの学習トラック
             </h2>
             <p className="text-sm sm:text-base text-slate-600 dark:text-slate-400 font-sans">
@@ -1215,7 +1212,7 @@ export const TopPageView: React.FC<TopPageViewProps> = ({
                       const isReading = ch.courseTrack === 'reading';
 
                       const badgeStyle = isClassic
-                        ? 'bg-amber-500 text-white dark:bg-amber-950 dark:text-amber-300 border-amber-600 dark:border-amber-500/40'
+                        ? 'bg-amber-700 text-white dark:bg-amber-950 dark:text-amber-300 border-amber-800 dark:border-amber-500/40'
                         : isModern
                         ? 'bg-cyan-600 text-white dark:bg-cyan-950 dark:text-cyan-300 border-cyan-700 dark:border-cyan-500/40'
                         : isReading

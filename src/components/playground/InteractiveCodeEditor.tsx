@@ -194,7 +194,7 @@ export const InteractiveCodeEditor: React.FC<InteractiveCodeEditorProps> = ({
           <span className="flex items-center gap-1.5">
             <span className="font-semibold">ここをクリックするとカーソルが入り、キーボードでコードを書き換えられます</span>
           </span>
-          <span className="text-cyan-400/80 text-xs hidden sm:inline">（Tabキーでインデント・Enter自動補完）</span>
+          <span className="text-cyan-800 dark:text-cyan-300 text-xs hidden sm:inline">（Tabキーでインデント・Enter自動補完）</span>
         </div>
       )}
 

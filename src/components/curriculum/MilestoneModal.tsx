@@ -284,11 +284,11 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
           <div className="p-4 sm:p-5 rounded-2xl bg-white/90 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-800 space-y-3">
             <div className="flex items-center justify-between flex-wrap gap-2 text-xs sm:text-sm font-mono">
               <span className="text-slate-700 dark:text-slate-300 font-bold flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-cyan-400" />
+                <Sparkles className="w-4 h-4 text-cyan-600 dark:text-cyan-400" />
                 <span>全カリキュラム総合進捗：</span>
-                <span className="text-cyan-300">{totalCount} / {ALL_CHAPTERS.length} 章完了</span>
+                <span className="text-cyan-700 dark:text-cyan-300">{totalCount} / {ALL_CHAPTERS.length} 章完了</span>
               </span>
-              <span className="text-cyan-400 font-bold font-mono">
+              <span className="text-cyan-700 dark:text-cyan-400 font-bold font-mono">
                 {Math.round((totalCount / ALL_CHAPTERS.length) * 100)}% 達成
               </span>
             </div>
@@ -306,7 +306,7 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
               <div className="flex items-center justify-between">
                 <button
                   onClick={() => setSelectedMilestoneId(null)}
-                  className="text-xs font-mono text-cyan-400 hover:underline flex items-center gap-1 cursor-pointer"
+                  className="text-xs font-mono text-cyan-700 dark:text-cyan-400 hover:underline flex items-center gap-1 cursor-pointer"
                 >
                   <span>← バッジ一覧に戻る</span>
                 </button>
@@ -322,7 +322,7 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
                 <div className="absolute -bottom-10 -left-10 w-80 h-80 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none" />
 
                 <div className="space-y-2">
-                  <div className="text-xs sm:text-sm font-mono tracking-widest text-amber-400 uppercase font-bold">
+                  <div className="text-xs sm:text-sm font-mono tracking-widest text-amber-700 dark:text-amber-400 uppercase font-bold">
                     CERTIFICATE OF COMPLETION
                   </div>
                   <h3 className="text-2xl sm:text-3xl md:text-4xl font-black text-slate-900 dark:text-white font-sans tracking-tight">
@@ -573,7 +573,7 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
                 <div className="p-4 rounded-2xl bg-white/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 flex flex-col justify-between gap-3">
                   <div className="space-y-1.5">
                     <div className="flex items-center justify-between">
-                      <span className="text-xs font-mono font-bold text-cyan-400 uppercase tracking-wider flex items-center gap-1.5">
+                      <span className="text-xs font-mono font-bold text-cyan-800 dark:text-cyan-400 uppercase tracking-wider flex items-center gap-1.5">
                         <Download className="w-3.5 h-3.5" />
                         <span>進捗を書き出し（エクスポート）</span>
                       </span>
@@ -591,8 +591,8 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
                       onClick={handleCopyBackupCode}
                       className={`w-full py-2.5 px-4 rounded-xl text-xs font-mono font-bold transition flex items-center justify-center gap-2 cursor-pointer shadow-sm active:scale-95 ${
                         copyFeedback
-                          ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/50 shadow-emerald-500/10'
-                          : 'bg-cyan-500/20 hover:bg-cyan-500/30 text-cyan-300 border border-cyan-500/40'
+                          ? 'bg-emerald-100 text-emerald-900 border border-emerald-300 dark:bg-emerald-500/20 dark:text-emerald-300 dark:border-emerald-500/50 shadow-emerald-500/10'
+                          : 'bg-cyan-100 hover:bg-cyan-200 text-cyan-900 border border-cyan-300 dark:bg-cyan-500/20 dark:hover:bg-cyan-500/30 dark:text-cyan-300 dark:border-cyan-500/40'
                       }`}
                     >
                       {copyFeedback ? (
@@ -628,7 +628,7 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
                 {/* 2. 読み込み（インポート） */}
                 <div className="p-4 rounded-2xl bg-white/80 dark:bg-slate-950/60 border border-slate-200 dark:border-slate-800/80 flex flex-col justify-between gap-3">
                   <div className="space-y-1.5">
-                    <span className="text-xs font-mono font-bold text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
+                    <span className="text-xs font-mono font-bold text-amber-800 dark:text-amber-400 uppercase tracking-wider flex items-center gap-1.5">
                       <Upload className="w-3.5 h-3.5" />
                       <span>進捗を復元（インポート）</span>
                     </span>
@@ -649,7 +649,7 @@ export const MilestoneModal: React.FC<MilestoneModalProps> = ({
                     <button
                       onClick={handleRestore}
                       disabled={!backupInput.trim()}
-                      className="w-full py-2.5 px-4 rounded-xl text-xs font-mono font-bold transition flex items-center justify-center gap-2 cursor-pointer disabled:opacity-40 disabled:cursor-not-allowed bg-amber-500/20 hover:bg-amber-500/30 text-amber-300 border border-amber-500/40 shadow-sm active:scale-95"
+                      className="w-full py-2.5 px-4 rounded-xl text-xs font-mono font-bold transition flex items-center justify-center gap-2 cursor-pointer disabled:cursor-not-allowed bg-amber-100 hover:bg-amber-200 text-amber-900 border border-amber-300 disabled:bg-slate-200 disabled:text-slate-600 disabled:border-slate-300 dark:bg-amber-500/20 dark:hover:bg-amber-500/30 dark:text-amber-300 dark:border-amber-500/40 dark:disabled:bg-slate-800 dark:disabled:text-slate-400 shadow-sm active:scale-95"
                     >
                       <Upload className="w-4 h-4" />
                       <span>進捗データを復元する</span>
