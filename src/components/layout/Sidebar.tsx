@@ -253,11 +253,11 @@ export const Sidebar: React.FC<SidebarProps> = ({
               <button
                 type="button"
                 onClick={toggleAllCategories}
-                className="text-cyan-400 hover:text-cyan-300 transition-colors flex items-center gap-1 hover:underline cursor-pointer"
+                className="text-cyan-700 dark:text-cyan-400 hover:text-cyan-900 dark:hover:text-cyan-300 font-semibold transition-colors flex items-center gap-1 hover:underline cursor-pointer"
               >
                 <span>{areAllExpanded ? 'すべて折りたたむ' : 'すべて展開'}</span>
                 <ChevronDown
-                  className={`w-3 h-3 text-cyan-400 transition-transform duration-200 ${
+                  className={`w-3 h-3 text-cyan-700 dark:text-cyan-400 transition-transform duration-200 ${
                     areAllExpanded ? 'rotate-180' : ''
                   }`}
                 />

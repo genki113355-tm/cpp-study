@@ -1,5 +1,5 @@
 import React, { useRef, useEffect, useState } from 'react';
-import { Download, Menu, BookOpen, Play, Volume2, VolumeX, Gamepad2, Sun, Moon } from 'lucide-react';
+import { Download, Menu, Play, Volume2, VolumeX, Gamepad2, Sun, Moon } from 'lucide-react';
 import { CLASSIC_CHAPTERS, MODERN_CHAPTERS, READING_CHAPTERS, SPECIAL_GUIDES } from '../../data/chapters';
 import { audioManager } from '../../utils/audioManager';
 import { getAssetUrl } from '../../utils/assetPath';
@@ -242,13 +242,11 @@ export const Navbar: React.FC<NavbarProps> = ({
           </button>
 
           <a
-            href="https://isocpp.org/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="hidden sm:flex p-2 rounded-xl text-slate-600 hover:text-slate-900 hover:bg-slate-100 dark:text-slate-400 dark:hover:text-white dark:hover:bg-slate-800 text-sm items-center gap-1 transition"
-            title="ISO C++ Standard"
+            href="https://shirokuma-tech.jp/"
+            className="hidden sm:flex items-center justify-center px-3 py-2 rounded-xl bg-slate-100 hover:bg-slate-200 text-slate-700 hover:text-slate-900 border border-slate-300 dark:bg-slate-800 dark:hover:bg-slate-700 dark:text-slate-200 dark:border-slate-700 text-xs font-bold transition whitespace-nowrap shrink-0"
+            title="シロクマTech 総合ポータルトップへ戻る"
           >
-            <BookOpen className="w-5 h-5" />
+            総合トップ
           </a>
         </div>
       </div>
