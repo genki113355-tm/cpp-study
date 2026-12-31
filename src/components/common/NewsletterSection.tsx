@@ -89,7 +89,7 @@ export const NewsletterSection: React.FC = () => {
             {AFFILIATE_ITEMS.map((service) => (
               <div
                 key={service.id}
-                className="bg-white dark:bg-slate-850 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between shadow-xs hover:border-cyan-400 dark:hover:border-cyan-500 hover:shadow-md transition-all group"
+                className="bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-5 flex flex-col justify-between shadow-xs hover:border-cyan-400 dark:hover:border-cyan-500 hover:shadow-md transition-all group"
               >
                 <div>
                   <div className="flex items-center justify-between mb-3">
