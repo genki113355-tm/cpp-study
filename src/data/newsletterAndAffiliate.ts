@@ -53,6 +53,7 @@ export const getDmmBooksSearchUrl = (keyword: string): string =>
 
 const AMAZON_BOOK_DP_MAP: Record<string, string> = {
   'Effective Modern C++': '4873117364',
+  'Game Programming Patterns': '4844338900',
 };
 
 export const getAmazonSearchUrl = (keyword: string): string => {
@@ -93,7 +94,7 @@ export const CPP_RECOMMENDED_PRODUCTS: BookItem[] = [
     tag: 'ゲームループからECSまで動く設計論',
     icon: '',
     isbnOrKeyword: 'Game Programming Patterns ソフトウェア開発の問題解決メニュー',
-    priceHint: '定番設計書籍（Amazon・楽天）',
+    priceHint: '定価 ¥4,180',
     description:
       'インベーダーやアクションゲームのアーキテクチャ設計に直結するデザインパターン（Command, Flyweight, State, Component）を平易なC++で図解。',
     recommendPoint: 'ペンギン生徒も愛読！当サイトのインベーダー設計の背景思想がスッキリ理解できる名著っす！'
