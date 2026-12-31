@@ -69,7 +69,7 @@ export const NewsletterSection: React.FC = () => {
       {activeTab === 'books' && (
         <div className="space-y-3 animate-fadeIn">
           <p className="text-sm text-slate-600 dark:text-slate-400">
-            独学を加速させる定評あるC++設計本・名著です。（※Amazon・楽天アフィリエイトリンク）
+            紙の定番技術書は Amazon 商品直リンク、すぐ読める電子書籍は DMM ブックス（A8.net）、実機・学習環境は「提携リンク」タブと役割分担しています。（[PR]）
           </p>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {CPP_RECOMMENDED_PRODUCTS.map((prod) => (

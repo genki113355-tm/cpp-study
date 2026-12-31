@@ -51,7 +51,16 @@ export const A8_DMM_BOOKS_PIXEL =
 export const getDmmBooksSearchUrl = (keyword: string): string =>
   `${A8_DMM_BOOKS_BASE_URL}${encodeURIComponent(`https://book.dmm.com/search/?searchstr=${encodeURIComponent(keyword)}`)}`;
 
+const AMAZON_BOOK_DP_MAP: Record<string, string> = {
+  'Effective Modern C++': '4873117364',
+};
+
 export const getAmazonSearchUrl = (keyword: string): string => {
+  for (const [needle, asin] of Object.entries(AMAZON_BOOK_DP_MAP)) {
+    if (keyword.includes(needle)) {
+      return `https://www.amazon.co.jp/dp/${asin}?tag=${AMAZON_ASSOCIATE_TAG}`;
+    }
+  }
   return `https://www.amazon.co.jp/s?k=${encodeURIComponent(keyword)}&tag=${AMAZON_ASSOCIATE_TAG}`;
 };
 
@@ -70,7 +79,7 @@ export const CPP_RECOMMENDED_PRODUCTS: BookItem[] = [
     tag: '全世界C++プログラマー必読の金字塔',
     icon: '',
     isbnOrKeyword: 'Effective Modern C++ Scott Meyers',
-    priceHint: '定価 ¥4,620',
+    priceHint: '定価 ¥4,180',
     description:
       '右辺値参照、ムーブセマンティクス、ラムダ式、スマートポインタ、std::make_uniqueの使い分けなど、モダンC++の最重要イディオムを徹底解説。',
     recommendPoint: 'シロクマ先生激推し！生ポインタやnew/deleteから脱却し、堅牢なオブジェクト指向設計を極めるなら必読だよ。'
